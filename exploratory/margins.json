@@ -1,0 +1,180 @@
+{
+  "primary": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 39,
+          "excess": "0",
+          "removed": "39",
+          "status": "erasable",
+          "survives": 38,
+          "threshold": "1",
+          "total": "39",
+          "witness_sha256": "78fa97f7ba67b068325c2de08c78237e49a8575f022fb3898c5b7b8185bbb91b"
+        },
+        "gain": "39/512",
+        "recovery": "-1130807394734348338972425/19342813113834066795298816",
+        "recovery_deletion": {
+          "count": 69,
+          "excess": "32289003432218306947/2305843009213693952",
+          "removed": "69206560311174480883/2305843009213693952",
+          "status": "erasable",
+          "survives": 68,
+          "threshold": "33439816013547259/144115188075855872",
+          "total": "1130807394734348338972425/37778931862957161709568",
+          "witness_sha256": "86e5944bac61f9b8287e79a64e9c5944b2c3886ed09cdcb9ff3a25c14dde3e65"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.causal_discovery_primary_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 46,
+          "excess": "0",
+          "removed": "46",
+          "status": "erasable",
+          "survives": 45,
+          "threshold": "1",
+          "total": "46",
+          "witness_sha256": "88806b561bf3fc1f56857b93b4fbc8b83d47e663d7eb839e867634958f3c92e0"
+        },
+        "gain": "23/256",
+        "recovery": "-398632541169976361895915/4835703278458516698824704",
+        "recovery_deletion": {
+          "count": 85,
+          "excess": "2519335007807923991/144115188075855872",
+          "removed": "6116247165032766171/144115188075855872",
+          "status": "erasable",
+          "survives": 84,
+          "threshold": "10579153403602477/36028797018963968",
+          "total": "398632541169976361895915/9444732965739290427392",
+          "witness_sha256": "f3f96be57649c92988596a9d5d12ccdb0d3d7ebd82831877fd6db2cac660aeb8"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.causal_discovery_primary_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 9,
+          "excess": "0",
+          "removed": "9",
+          "status": "erasable",
+          "survives": 8,
+          "threshold": "1",
+          "total": "9",
+          "witness_sha256": "9dd143ab09ef8cf3c3debaf41ee70a10d6ee2fc72c08042d24563fd430581b38"
+        },
+        "gain": "-9/512",
+        "recovery": "4458165466158115008210471/309485009821345068724781056",
+        "recovery_deletion": {
+          "count": 13,
+          "excess": "393360364435077045/288230376151711744",
+          "removed": "2147332667829631093/288230376151711744",
+          "status": "erasable",
+          "survives": 12,
+          "threshold": "2108139787733839/4503599627370496",
+          "total": "4458165466158115008210471/604462909807314587353088",
+          "witness_sha256": "33baf3a064ba7238ab55da039e1176205913b38ba8939f088f885385028b0d98"
+        },
+        "regime": "baseline",
+        "theorem": "StudyMargins.causal_discovery_primary_stress"
+      }
+    },
+    "question": "When does conditioning on an imperfect compliance audit improve graph recovery?",
+    "recovery": "Brier loss for the posterior probability of a fork.",
+    "study": "08.primary",
+    "unit": "graph misclassification loss per campaign"
+  },
+  "second": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 289,
+          "excess": "947576045014631186013607/302231454903657293676544",
+          "removed": "1138481302610716720274855/302231454903657293676544",
+          "status": "erasable",
+          "survives": 288,
+          "threshold": "10079526147338737/4611686018427387904",
+          "total": "1137971457371364965422103/302231454903657293676544",
+          "witness_sha256": "87d461bba9439d74f96f36372c406852d05b56864daeeea50134ebfe16495319"
+        },
+        "gain": "-1137971457371364965422103/154742504910672534362390528",
+        "recovery": "1758194496636940019/36893488147419103232",
+        "recovery_deletion": {
+          "count": 294,
+          "excess": "1119098819102089431/72057594037927936",
+          "removed": "1760344364722455495/72057594037927936",
+          "status": "erasable",
+          "survives": 293,
+          "threshold": "272638412253557/9007199254740992",
+          "total": "1758194496636940019/72057594037927936",
+          "witness_sha256": "e5ee8942cd0ca4c1186bcb2a2e07ffc38ed0af88372976255a5623b3a314cfc1"
+        },
+        "regime": "baseline",
+        "theorem": "StudyMargins.causal_discovery_second_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 434,
+          "excess": "474312281979763061981236415/19342813113834066795298816",
+          "removed": "495573651576075135955029183/19342813113834066795298816",
+          "status": "erasable",
+          "survives": 433,
+          "threshold": "23359933312930351/9223372036854775808",
+          "total": "495565102079764872647331007/19342813113834066795298816",
+          "witness_sha256": "6440712d622c1ee5a8956a13596cf21990dae3a3546a1659425441bdef747a92"
+        },
+        "gain": "-495565102079764872647331007/9903520314283042199192993792",
+        "recovery": "2951988911738701841/18446744073709551616",
+        "recovery_deletion": {
+          "count": 434,
+          "excess": "1203616024467643359/18014398509481984",
+          "removed": "46141408910305175/562949953421312",
+          "status": "erasable",
+          "survives": 433,
+          "threshold": "1257645440839273/36028797018963968",
+          "total": "2951988911738701841/36028797018963968",
+          "witness_sha256": "48aded75985acb0ac8b67d61fca7f358ac3a4297ffdd8efcf66c0c9012b31a2b"
+        },
+        "regime": "baseline",
+        "theorem": "StudyMargins.causal_discovery_second_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 494,
+          "excess": "24768709149631872318825/295147905179352825856",
+          "removed": "38009217844219776843113/295147905179352825856",
+          "status": "erasable",
+          "survives": 493,
+          "threshold": "1635903880574203/18014398509481984",
+          "total": "37997820884396188450153/295147905179352825856",
+          "witness_sha256": "cdf0814d48186e85fb0357e542d1fb1d91d9bffac9de034b7bdf35b3c76f3867"
+        },
+        "gain": "37997820884396188450153/151115727451828646838272",
+        "recovery": "-3362858506754323405/9223372036854775808",
+        "recovery_deletion": {
+          "count": 495,
+          "excess": "1288536525039061097/9007199254740992",
+          "removed": "3363401545017009919/18014398509481984",
+          "status": "erasable",
+          "survives": 494,
+          "threshold": "1588542414017955/18014398509481984",
+          "total": "3362858506754323405/18014398509481984",
+          "witness_sha256": "2014974f72d8566494db9a8066becfa5df4a02c87a3bbdb90d193ebdfbad2279"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.causal_discovery_second_stress"
+      }
+    },
+    "question": "When does randomized encouragement recover a causal effect more accurately than treatment association?",
+    "recovery": "Absolute error in the homogeneous treatment effect.",
+    "study": "08.second",
+    "unit": "squared effect error per sample"
+  }
+}

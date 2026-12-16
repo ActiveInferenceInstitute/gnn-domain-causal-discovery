@@ -1,0 +1,406 @@
+{
+  "arms": [
+    "as_treated",
+    "assignment_instrument"
+  ],
+  "cells": [
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.12,
+      "decisive": 512,
+      "gain": [
+        0.25144848603868053,
+        0.0030598647211563393
+      ],
+      "rows_sha256": "0eaab8d8fd245d70465bd4b23a5f662909b2f63e6183ad71aa7e6b5289af7a93",
+      "value": 0.72,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.12,
+      "decisive": 512,
+      "gain": [
+        0.11969430633221198,
+        0.0031617874055403354
+      ],
+      "rows_sha256": "e4dfbaf65281831797a760b4123f62867601929c96338af70ec9819ca4451103",
+      "value": 0.54,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 27,
+          "world": 512
+        },
+        "delta": [
+          -0.13175417970646855,
+          0.00279350985371103
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.12,
+      "decisive": 512,
+      "gain": [
+        0.025077111757681476,
+        0.0031948699457360445
+      ],
+      "rows_sha256": "2d027e57f6ab4c0a0ad4b4e551fbe57cfed2fb75f983ca445d9a5c6e398786d0",
+      "value": 0.36,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 94,
+          "world": 512
+        },
+        "delta": [
+          -0.22637137428099907,
+          0.0036489163371391485
+        ]
+      }
+    },
+    {
+      "arms_differ": 511,
+      "between_contexts": null,
+      "context": 0.12,
+      "decisive": 511,
+      "gain": [
+        -0.02977878173317157,
+        0.003157146449176824
+      ],
+      "rows_sha256": "68d28001d3fd5c2bf1365daae46debb82f460561dd2347aeb847ffbeb6e4a7c4",
+      "value": 0.18,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 316,
+          "world": 512
+        },
+        "delta": [
+          -0.2812272677718521,
+          0.0040026870458583904
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.12,
+      "decisive": 512,
+      "gain": [
+        -0.050039287682891065,
+        0.0033887948341471625
+      ],
+      "rows_sha256": "3604987093830cdb7655c0d4982538b06e5afaa9215b5d726fea504b9371b6d9",
+      "value": 0.0,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 475,
+          "world": 512
+        },
+        "delta": [
+          -0.3014877737215716,
+          0.004411717303967678
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 8,
+          "world": 512
+        },
+        "delta": [
+          0.021573607718896687,
+          0.003153465251816345
+        ]
+      },
+      "context": 0.22,
+      "decisive": 512,
+      "gain": [
+        0.27302209375757724,
+        0.002404315573261175
+      ],
+      "rows_sha256": "8c628faee00e2ebb48ddf9314e7f9cf9f8cfc50bdbf36ef234ee2a38441807d8",
+      "value": 0.72,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 39,
+          "world": 512
+        },
+        "delta": [
+          0.02563701348718868,
+          0.00330437648524555
+        ]
+      },
+      "context": 0.22,
+      "decisive": 512,
+      "gain": [
+        0.14533131981940065,
+        0.0022919343532956386
+      ],
+      "rows_sha256": "b484734c666ca39ae297c07ac82b869e69e2a3efee9fabdc374ea21072c30963",
+      "value": 0.54,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 8,
+          "world": 512
+        },
+        "delta": [
+          -0.12769077393817657,
+          0.0013475190524551617
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 108,
+          "world": 512
+        },
+        "delta": [
+          0.02943952774710828,
+          0.0033405461343425573
+        ]
+      },
+      "context": 0.22,
+      "decisive": 512,
+      "gain": [
+        0.05451663950478976,
+        0.0019900280757167584
+      ],
+      "rows_sha256": "09bdf2febff3cc27948162d0ff90f3ad2402ed26e8b861f639b8e1841e8b8e4a",
+      "value": 0.36,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 36,
+          "world": 512
+        },
+        "delta": [
+          -0.21850545425278747,
+          0.0018782321193340935
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 175,
+          "world": 512
+        },
+        "delta": [
+          0.026678757594072136,
+          0.003260992422048892
+        ]
+      },
+      "context": 0.22,
+      "decisive": 512,
+      "gain": [
+        -0.003100024139099433,
+        0.0019569477514407244
+      ],
+      "rows_sha256": "81b224f1ae2552214ab5cf2a7e3113ad85c32fde3b3e41e3c7042433add22ddd",
+      "value": 0.18,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 165,
+          "world": 512
+        },
+        "delta": [
+          -0.2761221178966767,
+          0.0023433118069676076
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 77,
+          "world": 512
+        },
+        "delta": [
+          0.029569591505585392,
+          0.0031591591506312175
+        ]
+      },
+      "context": 0.22,
+      "decisive": 512,
+      "gain": [
+        -0.02046969617730567,
+        0.001580510505425517
+      ],
+      "rows_sha256": "026927b7fcf1b8952226f149dc31b36973c85265cc5ce3d3fa0f7424f6d541dd",
+      "value": 0.0,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 438,
+          "world": 512
+        },
+        "delta": [
+          -0.2934917899348829,
+          0.002554943945906684
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.12,
+    0.22
+  ],
+  "direction": "min",
+  "exploratory": true,
+  "factor": "outcome_confounding",
+  "interaction": [
+    0.007995983786688707,
+    0.0038956883196042897
+  ],
+  "labels": "e970f323ca93641d2739fd0ff3aab6f065d72fc5ecedacc2cca1346f3acb77b2",
+  "levels": [
+    0.72,
+    0.54,
+    0.36,
+    0.18,
+    0.0
+  ],
+  "n": 512,
+  "nuisance": "first_stage",
+  "protocol": "8cd555ad1a6320fb8fe4d36e4920dae0e64abe5953b2eae75a2b50c891d69289",
+  "question": "Does a stronger encouragement contrast change sensitivity to outcome confounding?",
+  "registration": "0d5d68986b1535f08346aa4aa3e68b1db8894ece",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "08.second",
+  "unit": "squared effect error per sample"
+}

@@ -1,0 +1,406 @@
+{
+  "arms": [
+    "marginal_readout",
+    "audit_conditioned"
+  ],
+  "cells": [
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 75,
+      "gain": [
+        -0.017578125,
+        0.01691323457993586
+      ],
+      "rows_sha256": "ee963f53b6daf7eb7f9561e39ca919b51cddb76c6449f0531b1444460eee5d3d",
+      "value": 0.58,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 89,
+      "gain": [
+        -0.033203125,
+        0.018385184917284043
+      ],
+      "rows_sha256": "5773da0021067295ece42b8b6dff316189fbc4514d42e4cb0c86a7a02ea90493",
+      "value": 0.67,
+      "within_context": {
+        "changed": {
+          "gain": 117,
+          "observation": 497,
+          "output": 492,
+          "output_without_score": 311,
+          "score": 181,
+          "score_without_gain": 64,
+          "score_without_output": 0,
+          "strict_rank_flip": 1,
+          "world": 497
+        },
+        "delta": [
+          -0.015625,
+          0.021405179767766746
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 79,
+      "gain": [
+        0.021484375,
+        0.01735072180696863
+      ],
+      "rows_sha256": "f3f84342a8a6038b00e0cfec190669d14d50040e35a05992caaf122182df3542",
+      "value": 0.76,
+      "within_context": {
+        "changed": {
+          "gain": 131,
+          "observation": 512,
+          "output": 508,
+          "output_without_score": 270,
+          "score": 238,
+          "score_without_gain": 107,
+          "score_without_output": 0,
+          "strict_rank_flip": 1,
+          "world": 512
+        },
+        "delta": [
+          0.0390625,
+          0.022565099174844054
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 99,
+      "gain": [
+        0.037109375,
+        0.01938296048382782
+      ],
+      "rows_sha256": "bc3d45ea0592aa6adaf140ac3ccc69328a511c4151b64d852b38b338092e0606",
+      "value": 0.85,
+      "within_context": {
+        "changed": {
+          "gain": 153,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 237,
+          "score": 275,
+          "score_without_gain": 122,
+          "score_without_output": 0,
+          "strict_rank_flip": 3,
+          "world": 512
+        },
+        "delta": [
+          0.0546875,
+          0.024765654178636038
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.62,
+      "decisive": 102,
+      "gain": [
+        0.08984375,
+        0.01934074163161626
+      ],
+      "rows_sha256": "ac592351c0ba989d23fdab279b3f8bcdebd1c8c8ba040702940c4015803b31c8",
+      "value": 0.94,
+      "within_context": {
+        "changed": {
+          "gain": 162,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 221,
+          "score": 291,
+          "score_without_gain": 129,
+          "score_without_output": 0,
+          "strict_rank_flip": 5,
+          "world": 512
+        },
+        "delta": [
+          0.107421875,
+          0.025572263050375146
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 110,
+          "observation": 0,
+          "output": 512,
+          "output_without_score": 384,
+          "score": 128,
+          "score_without_gain": 18,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          -0.0078125,
+          0.02050166881870257
+        ]
+      },
+      "context": 0.22,
+      "decisive": 125,
+      "gain": [
+        -0.025390625,
+        0.021829079025913755
+      ],
+      "rows_sha256": "fd79f8435415ebc821a6c768682993f6d6ad4be25515b0ca20347b5a2a28e4b9",
+      "value": 0.58,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 116,
+          "observation": 0,
+          "output": 512,
+          "output_without_score": 373,
+          "score": 139,
+          "score_without_gain": 23,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0078125,
+          0.021053536494172374
+        ]
+      },
+      "context": 0.22,
+      "decisive": 149,
+      "gain": [
+        -0.025390625,
+        0.0238377974938612
+      ],
+      "rows_sha256": "2e9ae7bdbca2b5f9895271c9dd88b1c4de323176f677811649db5eccead25d0c",
+      "value": 0.67,
+      "within_context": {
+        "changed": {
+          "gain": 158,
+          "observation": 497,
+          "output": 493,
+          "output_without_score": 290,
+          "score": 203,
+          "score_without_gain": 45,
+          "score_without_output": 0,
+          "strict_rank_flip": 2,
+          "world": 497
+        },
+        "delta": [
+          0.0,
+          0.025036665871572734
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 109,
+          "observation": 0,
+          "output": 512,
+          "output_without_score": 390,
+          "score": 122,
+          "score_without_gain": 13,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.021484375,
+          0.020389026951310136
+        ]
+      },
+      "context": 0.22,
+      "decisive": 126,
+      "gain": [
+        0.04296875,
+        0.02186273834254336
+      ],
+      "rows_sha256": "e0a2248d822b003281ae6f43e69d5b2337a8a88a4d8e097ddce18ce518c83a7e",
+      "value": 0.76,
+      "within_context": {
+        "changed": {
+          "gain": 189,
+          "observation": 512,
+          "output": 508,
+          "output_without_score": 221,
+          "score": 287,
+          "score_without_gain": 98,
+          "score_without_output": 0,
+          "strict_rank_flip": 4,
+          "world": 512
+        },
+        "delta": [
+          0.068359375,
+          0.027551947763042015
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 100,
+          "observation": 0,
+          "output": 512,
+          "output_without_score": 407,
+          "score": 105,
+          "score_without_gain": 5,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0234375,
+          0.019522839431777406
+        ]
+      },
+      "context": 0.22,
+      "decisive": 131,
+      "gain": [
+        0.060546875,
+        0.022215518408887185
+      ],
+      "rows_sha256": "e45f6fced50abf6bc0449d0d00229165514da203f75fafe3f85d044a196c375d",
+      "value": 0.85,
+      "within_context": {
+        "changed": {
+          "gain": 203,
+          "observation": 512,
+          "output": 510,
+          "output_without_score": 203,
+          "score": 307,
+          "score_without_gain": 104,
+          "score_without_output": 0,
+          "strict_rank_flip": 1,
+          "world": 512
+        },
+        "delta": [
+          0.0859375,
+          0.02780131126776122
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 107,
+          "observation": 0,
+          "output": 512,
+          "output_without_score": 393,
+          "score": 119,
+          "score_without_gain": 12,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.001953125,
+          0.020222856239580995
+        ]
+      },
+      "context": 0.22,
+      "decisive": 139,
+      "gain": [
+        0.091796875,
+        0.022688984919419564
+      ],
+      "rows_sha256": "ae065eb43a6e68366514d417078138cd57759182802ba654e6b8e0ebde941b01",
+      "value": 0.94,
+      "within_context": {
+        "changed": {
+          "gain": 208,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 180,
+          "score": 332,
+          "score_without_gain": 124,
+          "score_without_output": 0,
+          "strict_rank_flip": 12,
+          "world": 512
+        },
+        "delta": [
+          0.1171875,
+          0.03009539919209912
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.62,
+    0.22
+  ],
+  "direction": "min",
+  "exploratory": true,
+  "factor": "accuracy",
+  "interaction": [
+    0.009765625,
+    0.027988509578597276
+  ],
+  "labels": "4abbf386d50c57d5b36814a70051f9ff7e935bdd270807764f026f5ee919080b",
+  "levels": [
+    0.58,
+    0.67,
+    0.76,
+    0.85,
+    0.94
+  ],
+  "n": 512,
+  "nuisance": "model_compliance",
+  "protocol": "7b088e0e2a4ce870d027163e33bef79cab4bd82fa45efc5383796b1f1a0550f8",
+  "question": "Does calibrating assumed compliance change the value of a better audit?",
+  "registration": "0d5d68986b1535f08346aa4aa3e68b1db8894ece",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "08.primary",
+  "unit": "graph misclassification loss per campaign"
+}
