@@ -189,3 +189,99 @@ Removing outcome confounding reversed the ranking while encouragement stayed wea
 ## Limits of the comparison
 
 The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
+
+
+# Exploratory sensitivity of the comparisons
+
+We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication.
+
+## Changing two assumptions together
+
+Write $g_i(a,b)$ for the oriented gain on label $i$. The registered parameter moves from the stressed value $a_0$ to the restored value $a_1$. We repeat that comparison after changing a second parameter from $b_0$ to $b_1$. For each label we calculate
+
+$$
+I_i = [g_i(a_1,b_1)-g_i(a_0,b_1)]-[g_i(a_1,b_0)-g_i(a_0,b_0)].
+$$ {#eq:twofactors}
+
+The interaction in [@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
+
+## Graph error avoided
+
+Does calibrating assumed compliance change the value of a better audit?
+
+The proposal `audit_conditioned` competes with `marginal_readout`. Gain is measured in graph misclassification loss per campaign. The two gain columns vary `model_compliance`.
+
+| Accuracy | Original 0.62, gain (SE) | Alternate 0.22, gain (SE) |
+| --- | --- | --- |
+| 0.58 | -0.017578 (0.016913) | -0.025391 (0.021829) |
+| 0.67 | -0.033203 (0.018385) | -0.025391 (0.023838) |
+| 0.76 | 0.021484 (0.017351) | 0.042969 (0.021863) |
+| 0.85 | 0.037109 (0.019383) | 0.060547 (0.022216) |
+| 0.94 | 0.089844 (0.019341) | 0.091797 (0.022689) |
+
+The original endpoint change was 0.10742 (0.025572). The alternative change was 0.11719 (0.030095). Their paired interaction was **0.0097656 (0.027989)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 512 labels, the pair of policy outputs for 512 and the pair of scores for 291. The gain changed for 162 labels. The winning policy switched strictly for 5. A policy output can include a probability even when the terminal action stays the same.
+
+Better audit accuracy first lowers and then raises the advantage of conditioning on compliance. Both settings cross from negative to positive between 0.67 and 0.76. A changed posterior can preserve the final graph choice, so the posterior record alone overstates decision sensitivity.
+
+## Squared effect error avoided
+
+Does a stronger encouragement contrast change sensitivity to outcome confounding?
+
+The proposal `assignment_instrument` competes with `as_treated`. Gain is measured in squared effect error per sample. The two gain columns vary `first_stage`.
+
+| Outcome confounding | Original 0.12, gain (SE) | Alternate 0.22, gain (SE) |
+| --- | --- | --- |
+| 0.72 | 0.25145 (0.0030599) | 0.27302 (0.0024043) |
+| 0.54 | 0.11969 (0.0031618) | 0.14533 (0.0022919) |
+| 0.36 | 0.025077 (0.0031949) | 0.054517 (0.00199) |
+| 0.18 | -0.029779 (0.0031571) | -0.0031 (0.0019569) |
+| 0.0 | -0.050039 (0.0033888) | -0.02047 (0.0015805) |
+
+The original endpoint change was -0.30149 (0.0044117). The alternative change was -0.29349 (0.0025549). Their paired interaction was **0.007996 (0.0038957)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 512 labels, the pair of policy outputs for 512 and the pair of scores for 512. The gain changed for 512 labels. The winning policy switched strictly for 475. A policy output can include a probability even when the terminal action stays the same.
+
+Reducing outcome confounding moves the advantage of the assignment instrument through zero even with stronger encouragement. In the original context, 475 labels reverse the better estimator between endpoints. The greater variance of an instrumental estimate matters when confounding bias is small.
+
+The two cover panels show these gains in their respective units. Bars represent one paired standard error within a cell. A line joins evaluated settings to guide the eye. It does not specify an interpolation law.
+
+## What is recovery worth?
+
+Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For this hypothetical tradeoff,
+
+$$
+U(t)=g-tr,\qquad
+(\forall t\geq 0,\ U(t)>0)\ \Longleftrightarrow\ (g>0\ \land\ r\leq 0).
+$$ {#eq:recoverysign}
+
+The equivalence in [@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score. The weight measures an additional preference and needs a separate justification before practical use.
+
+## How concentrated is a strict lead?
+
+Orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded by
+
+$$
+\sum_{i\in D} x_i\ \leq\ kz+\sum_i\max(0,x_i-z).
+$$ {#eq:omitpairs}
+
+Each term is at most its capped part plus the positive excess. Sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie. If every pair favors one policy, no such prefix exists. The bound in [@eq:omitpairs] holds regardless of the probability that a particular pair goes missing.
+
+| Setting | Study I omissions | Study II omissions |
+|:---|---:|---:|
+| Mechanism | 39 | 289 |
+| Stress | 9 | 494 |
+| Restored | 46 | 434 |
+
+The baseline’s advantage for graph classification under stress can disappear after nine targeted omissions. The proposal’s stress advantage for effect estimation survives any 493 omissions. Weighting recovery loss more heavily cannot reverse either ranking because the respective leading arm also has the lower mean recovery loss.
+
+The accompanying Lean development proves the conditional inequalities and checks recorded comparisons. The proofs do not establish field validity or the appropriateness of any recovery weight.
+
+## When a better measurement and a better instrument diverge
+
+An audit changes what the analyst can infer about an attempted intervention. It need not change the intervention itself [@eberhardt2007interventions]. In the stressed graph experiment, every equal-score pair had different recorded outputs. This makes the probability assigned to the true graph an especially useful companion to the winning graph. A threshold can hide a change in confidence, and a wrong audit model can make that confidence unwarranted.
+
+A prospective diagnostic would reserve trials with independently observed completion. Calibrate the audit on earlier trials and score predicted probabilities and graph choices separately in later blocks. Compare an audit with errors that depend on the assigned target against one with a single error rate. A gain confined to the latter simulation would weaken any claim that marginal accuracy alone predicts the value of auditing.
+
+The encouragement experiment scores error against a homogeneous effect. With heterogeneous effects, random assignment, exclusion, monotonicity and a nonzero first stage can instead identify an average for compliers [@angrist1996]. Changing that target would change the meaning of recovery. In a follow-up simulation, vary uptake and outcome confounding independently while retaining the principal strata and their potential outcomes for scoring. Report the assignment effect, the first stage, the frequency of fallback and the error among admitted ratios alongside unconditional error. If the apparent advantage survives only because the fallback suppresses unstable ratios, attribute it to the complete decision rule. A successful comparison under those conditions cannot validate the exclusion restriction in an observational application.
