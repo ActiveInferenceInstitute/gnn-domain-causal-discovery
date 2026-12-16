@@ -2,7 +2,7 @@ paper:
   title: Experimental identification under incomplete compliance and confounding
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Chain, fork and collider on three binary nodes
+    alt: Paired mean gains with standard errors for Graph error avoided and Squared effect error avoided under two alternative settings.
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md
@@ -14,8 +14,8 @@ authors:
   email: daniel@activeinference.institute
   orcid: 0000-0001-6232-9096
 publication:
-  release_status: unreleased
-  doi_status: 10.5281/zenodo.25247923 (reserved)
+  release_status: published
+  doi: 10.5281/zenodo.25247923
 metadata:
   language: en
 manuscript_dir: docs/manuscript
