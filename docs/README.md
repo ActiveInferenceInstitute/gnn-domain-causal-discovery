@@ -1,8 +1,8 @@
 # Developer guide
 
-[Project entry](../README.md) · [Methods](methods.md) · [Codex handoff](HANDOFF.md) · [Working agreement](../AGENTS.md) · [Program standards](https://github.com/ActiveInferenceInstitute/gnn-research/blob/main/STANDARDS.md)
+[Project entry](../README.md) · [Methods](methods.md) · [Contribute](HANDOFF.md) · [Working agreement](../AGENTS.md) · [Program standards](https://github.com/ActiveInferenceInstitute/gnn-research/blob/main/STANDARDS.md)
 
-Run the offline gate with `PYTHON=python3.12 sh run.sh` or `PYTHON=python3.13 sh run.sh`. It discovers domain and reference tests and checks the starter GNN parser record. Use `uv run --frozen --offline python -m unittest discover -s tests` for a locked environment. The domain model uses a project-specific procedural binding checked by `python3 experiment.py --check-model` and by the domain tests.
+Run the offline checks from the root with `PYTHON=python3.15 sh run.sh check` and `PYTHON=python3.14 sh run.sh check`. Git and a POSIX shell are required. The reference path works from this checkout alone. See [the paper](../paper/gnn-domain-causal-discovery.pdf) and [the build guide](manuscript/README.md) for the separate rendering prerequisites. The [study descriptions](../studies/synthesis.md) explain the paired comparisons. Use `--sample` to select the dataset independently of the backend. The original control and its fixtures are documented below.
 
 - `fixtures/small.json` defines the baseline candidates, prior, and trial schedule, plus an evaluator-only fourth mechanism for the confounding challenge.
 - `src/gnn_causal_discovery/scm.py` defines configuration parsing, exact causal laws, and the seeded event generator. `bayes.py` and `design.py` consume the immutable public observations and implement Bayesian updates and policies.

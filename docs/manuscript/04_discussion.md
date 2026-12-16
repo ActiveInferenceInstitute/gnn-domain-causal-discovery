@@ -139,3 +139,53 @@ An independent generator samples the joint liability, receipt and outcome law wi
 Stress changed the mean gain by 0.2544 (paired SE 0.003638). The complete policy outputs differed in 512 mechanism worlds and 512 stress worlds. The recovery endpoint was absolute error in the homogeneous treatment effect. Its proposed-minus-comparator contrast was 0.04552 under the mechanism and -0.3602 under stress.
 
 Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.9747 to 0.9728.
+
+# Prospective replication and sensitivity
+
+We committed each protocol and the executable scoring rules to the public repository before drawing any labels for this replication. We used 512 fresh labels per study. Each label defines a matched comparison under the mechanism and stress settings. A diagnostic run restores one factor in the stress setting to its mechanism value. It shares that label and contributes no extra independent observation.
+
+The primary estimate is the mean gain under stress. A positive gain favors the proposed policy in the study’s own units. Write $g_i(s)$ for the signed gain on label $i$ in setting $s$. If $r$ restores a single factor of the stress setting $s$, the paired sensitivity estimate and its Monte Carlo standard error are
+
+$$
+d_i = g_i(r)-g_i(s), \qquad
+\bar d=\frac{1}{n}\sum_i d_i, \qquad
+\mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+$$ {#eq:pairedrestore}
+
+The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses below give paired standard errors. A tie means equal utility on one label. The last column counts ties on which the full reference outputs differ, including differences in reported probabilities.
+
+## Audit-conditioned causal discovery
+
+Does improving the compliance audit alter posterior recovery before graph decisions change? The diagnostic changes `accuracy` from 0.58 to 0.94. We measure gain in graph misclassification loss per campaign.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 0.07617 (0.01727) | 60 | 431 | 21 | 431 |
+| Stress | −0.01758 (0.01691) | 33 | 437 | 42 | 437 |
+| Restored | 0.08984 (0.01934) | 74 | 410 | 28 | 410 |
+
+Stress minus mechanism was −0.09375 (0.0219). Restoration minus stress was 0.1074 (0.02557). The recovery endpoint was brier loss for the posterior probability of a fork. Its stress difference, proposed minus baseline, was 0.01441 (0.008496).
+
+Restoring audit accuracy moved the gain from slightly negative to positive. Many distinct outputs incur the same classification loss. Probabilistic recovery and the final graph choice answer different questions here.
+
+**Decision boundary.** Under a fixed fork probability, the excess expected Brier loss is the squared distance from that probability. Forecasts on the same side of the decision threshold can give identical classifications and different Brier losses.
+
+## Encouragement under latent confounding
+
+Does removing outcome confounding eliminate the benefit of encouragement when the first stage remains weak? The diagnostic changes `outcome_confounding` from 0.72 to 0.0. We measure gain in squared effect error per sample.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | −0.007354 (0.0004825) | 90 | 0 | 422 | 0 |
+| Stress | 0.2514 (0.00306) | 505 | 0 | 7 | 0 |
+| Restored | −0.05004 (0.003389) | 34 | 0 | 478 | 0 |
+
+Stress minus mechanism was 0.2588 (0.003126). Restoration minus stress was −0.3015 (0.004412). The recovery endpoint was absolute error in the homogeneous treatment effect. Its stress difference, proposed minus baseline, was −0.3646 (0.005407).
+
+Removing outcome confounding reversed the ranking while encouragement stayed weak. The advantage under stress therefore depends on the competing estimate being biased enough to compensate for the instrument’s sampling variability.
+
+**Decision boundary.** With 450 observations per arm, a receipt-count gap of 45 reaches the one-tenth first-stage cutoff exactly. When the ratio is admitted and unclipped, it beats the zero fallback in squared error exactly when it has the same strict sign as the effect and less than twice its magnitude.
+
+## Limits of the comparison
+
+The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.

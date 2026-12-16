@@ -1,0 +1,141 @@
+{
+  "backend": "rxinfer",
+  "input_sha256": "9ff7903b4566afd0dc3aa42a765e47649717e4847a607740ae0a5063c5e98b00",
+  "ledger": "21bc24b3ea9b147c917248de066377c3a8f94376893189dc9529ae278922d0e8",
+  "prior": 0.5,
+  "project": "89e5eee20824ea346a798c375b3d54b9e1b5b2d37303c3a828a37a51dbca449a",
+  "result": {
+    "filters": [
+      {
+        "generated_model": "08.primary/mechanism/actual-compliance",
+        "smoothed_posteriors": [
+          [
+            0.37515541409547365,
+            0.6248445859045263
+          ],
+          [
+            0.3751554140956961,
+            0.6248445859043039
+          ]
+        ],
+        "worker_posteriors": [
+          [
+            0.3815945465323059,
+            0.6184054534676942
+          ],
+          [
+            0.3751554140956961,
+            0.6248445859043039
+          ]
+        ]
+      },
+      {
+        "generated_model": "08.primary/restored/actual-compliance",
+        "smoothed_posteriors": [
+          [
+            0.3886203926471942,
+            0.6113796073528057
+          ],
+          [
+            0.3886203926474051,
+            0.611379607352595
+          ]
+        ],
+        "worker_posteriors": [
+          [
+            0.3914643483415249,
+            0.6085356516584751
+          ],
+          [
+            0.3886203926474051,
+            0.611379607352595
+          ]
+        ]
+      },
+      {
+        "generated_model": "08.primary/stress/actual-compliance",
+        "smoothed_posteriors": [
+          [
+            0.4295663236775292,
+            0.5704336763224708
+          ],
+          [
+            0.4295663236775616,
+            0.5704336763224385
+          ]
+        ],
+        "worker_posteriors": [
+          [
+            0.4564927875744108,
+            0.5435072124255893
+          ],
+          [
+            0.4295663236775616,
+            0.5704336763224385
+          ]
+        ]
+      }
+    ],
+    "results": [
+      {
+        "conditional": [
+          60.5,
+          21.5
+        ],
+        "decisive": [
+          81.5,
+          431.5
+        ],
+        "phase": "mechanism",
+        "predictive": [
+          0.11721461512860742,
+          0.8411306042884991,
+          0.04165478058289355
+        ],
+        "study": "08.primary"
+      },
+      {
+        "conditional": [
+          74.5,
+          28.5
+        ],
+        "decisive": [
+          102.5,
+          410.5
+        ],
+        "phase": "restored",
+        "predictive": [
+          0.14451919983345635,
+          0.8001949317738791,
+          0.05528586839266451
+        ],
+        "study": "08.primary"
+      },
+      {
+        "conditional": [
+          33.5,
+          42.5
+        ],
+        "decisive": [
+          75.5,
+          437.5
+        ],
+        "phase": "stress",
+        "predictive": [
+          0.06487252487945008,
+          0.8528265107212476,
+          0.08230096439930235
+        ],
+        "study": "08.primary"
+      }
+    ],
+    "runtime": {
+      "JSON": "1.13.4",
+      "RxInfer": "6.2.0",
+      "julia": "1.13.4"
+    }
+  },
+  "sample": "registered",
+  "study": "08.primary",
+  "worker": "3ed9b44d7d41f488ea6dfc5ababdac5010cc95e0596448146a01894e7c414bf1"
+}

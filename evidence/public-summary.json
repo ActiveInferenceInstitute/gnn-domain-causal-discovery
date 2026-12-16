@@ -1,0 +1,336 @@
+{
+  "studies": {
+    "primary": {
+      "labels": "4abbf386d50c57d5b36814a70051f9ff7e935bdd270807764f026f5ee919080b",
+      "phases": {
+        "mechanism": {
+          "changed": 512,
+          "changed_ties": 431,
+          "gain": [
+            0.076171875,
+            0.017269645239285366
+          ],
+          "losses": 21,
+          "n": 512,
+          "priors": {
+            "0.5": {
+              "conditional": [
+                60.5,
+                21.5
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                81.5,
+                431.5
+              ],
+              "predictive": [
+                0.11721461512860744,
+                0.841130604288499,
+                0.041654780582893555
+              ]
+            },
+            "1.0": {
+              "conditional": [
+                61.0,
+                22.0
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                82.0,
+                432.0
+              ],
+              "predictive": [
+                0.11724719891238104,
+                0.8404669260700389,
+                0.04228587501758004
+              ]
+            }
+          },
+          "recovery": [
+            -0.058461372090990726,
+            0.008478223169390463
+          ],
+          "ties": 431,
+          "wins": 60
+        },
+        "restored": {
+          "changed": 512,
+          "changed_ties": 410,
+          "gain": [
+            0.08984375,
+            0.01934074163161626
+          ],
+          "losses": 28,
+          "n": 512,
+          "priors": {
+            "0.5": {
+              "conditional": [
+                74.5,
+                28.5
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                102.5,
+                410.5
+              ],
+              "predictive": [
+                0.14451919983345635,
+                0.8001949317738791,
+                0.05528586839266451
+              ]
+            },
+            "1.0": {
+              "conditional": [
+                75.0,
+                29.0
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                103.0,
+                411.0
+              ],
+              "predictive": [
+                0.14451137384016763,
+                0.7996108949416343,
+                0.05587773121819815
+              ]
+            }
+          },
+          "recovery": [
+            -0.08243527739713777,
+            0.010240404150485848
+          ],
+          "ties": 410,
+          "wins": 74
+        },
+        "stress": {
+          "changed": 512,
+          "changed_ties": 437,
+          "gain": [
+            -0.017578125,
+            0.01691323457993586
+          ],
+          "losses": 42,
+          "n": 512,
+          "priors": {
+            "0.5": {
+              "conditional": [
+                33.5,
+                42.5
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                75.5,
+                437.5
+              ],
+              "predictive": [
+                0.06487252487945008,
+                0.8528265107212476,
+                0.08230096439930233
+              ]
+            },
+            "1.0": {
+              "conditional": [
+                34.0,
+                43.0
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                76.0,
+                438.0
+              ],
+              "predictive": [
+                0.06528879680630652,
+                0.8521400778210118,
+                0.08257112537268178
+              ]
+            }
+          },
+          "recovery": [
+            0.014405109535778999,
+            0.00849646654035592
+          ],
+          "ties": 437,
+          "wins": 33
+        }
+      },
+      "protocol": "7b088e0e2a4ce870d027163e33bef79cab4bd82fa45efc5383796b1f1a0550f8",
+      "restoration": [
+        0.107421875,
+        0.025572263050375146
+      ],
+      "schema": "gnn-public-pairs/v2",
+      "shift": [
+        -0.09375,
+        0.021901629723381714
+      ],
+      "study": "08.primary"
+    },
+    "second": {
+      "labels": "e970f323ca93641d2739fd0ff3aab6f065d72fc5ecedacc2cca1346f3acb77b2",
+      "phases": {
+        "mechanism": {
+          "changed": 512,
+          "changed_ties": 0,
+          "gain": [
+            -0.007353968181064901,
+            0.00048248726860021686
+          ],
+          "losses": 422,
+          "n": 512,
+          "priors": {
+            "0.5": {
+              "conditional": [
+                90.5,
+                422.5
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                512.5,
+                0.5
+              ],
+              "predictive": [
+                0.17624131261660758,
+                0.0009746588693957392,
+                0.8227840285139967
+              ]
+            },
+            "1.0": {
+              "conditional": [
+                91.0,
+                423.0
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                513.0,
+                1.0
+              ],
+              "predictive": [
+                0.17669836030825598,
+                0.0019455252918288979,
+                0.8213561143999151
+              ]
+            }
+          },
+          "recovery": [
+            0.04765595732264571,
+            0.002390631533228808
+          ],
+          "ties": 0,
+          "wins": 90
+        },
+        "restored": {
+          "changed": 512,
+          "changed_ties": 0,
+          "gain": [
+            -0.050039287682891065,
+            0.0033887948341471625
+          ],
+          "losses": 478,
+          "n": 512,
+          "priors": {
+            "0.5": {
+              "conditional": [
+                34.5,
+                478.5
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                512.5,
+                0.5
+              ],
+              "predictive": [
+                0.06718591475439736,
+                0.0009746588693957392,
+                0.9318394263762069
+              ]
+            },
+            "1.0": {
+              "conditional": [
+                35.0,
+                479.0
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                513.0,
+                1.0
+              ],
+              "predictive": [
+                0.06796090781086768,
+                0.0019455252918288979,
+                0.9300935668973035
+              ]
+            }
+          },
+          "recovery": [
+            0.16002763956301103,
+            0.005757868977705848
+          ],
+          "ties": 0,
+          "wins": 34
+        },
+        "stress": {
+          "changed": 512,
+          "changed_ties": 0,
+          "gain": [
+            0.25144848603868053,
+            0.0030598647211563393
+          ],
+          "losses": 7,
+          "n": 512,
+          "priors": {
+            "0.5": {
+              "conditional": [
+                505.5,
+                7.5
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                512.5,
+                0.5
+              ],
+              "predictive": [
+                0.984419707488344,
+                0.0009746588693957392,
+                0.014605633642260267
+              ]
+            },
+            "1.0": {
+              "conditional": [
+                506.0,
+                8.0
+              ],
+              "conditional_identified": true,
+              "decisive": [
+                513.0,
+                1.0
+              ],
+              "predictive": [
+                0.98252055292283,
+                0.0019455252918288979,
+                0.01553392178534113
+              ]
+            }
+          },
+          "recovery": [
+            -0.3646018498784397,
+            0.005406556709406398
+          ],
+          "ties": 0,
+          "wins": 505
+        }
+      },
+      "protocol": "8cd555ad1a6320fb8fe4d36e4920dae0e64abe5953b2eae75a2b50c891d69289",
+      "restoration": [
+        -0.3014877737215716,
+        0.004411717303967678
+      ],
+      "schema": "gnn-public-pairs/v2",
+      "shift": [
+        0.25880245421974546,
+        0.0031264632953172953
+      ],
+      "study": "08.second"
+    }
+  }
+}
