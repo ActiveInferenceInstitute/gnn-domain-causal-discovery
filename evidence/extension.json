@@ -1,0 +1,470 @@
+{
+  "best": [
+    {
+      "excess_posterior_log_loss": 0.0002496402095062658,
+      "percent": {
+        "high_rate": 31.982421875,
+        "known_rate": 38.427734375,
+        "low_rate": 44.873046875,
+        "refreshed_model_on_shared_data": 38.427734375,
+        "unknown_shared_rate": 38.427734375
+      },
+      "readout": "X",
+      "risks": {
+        "high_rate": "655/2048",
+        "known_rate": "787/2048",
+        "low_rate": "919/2048",
+        "refreshed_model_on_shared_data": "787/2048",
+        "unknown_shared_rate": "787/2048"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561875,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XY",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561967,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XYZ",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XY+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XYZ+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    }
+  ],
+  "mixture_prior": "equal",
+  "plot": {
+    "caption": "Lowest exact two-trial error across fixed schedules. The intervention success probability is hidden and shared within each pair. +a denotes a recorded success indicator.",
+    "labels": [
+      "X",
+      "XY",
+      "XYZ",
+      "XY+a",
+      "XYZ+a"
+    ],
+    "title": "Which intervention details improve graph classification?",
+    "unit": "Bayes error (%)",
+    "values": [
+      38.427734375,
+      35.3515625,
+      35.3515625,
+      34.912109375,
+      34.912109375
+    ]
+  },
+  "rates": [
+    "1/4",
+    "3/4"
+  ],
+  "rows": [
+    {
+      "excess_posterior_log_loss": 0.0002496402095062658,
+      "percent": {
+        "high_rate": 31.982421875,
+        "known_rate": 38.427734375,
+        "low_rate": 44.873046875,
+        "refreshed_model_on_shared_data": 38.427734375,
+        "unknown_shared_rate": 38.427734375
+      },
+      "readout": "X",
+      "risks": {
+        "high_rate": "655/2048",
+        "known_rate": "787/2048",
+        "low_rate": "919/2048",
+        "refreshed_model_on_shared_data": "787/2048",
+        "unknown_shared_rate": "787/2048"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0002496402095062658,
+      "percent": {
+        "high_rate": 31.982421875,
+        "known_rate": 38.427734375,
+        "low_rate": 44.873046875,
+        "refreshed_model_on_shared_data": 38.427734375,
+        "unknown_shared_rate": 38.427734375
+      },
+      "readout": "X",
+      "risks": {
+        "high_rate": "655/2048",
+        "known_rate": "787/2048",
+        "low_rate": "919/2048",
+        "refreshed_model_on_shared_data": "787/2048",
+        "unknown_shared_rate": "787/2048"
+      },
+      "schedule": [
+        0,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0002496402095062658,
+      "percent": {
+        "high_rate": 31.982421875,
+        "known_rate": 38.427734375,
+        "low_rate": 44.873046875,
+        "refreshed_model_on_shared_data": 38.427734375,
+        "unknown_shared_rate": 38.427734375
+      },
+      "readout": "X",
+      "risks": {
+        "high_rate": "655/2048",
+        "known_rate": "787/2048",
+        "low_rate": "919/2048",
+        "refreshed_model_on_shared_data": "787/2048",
+        "unknown_shared_rate": "787/2048"
+      },
+      "schedule": [
+        1,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561875,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XY",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561875,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XY",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        0,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561875,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XY",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        1,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561967,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XYZ",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561967,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XYZ",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        0,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.00034497287299561967,
+      "percent": {
+        "high_rate": 28.90625,
+        "known_rate": 35.3515625,
+        "low_rate": 41.796875,
+        "refreshed_model_on_shared_data": 35.3515625,
+        "unknown_shared_rate": 35.3515625
+      },
+      "readout": "XYZ",
+      "risks": {
+        "high_rate": "37/128",
+        "known_rate": "181/512",
+        "low_rate": "107/256",
+        "refreshed_model_on_shared_data": "181/512",
+        "unknown_shared_rate": "181/512"
+      },
+      "schedule": [
+        1,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XY+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XY+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        0,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XY+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        1,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XYZ+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        0,
+        0
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XYZ+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        0,
+        1
+      ]
+    },
+    {
+      "excess_posterior_log_loss": 0.0,
+      "percent": {
+        "high_rate": 28.466796875,
+        "known_rate": 34.912109375,
+        "low_rate": 41.357421875,
+        "refreshed_model_on_shared_data": 34.912109375,
+        "unknown_shared_rate": 34.912109375
+      },
+      "readout": "XYZ+a",
+      "risks": {
+        "high_rate": "583/2048",
+        "known_rate": "715/2048",
+        "low_rate": "847/2048",
+        "refreshed_model_on_shared_data": "715/2048",
+        "unknown_shared_rate": "715/2048"
+      },
+      "schedule": [
+        1,
+        1
+      ]
+    }
+  ]
+}

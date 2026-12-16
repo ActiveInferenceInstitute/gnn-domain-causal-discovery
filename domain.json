@@ -1,0 +1,13 @@
+{
+  "id": "08",
+  "repository": "gnn-domain-causal-discovery",
+  "historical": "gnn-causal-discovery",
+  "branch": "codex/08-causal-discovery",
+  "case": "08-causal-discovery",
+  "baseline": "8131d9f0d05f913e1f9c94c90fda71995c18e1a1",
+  "studies": [
+    "primary",
+    "second"
+  ],
+  "capabilities": []
+}

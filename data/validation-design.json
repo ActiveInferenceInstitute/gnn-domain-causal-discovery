@@ -1,0 +1,27 @@
+{
+  "measurements": {
+    "encouragement": {
+      "counts": [
+        44,
+        45,
+        46
+      ],
+      "diagnostics": "3dee2a95b32f13863311aa18f5602fbb3859ce00d5fd5708d79e014173654675",
+      "new_fallbacks": 34,
+      "new_mse": 0.047859080487,
+      "old_mse": 0.046227136042,
+      "only_changed": [
+        60005,
+        60019,
+        60096
+      ],
+      "original_fallbacks": 37,
+      "per_arm": 450
+    },
+    "graph_flips": [
+      77,
+      77
+    ]
+  },
+  "source": "855c12e8964a3c6671938bfc166cb6d3ad4e266b8e213cc242046c40e138c448"
+}

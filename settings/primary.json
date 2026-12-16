@@ -1,0 +1,11 @@
+{
+  "development": {},
+  "mechanism": {
+    "accuracy": 0.94,
+    "compliance": 0.4
+  },
+  "stress": {
+    "accuracy": 0.58,
+    "compliance": 0.22
+  }
+}

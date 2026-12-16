@@ -1,0 +1,19 @@
+{
+  "primary": {
+    "assumptions": "(q sensitivity : ℝ) (h : sensitivity = 0)",
+    "model": "957798d7f16e261fca674945516604306145565cce53a41c46b358d19ec349a7",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationCausalDiscovery.uninformative_readout"
+    ]
+  },
+  "second": {
+    "assumptions": "(high low : ℕ)",
+    "model": "7a9055888d36f88a72e5199ecb6950c7a98a623020b6f9f9057097bcd40e7766",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationCausalDiscovery.inclusive_tenth",
+      "ValidationCausalDiscovery.fallback_error"
+    ]
+  }
+}

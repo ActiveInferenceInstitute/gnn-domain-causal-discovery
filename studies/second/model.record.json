@@ -1,0 +1,337 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "unmeasured_confounder",
+        "type": "float"
+      }
+    ],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "unmeasured_confounder",
+        ">",
+        "assignment_treatment_outcome"
+      ],
+      [
+        "assignment_treatment_outcome",
+        ">",
+        "effect_estimate"
+      ],
+      [
+        "effect_estimate",
+        ">",
+        "outcome"
+      ],
+      [
+        "unmeasured_confounder",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "assignment_treatment_outcome=observe(unmeasured_confounder)\neffect_estimate=decide(assignment_treatment_outcome)\noutcome=score(unmeasured_confounder,effect_estimate)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "first_stage": 0.36,
+      "magnitude": 0.2,
+      "min_first_stage": 0.1,
+      "outcome_confounding": 0.67,
+      "per_arm": 450,
+      "treatment_confounding": 0.63
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "When does randomized encouragement recover a causal effect more accurately than treatment association? Use the randomized assignment contrast and measured first stage to estimate the effect of receipt. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Encouragement under latent confounding",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 0,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "assignment_treatment_outcome": "Observation",
+      "effect_estimate": "Action",
+      "outcome": "Outcome",
+      "unmeasured_confounder": "HiddenState"
+    },
+    "passive_model": false,
+    "state_factors": [],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "assignment_treatment_outcome",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "effect_estimate",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "When does randomized encouragement recover a causal effect more accurately than treatment association? Use the randomized assignment contrast and measured first stage to estimate the effect of receipt. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "unmeasured_confounder"
+        ],
+        "targets": [
+          "assignment_treatment_outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "assignment_treatment_outcome"
+        ],
+        "targets": [
+          "effect_estimate"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "effect_estimate"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "unmeasured_confounder"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Encouragement under latent confounding",
+    "ontology": {
+      "assignment_treatment_outcome": "Observation",
+      "effect_estimate": "Action",
+      "outcome": "Outcome",
+      "unmeasured_confounder": "HiddenState"
+    },
+    "parameters": [
+      {
+        "name": "per_arm",
+        "section": "InitialParameterization",
+        "value": 450
+      },
+      {
+        "name": "first_stage",
+        "section": "InitialParameterization",
+        "value": 0.36
+      },
+      {
+        "name": "treatment_confounding",
+        "section": "InitialParameterization",
+        "value": 0.63
+      },
+      {
+        "name": "outcome_confounding",
+        "section": "InitialParameterization",
+        "value": 0.67
+      },
+      {
+        "name": "magnitude",
+        "section": "InitialParameterization",
+        "value": 0.2
+      },
+      {
+        "name": "min_first_stage",
+        "section": "InitialParameterization",
+        "value": 0.1
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "assignment_treatment_outcome=observe(unmeasured_confounder)\neffect_estimate=decide(assignment_treatment_outcome)\noutcome=score(unmeasured_confounder,effect_estimate)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "unmeasured_confounder",
+        "var_type": "action"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "assignment_treatment_outcome",
+        "var_type": "action"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "effect_estimate",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1421,
+    "name": "model.gnn.md",
+    "sha256": "sha256:7a9055888d36f88a72e5199ecb6950c7a98a623020b6f9f9057097bcd40e7766"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,4731 @@
+{
+  "challenge_marginal_111_after_do_Y_1": "41/100",
+  "conditioning_intervention": {
+    "chain": {
+      "conditional": "7/8",
+      "intervention": "1/2"
+    },
+    "fork": {
+      "conditional": "7/8",
+      "intervention": "7/8"
+    }
+  },
+  "design": {
+    "budget": 2,
+    "candidate_graphs": [
+      "chain",
+      "fork",
+      "collider"
+    ],
+    "challenge": "confounded",
+    "config_sha256": "37250dfbffda268feaeaa6d8c42e8219e72bce1e177c31c446ba3bdd27c76715",
+    "model_sha256": "9df149be38f0aaf10465e49b460297577997bb43fb1731fdf4629d4595652219",
+    "paired_unit": "one seed and hidden graph",
+    "passive_reads": 2,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "unit_intervention_cost": 1
+  },
+  "episodes": [
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/19765",
+            "collider": "625/3953",
+            "fork": "12544/19765"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0655413459080683,
+              "X=1": 1.0655413459080683,
+              "Y=0": 1.3342041326650873,
+              "Y=1": 1.3342041326650873,
+              "Z=0": 1.0807158675403832,
+              "Z=1": 1.0807158675403832
+            },
+            "heldout_cross_entropy_nats": 1.1601537820378462,
+            "max_graph_probability": 0.6346572223627625,
+            "terminal_entropy_nats": 0.9063536684342222
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/19765",
+            "collider": "625/3953",
+            "fork": "12544/19765"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0655413459080683,
+              "X=1": 1.0655413459080683,
+              "Y=0": 1.3342041326650873,
+              "Y=1": 1.3342041326650873,
+              "Z=0": 1.0807158675403832,
+              "Z=1": 1.0807158675403832
+            },
+            "heldout_cross_entropy_nats": 1.1601537820378462,
+            "max_graph_probability": 0.6346572223627625,
+            "terminal_entropy_nats": 0.9063536684342222
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "64/253",
+            "collider": "125/253",
+            "fork": "64/253"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0076689482277996,
+              "X=1": 1.0076689482277996,
+              "Y=0": 1.2700666393830051,
+              "Y=1": 1.2700666393830051,
+              "Z=0": 1.1468865185089623,
+              "Z=1": 1.1468865185089623
+            },
+            "heldout_cross_entropy_nats": 1.1415407020399224,
+            "max_graph_probability": 0.49407114624505927,
+            "terminal_entropy_nats": 1.043760034842834
+          }
+        }
+      },
+      "seed": 0,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/17265",
+            "collider": "125/3453",
+            "fork": "12544/17265"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2113681443306001,
+              "X=1": 1.2113681443306001,
+              "Y=0": 0.9117031619137045,
+              "Y=1": 0.9117031619137045,
+              "Z=0": 1.070610398997989,
+              "Z=1": 1.070610398997989
+            },
+            "heldout_cross_entropy_nats": 1.064560568414098,
+            "max_graph_probability": 0.7265566174341153,
+            "terminal_entropy_nats": 0.6935426229709787
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/17265",
+            "collider": "125/3453",
+            "fork": "12544/17265"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2113681443306001,
+              "X=1": 1.2113681443306001,
+              "Y=0": 0.9117031619137045,
+              "Y=1": 0.9117031619137045,
+              "Z=0": 1.070610398997989,
+              "Z=1": 1.070610398997989
+            },
+            "heldout_cross_entropy_nats": 1.064560568414098,
+            "max_graph_probability": 0.7265566174341153,
+            "terminal_entropy_nats": 0.6935426229709787
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "448/971",
+            "collider": "75/971",
+            "fork": "448/971"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2652742689546104,
+              "X=1": 1.2652742689546104,
+              "Y=0": 0.9878496901291257,
+              "Y=1": 0.9878496901291257,
+              "Z=0": 1.072839394464171,
+              "Z=1": 1.072839394464171
+            },
+            "heldout_cross_entropy_nats": 1.1086544511826357,
+            "max_graph_probability": 0.46138002059732236,
+            "terminal_entropy_nats": 0.9115846096311292
+          }
+        }
+      },
+      "seed": 0,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4785",
+            "collider": "125/957",
+            "fork": "3136/4785"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2278125575684666,
+              "X=1": 1.2278125575684666,
+              "Y=0": 1.66904744033713,
+              "Y=1": 1.66904744033713,
+              "Z=0": 1.4395857381244475,
+              "Z=1": 1.4395857381244475
+            },
+            "heldout_cross_entropy_nats": 1.4454819120100149,
+            "max_graph_probability": 0.6553814002089864,
+            "terminal_entropy_nats": 0.8727339445746312
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4785",
+            "collider": "125/957",
+            "fork": "3136/4785"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2278125575684666,
+              "X=1": 1.2278125575684666,
+              "Y=0": 1.66904744033713,
+              "Y=1": 1.66904744033713,
+              "Z=0": 1.4395857381244475,
+              "Z=1": 1.4395857381244475
+            },
+            "heldout_cross_entropy_nats": 1.4454819120100149,
+            "max_graph_probability": 0.6553814002089864,
+            "terminal_entropy_nats": 0.8727339445746312
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "16/57",
+            "collider": "25/57",
+            "fork": "16/57"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2209450809843143,
+              "X=1": 1.2209450809843143,
+              "Y=0": 1.4669727136967918,
+              "Y=1": 1.4669727136967918,
+              "Z=0": 1.2938686817632568,
+              "Z=1": 1.2938686817632568
+            },
+            "heldout_cross_entropy_nats": 1.3272621588147875,
+            "max_graph_probability": 0.43859649122807015,
+            "terminal_entropy_nats": 1.0747225883016025
+          }
+        }
+      },
+      "seed": 0,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "448/971",
+            "collider": "75/971",
+            "fork": "448/971"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2377933751833847,
+              "X=1": 1.2377933751833847,
+              "Y=0": 1.6118970758989322,
+              "Y=1": 1.6118970758989322,
+              "Z=0": 1.1712191784046966,
+              "Z=1": 1.1712191784046966
+            },
+            "heldout_cross_entropy_nats": 1.3403032098290044,
+            "max_graph_probability": 0.46138002059732236,
+            "terminal_entropy_nats": 0.9115846096311292
+          }
+        }
+      },
+      "seed": 0,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/9013",
+            "collider": "3125/9013",
+            "fork": "1792/9013"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9542683045844927,
+              "X=1": 0.9542683045844927,
+              "Y=0": 1.2341200724089998,
+              "Y=1": 1.2341200724089998,
+              "Z=0": 1.1121449425905803,
+              "Z=1": 1.1121449425905803
+            },
+            "heldout_cross_entropy_nats": 1.100177773194691,
+            "max_graph_probability": 0.4544546765782758,
+            "terminal_entropy_nats": 1.0468352669576362
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/9013",
+            "collider": "3125/9013",
+            "fork": "1792/9013"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9542683045844927,
+              "X=1": 0.9542683045844927,
+              "Y=0": 1.2341200724089998,
+              "Y=1": 1.2341200724089998,
+              "Z=0": 1.1121449425905803,
+              "Z=1": 1.1121449425905803
+            },
+            "heldout_cross_entropy_nats": 1.100177773194691,
+            "max_graph_probability": 0.4544546765782758,
+            "terminal_entropy_nats": 1.0468352669576362
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 1
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "512/4533",
+            "collider": "3125/4533",
+            "fork": "896/4533"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0418699971895728,
+              "X=1": 1.0418699971895728,
+              "Y=0": 1.307677355094327,
+              "Y=1": 1.307677355094327,
+              "Z=0": 1.2062689204337245,
+              "Z=1": 1.2062689204337245
+            },
+            "heldout_cross_entropy_nats": 1.185272090905875,
+            "max_graph_probability": 0.6893889256562983,
+            "terminal_entropy_nats": 0.8231886222559642
+          }
+        }
+      },
+      "seed": 1,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/19765",
+            "collider": "625/3953",
+            "fork": "12544/19765"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2133725186183266,
+              "X=1": 1.2133725186183266,
+              "Y=0": 0.9389635745453134,
+              "Y=1": 0.9389635745453134,
+              "Z=0": 1.0807158675403832,
+              "Z=1": 1.0807158675403832
+            },
+            "heldout_cross_entropy_nats": 1.077683986901341,
+            "max_graph_probability": 0.6346572223627625,
+            "terminal_entropy_nats": 0.9063536684342222
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/19765",
+            "collider": "625/3953",
+            "fork": "12544/19765"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2133725186183266,
+              "X=1": 1.2133725186183266,
+              "Y=0": 0.9389635745453134,
+              "Y=1": 0.9389635745453134,
+              "Z=0": 1.0807158675403832,
+              "Z=1": 1.0807158675403832
+            },
+            "heldout_cross_entropy_nats": 1.077683986901341,
+            "max_graph_probability": 0.6346572223627625,
+            "terminal_entropy_nats": 0.9063536684342222
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 1
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "512/2033",
+            "collider": "625/2033",
+            "fork": "896/2033"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2316861220920756,
+              "X=1": 1.2316861220920756,
+              "Y=0": 1.0109859726598625,
+              "Y=1": 1.0109859726598625,
+              "Z=0": 1.1043200277496992,
+              "Z=1": 1.1043200277496992
+            },
+            "heldout_cross_entropy_nats": 1.1156640408338792,
+            "max_graph_probability": 0.44072798819478604,
+            "terminal_entropy_nats": 1.0709955071202224
+          }
+        }
+      },
+      "seed": 1,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4597",
+            "collider": "3125/4597",
+            "fork": "448/4597"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2186572808958944,
+              "X=1": 1.2186572808958944,
+              "Y=0": 1.4078447910282699,
+              "Y=1": 1.4078447910282699,
+              "Z=0": 1.2381317854663947,
+              "Z=1": 1.2381317854663947
+            },
+            "heldout_cross_entropy_nats": 1.288211285796853,
+            "max_graph_probability": 0.6797911681531433,
+            "terminal_entropy_nats": 0.8237961592957708
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4597",
+            "collider": "3125/4597",
+            "fork": "448/4597"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2186572808958944,
+              "X=1": 1.2186572808958944,
+              "Y=0": 1.4078447910282699,
+              "Y=1": 1.4078447910282699,
+              "Z=0": 1.2381317854663947,
+              "Z=1": 1.2381317854663947
+            },
+            "heldout_cross_entropy_nats": 1.288211285796853,
+            "max_graph_probability": 0.6797911681531433,
+            "terminal_entropy_nats": 0.8237961592957708
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 1
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/3477",
+            "collider": "3125/3477",
+            "fork": "224/3477"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2124907590255736,
+              "X=1": 1.2124907590255736,
+              "Y=0": 1.3895798959230161,
+              "Y=1": 1.3895798959230161,
+              "Z=0": 1.2149661810712145,
+              "Z=1": 1.2149661810712145
+            },
+            "heldout_cross_entropy_nats": 1.2723456120066015,
+            "max_graph_probability": 0.8987633016968651,
+            "terminal_entropy_nats": 0.39415062203372897
+          }
+        }
+      },
+      "seed": 1,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/19765",
+            "collider": "625/3953",
+            "fork": "12544/19765"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.186340331353375,
+              "X=1": 1.186340331353375,
+              "Y=0": 1.5990300696194601,
+              "Y=1": 1.5990300696194601,
+              "Z=0": 1.1716599501185432,
+              "Z=1": 1.1716599501185432
+            },
+            "heldout_cross_entropy_nats": 1.3190101170304593,
+            "max_graph_probability": 0.6346572223627625,
+            "terminal_entropy_nats": 0.9063536684342222
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/19765",
+            "collider": "625/3953",
+            "fork": "12544/19765"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.186340331353375,
+              "X=1": 1.186340331353375,
+              "Y=0": 1.5990300696194601,
+              "Y=1": 1.5990300696194601,
+              "Z=0": 1.1716599501185432,
+              "Z=1": 1.1716599501185432
+            },
+            "heldout_cross_entropy_nats": 1.3190101170304593,
+            "max_graph_probability": 0.6346572223627625,
+            "terminal_entropy_nats": 0.9063536684342222
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 1
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/3285",
+            "collider": "625/657",
+            "fork": "32/3285"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2189806448070883,
+              "X=1": 1.2189806448070883,
+              "Y=0": 1.384084803834288,
+              "Y=1": 1.384084803834288,
+              "Z=0": 1.357264905272729,
+              "Z=1": 1.357264905272729
+            },
+            "heldout_cross_entropy_nats": 1.3201101179713683,
+            "max_graph_probability": 0.9512937595129376,
+            "terminal_entropy_nats": 0.21906080323100297
+          }
+        }
+      },
+      "seed": 1,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9153420302948014,
+              "X=1": 0.9153420302948014,
+              "Y=0": 1.2244106336882374,
+              "Y=1": 1.2244106336882374,
+              "Z=0": 1.1159647135093627,
+              "Z=1": 1.1159647135093627
+            },
+            "heldout_cross_entropy_nats": 1.0852391258308005,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9153420302948014,
+              "X=1": 0.9153420302948014,
+              "Y=0": 1.2244106336882374,
+              "Y=1": 1.2244106336882374,
+              "Z=0": 1.1159647135093627,
+              "Z=1": 1.1159647135093627
+            },
+            "heldout_cross_entropy_nats": 1.0852391258308005,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 1
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "3584/10231",
+            "collider": "375/10231",
+            "fork": "6272/10231"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0228051084480239,
+              "X=1": 1.0228051084480239,
+              "Y=0": 1.312999598129918,
+              "Y=1": 1.312999598129918,
+              "Z=0": 1.0706272056081305,
+              "Z=1": 1.0706272056081305
+            },
+            "heldout_cross_entropy_nats": 1.135477304062024,
+            "max_graph_probability": 0.6130388036360082,
+            "terminal_entropy_nats": 0.7886144727396153
+          }
+        }
+      },
+      "seed": 2,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/897",
+            "collider": "625/897",
+            "fork": "16/897"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2819903584378456,
+              "X=1": 1.2819903584378456,
+              "Y=0": 1.2810198579645626,
+              "Y=1": 1.2810198579645626,
+              "Z=0": 1.208834032332042,
+              "Z=1": 1.208834032332042
+            },
+            "heldout_cross_entropy_nats": 1.2572814162448167,
+            "max_graph_probability": 0.6967670011148273,
+            "terminal_entropy_nats": 0.6814174825405627
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/897",
+            "collider": "625/897",
+            "fork": "16/897"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2819903584378456,
+              "X=1": 1.2819903584378456,
+              "Y=0": 1.2810198579645626,
+              "Y=1": 1.2810198579645626,
+              "Z=0": 1.208834032332042,
+              "Z=1": 1.208834032332042
+            },
+            "heldout_cross_entropy_nats": 1.2572814162448167,
+            "max_graph_probability": 0.6967670011148273,
+            "terminal_entropy_nats": 0.6814174825405627
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 1
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/977",
+            "collider": "625/977",
+            "fork": "224/977"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2343286552919508,
+              "X=1": 1.2343286552919508,
+              "Y=0": 1.1489066748003014,
+              "Y=1": 1.1489066748003014,
+              "Z=0": 1.1896388935122033,
+              "Z=1": 1.1896388935122033
+            },
+            "heldout_cross_entropy_nats": 1.1909580745348185,
+            "max_graph_probability": 0.6397134083930399,
+            "terminal_entropy_nats": 0.8897442052848596
+          }
+        }
+      },
+      "seed": 2,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2734995640020652,
+              "X=1": 1.2734995640020652,
+              "Y=0": 1.465099278571744,
+              "Y=1": 1.465099278571744,
+              "Z=0": 1.3190069630472316,
+              "Z=1": 1.3190069630472316
+            },
+            "heldout_cross_entropy_nats": 1.352535268540347,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2734995640020652,
+              "X=1": 1.2734995640020652,
+              "Y=0": 1.465099278571744,
+              "Y=1": 1.465099278571744,
+              "Z=0": 1.3190069630472316,
+              "Z=1": 1.3190069630472316
+            },
+            "heldout_cross_entropy_nats": 1.352535268540347,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 1
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/977",
+            "collider": "625/977",
+            "fork": "224/977"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2146103195486848,
+              "X=1": 1.2146103195486848,
+              "Y=0": 1.4252889971359466,
+              "Y=1": 1.4252889971359466,
+              "Z=0": 1.2450074069598256,
+              "Z=1": 1.2450074069598256
+            },
+            "heldout_cross_entropy_nats": 1.2949689078814857,
+            "max_graph_probability": 0.6397134083930399,
+            "terminal_entropy_nats": 0.8897442052848596
+          }
+        }
+      },
+      "seed": 2,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 1
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "512/1533",
+            "collider": "125/1533",
+            "fork": "128/219"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2043547941561688,
+              "X=1": 1.2043547941561688,
+              "Y=0": 1.6418555911091288,
+              "Y=1": 1.6418555911091288,
+              "Z=0": 1.1710995789260932,
+              "Z=1": 1.1710995789260932
+            },
+            "heldout_cross_entropy_nats": 1.3391033213971302,
+            "max_graph_probability": 0.5844748858447488,
+            "terminal_entropy_nats": 0.8845474136346626
+          }
+        }
+      },
+      "seed": 2,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "448/3695",
+            "collider": "375/739",
+            "fork": "1372/3695"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0585727825314604,
+              "X=1": 1.0585727825314604,
+              "Y=0": 1.3021073257408893,
+              "Y=1": 1.3021073257408893,
+              "Z=0": 1.1504561839186558,
+              "Z=1": 1.1504561839186558
+            },
+            "heldout_cross_entropy_nats": 1.1703787640636685,
+            "max_graph_probability": 0.5074424898511503,
+            "terminal_entropy_nats": 0.96791802834887
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "448/3695",
+            "collider": "375/739",
+            "fork": "1372/3695"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0585727825314604,
+              "X=1": 1.0585727825314604,
+              "Y=0": 1.3021073257408893,
+              "Y=1": 1.3021073257408893,
+              "Z=0": 1.1504561839186558,
+              "Z=1": 1.1504561839186558
+            },
+            "heldout_cross_entropy_nats": 1.1703787640636685,
+            "max_graph_probability": 0.5074424898511503,
+            "terminal_entropy_nats": 0.96791802834887
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "392/1741",
+            "collider": "1125/1741",
+            "fork": "224/1741"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0029801351350456,
+              "X=1": 1.0029801351350456,
+              "Y=0": 1.286791313716967,
+              "Y=1": 1.286791313716967,
+              "Z=0": 1.1917419525135533,
+              "Z=1": 1.1917419525135533
+            },
+            "heldout_cross_entropy_nats": 1.1605044671218554,
+            "max_graph_probability": 0.6461803561171741,
+            "terminal_entropy_nats": 0.8817014643048198
+          }
+        }
+      },
+      "seed": 3,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "3136/18365",
+            "collider": "1125/3673",
+            "fork": "9604/18365"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.21655560971981,
+              "X=1": 1.21655560971981,
+              "Y=0": 0.9834950447700188,
+              "Y=1": 0.9834950447700188,
+              "Z=0": 1.10410270020975,
+              "Z=1": 1.10410270020975
+            },
+            "heldout_cross_entropy_nats": 1.1013844515665263,
+            "max_graph_probability": 0.5229512659950993,
+            "terminal_entropy_nats": 1.0032385816200244
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "3136/18365",
+            "collider": "1125/3673",
+            "fork": "9604/18365"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.21655560971981,
+              "X=1": 1.21655560971981,
+              "Y=0": 0.9834950447700188,
+              "Y=1": 0.9834950447700188,
+              "Z=0": 1.10410270020975,
+              "Z=1": 1.10410270020975
+            },
+            "heldout_cross_entropy_nats": 1.1013844515665263,
+            "max_graph_probability": 0.5229512659950993,
+            "terminal_entropy_nats": 1.0032385816200244
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "19208/40309",
+            "collider": "10125/40309",
+            "fork": "10976/40309"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2915927591296241,
+              "X=1": 1.2915927591296241,
+              "Y=0": 1.0717817764653335,
+              "Y=1": 1.0717817764653335,
+              "Z=0": 1.0942343102521044,
+              "Z=1": 1.0942343102521044
+            },
+            "heldout_cross_entropy_nats": 1.1525362819490208,
+            "max_graph_probability": 0.4765188915626783,
+            "terminal_entropy_nats": 1.0544676688610304
+          }
+        }
+      },
+      "seed": 3,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/4165",
+            "collider": "625/833",
+            "fork": "16/85"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2134419869204989,
+              "X=1": 1.2134419869204989,
+              "Y=0": 1.4085899249657674,
+              "Y=1": 1.4085899249657674,
+              "Z=0": 1.2280683589790193,
+              "Z=1": 1.2280683589790193
+            },
+            "heldout_cross_entropy_nats": 1.2833667569550953,
+            "max_graph_probability": 0.7503001200480192,
+            "terminal_entropy_nats": 0.7013552329864639
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/4165",
+            "collider": "625/833",
+            "fork": "16/85"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2134419869204989,
+              "X=1": 1.2134419869204989,
+              "Y=0": 1.4085899249657674,
+              "Y=1": 1.4085899249657674,
+              "Z=0": 1.2280683589790193,
+              "Z=1": 1.2280683589790193
+            },
+            "heldout_cross_entropy_nats": 1.2833667569550953,
+            "max_graph_probability": 0.7503001200480192,
+            "terminal_entropy_nats": 0.7013552329864639
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "224/2227",
+            "collider": "1875/2227",
+            "fork": "128/2227"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2135340312854135,
+              "X=1": 1.2135340312854135,
+              "Y=0": 1.391896525003284,
+              "Y=1": 1.391896525003284,
+              "Z=0": 1.2187030410691992,
+              "Z=1": 1.2187030410691992
+            },
+            "heldout_cross_entropy_nats": 1.274711199119299,
+            "max_graph_probability": 0.8419398293668613,
+            "terminal_entropy_nats": 0.5400447157954464
+          }
+        }
+      },
+      "seed": 3,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.3402522182599919,
+              "X=1": 1.3402522182599919,
+              "Y=0": 1.4605033644573682,
+              "Y=1": 1.4605033644573682,
+              "Z=0": 1.1918118900575494,
+              "Z=1": 1.1918118900575494
+            },
+            "heldout_cross_entropy_nats": 1.330855824258303,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.3402522182599919,
+              "X=1": 1.3402522182599919,
+              "Y=0": 1.4605033644573682,
+              "Y=1": 1.4605033644573682,
+              "Z=0": 1.1918118900575494,
+              "Z=1": 1.1918118900575494
+            },
+            "heldout_cross_entropy_nats": 1.330855824258303,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "6272/10981",
+            "collider": "1125/10981",
+            "fork": "3584/10981"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2816255143825908,
+              "X=1": 1.2816255143825908,
+              "Y=0": 1.5714682015134671,
+              "Y=1": 1.5714682015134671,
+              "Z=0": 1.1707659408397437,
+              "Z=1": 1.1707659408397437
+            },
+            "heldout_cross_entropy_nats": 1.3412865522452673,
+            "max_graph_probability": 0.5711683817502959,
+            "terminal_entropy_nats": 0.9187602557390607
+          }
+        }
+      },
+      "seed": 3,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9484698452021129,
+              "X=1": 0.9484698452021129,
+              "Y=0": 1.2289250069873374,
+              "Y=1": 1.2289250069873374,
+              "Z=0": 1.1025446569530415,
+              "Z=1": 1.1025446569530415
+            },
+            "heldout_cross_entropy_nats": 1.093313169714164,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9484698452021129,
+              "X=1": 0.9484698452021129,
+              "Y=0": 1.2289250069873374,
+              "Y=1": 1.2289250069873374,
+              "Z=0": 1.1025446569530415,
+              "Z=1": 1.1025446569530415
+            },
+            "heldout_cross_entropy_nats": 1.093313169714164,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "200704/296865",
+            "collider": "6125/59373",
+            "fork": "65536/296865"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9151519831948862,
+              "X=1": 0.9151519831948862,
+              "Y=0": 1.210459691665387,
+              "Y=1": 1.210459691665387,
+              "Z=0": 1.0749075958068761,
+              "Z=1": 1.0749075958068761
+            },
+            "heldout_cross_entropy_nats": 1.0668397568890498,
+            "max_graph_probability": 0.6760783521129132,
+            "terminal_entropy_nats": 0.8324730507951046
+          }
+        }
+      },
+      "seed": 4,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4785",
+            "collider": "125/957",
+            "fork": "3136/4785"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2128700164927368,
+              "X=1": 1.2128700164927368,
+              "Y=0": 0.9320202273008082,
+              "Y=1": 0.9320202273008082,
+              "Z=0": 1.0775836227477686,
+              "Z=1": 1.0775836227477686
+            },
+            "heldout_cross_entropy_nats": 1.0741579555137712,
+            "max_graph_probability": 0.6553814002089864,
+            "terminal_entropy_nats": 0.8727339445746312
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4785",
+            "collider": "125/957",
+            "fork": "3136/4785"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2128700164927368,
+              "X=1": 1.2128700164927368,
+              "Y=0": 0.9320202273008082,
+              "Y=1": 0.9320202273008082,
+              "Z=0": 1.0775836227477686,
+              "Z=1": 1.0775836227477686
+            },
+            "heldout_cross_entropy_nats": 1.0741579555137712,
+            "max_graph_probability": 0.6553814002089864,
+            "terminal_entropy_nats": 0.8727339445746312
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "7168/27927",
+            "collider": "4375/27927",
+            "fork": "16384/27927"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2215525832993919,
+              "X=1": 1.2215525832993919,
+              "Y=0": 0.9519883025963064,
+              "Y=1": 0.9519883025963064,
+              "Z=0": 1.0805400824080866,
+              "Z=1": 1.0805400824080866
+            },
+            "heldout_cross_entropy_nats": 1.0846936561012617,
+            "max_graph_probability": 0.5866723958892828,
+            "terminal_entropy_nats": 0.9523232128950971
+          }
+        }
+      },
+      "seed": 4,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/993",
+            "collider": "625/993",
+            "fork": "112/993"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2208181006642191,
+              "X=1": 1.2208181006642191,
+              "Y=0": 1.4152054417201656,
+              "Y=1": 1.4152054417201656,
+              "Z=0": 1.2469162746080602,
+              "Z=1": 1.2469162746080602
+            },
+            "heldout_cross_entropy_nats": 1.2943132723308148,
+            "max_graph_probability": 0.6294058408862034,
+            "terminal_entropy_nats": 0.8870024863441962
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/993",
+            "collider": "625/993",
+            "fork": "112/993"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2208181006642191,
+              "X=1": 1.2208181006642191,
+              "Y=0": 1.4152054417201656,
+              "Y=1": 1.4152054417201656,
+              "Z=0": 1.2469162746080602,
+              "Z=1": 1.2469162746080602
+            },
+            "heldout_cross_entropy_nats": 1.2943132723308148,
+            "max_graph_probability": 0.6294058408862034,
+            "terminal_entropy_nats": 0.8870024863441962
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "50176/79685",
+            "collider": "2625/15937",
+            "fork": "16384/79685"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2685994605555808,
+              "X=1": 1.2685994605555808,
+              "Y=0": 1.5416177755809553,
+              "Y=1": 1.5416177755809553,
+              "Z=0": 1.4167662423043623,
+              "Z=1": 1.4167662423043623
+            },
+            "heldout_cross_entropy_nats": 1.4089944928136326,
+            "max_graph_probability": 0.6296793624898036,
+            "terminal_entropy_nats": 0.9135497656987641
+          }
+        }
+      },
+      "seed": 4,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4785",
+            "collider": "125/957",
+            "fork": "3136/4785"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1857235701104187,
+              "X=1": 1.1857235701104187,
+              "Y=0": 1.6257802783062694,
+              "Y=1": 1.6257802783062694,
+              "Z=0": 1.1709163845382244,
+              "Z=1": 1.1709163845382244
+            },
+            "heldout_cross_entropy_nats": 1.3274734109849708,
+            "max_graph_probability": 0.6553814002089864,
+            "terminal_entropy_nats": 0.8727339445746312
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4785",
+            "collider": "125/957",
+            "fork": "3136/4785"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1857235701104187,
+              "X=1": 1.1857235701104187,
+              "Y=0": 1.6257802783062694,
+              "Y=1": 1.6257802783062694,
+              "Z=0": 1.1709163845382244,
+              "Z=1": 1.1709163845382244
+            },
+            "heldout_cross_entropy_nats": 1.3274734109849708,
+            "max_graph_probability": 0.6553814002089864,
+            "terminal_entropy_nats": 0.8727339445746312
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "7168/27927",
+            "collider": "4375/27927",
+            "fork": "16384/27927"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1944706841614916,
+              "X=1": 1.1944706841614916,
+              "Y=0": 1.5868142534464609,
+              "Y=1": 1.5868142534464609,
+              "Z=0": 1.1716070269963057,
+              "Z=1": 1.1716070269963057
+            },
+            "heldout_cross_entropy_nats": 1.317630654868086,
+            "max_graph_probability": 0.5866723958892828,
+            "terminal_entropy_nats": 0.9523232128950971
+          }
+        }
+      },
+      "seed": 4,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1792/9155",
+            "collider": "375/1831",
+            "fork": "5488/9155"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0642583440292552,
+              "X=1": 1.0642583440292552,
+              "Y=0": 1.3247729762873552,
+              "Y=1": 1.3247729762873552,
+              "Z=0": 1.0869707461806326,
+              "Z=1": 1.0869707461806326
+            },
+            "heldout_cross_entropy_nats": 1.158667355499081,
+            "max_graph_probability": 0.5994538503549973,
+            "terminal_entropy_nats": 0.950767313599976
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1792/9155",
+            "collider": "375/1831",
+            "fork": "5488/9155"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0642583440292552,
+              "X=1": 1.0642583440292552,
+              "Y=0": 1.3247729762873552,
+              "Y=1": 1.3247729762873552,
+              "Z=0": 1.0869707461806326,
+              "Z=1": 1.0869707461806326
+            },
+            "heldout_cross_entropy_nats": 1.158667355499081,
+            "max_graph_probability": 0.5994538503549973,
+            "terminal_entropy_nats": 0.950767313599976
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "21952/45995",
+            "collider": "3375/9199",
+            "fork": "7168/45995"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9459420876377947,
+              "X=1": 0.9459420876377947,
+              "Y=0": 1.2322543713686223,
+              "Y=1": 1.2322543713686223,
+              "Z=0": 1.1164005109354904,
+              "Z=1": 1.1164005109354904
+            },
+            "heldout_cross_entropy_nats": 1.098198989980636,
+            "max_graph_probability": 0.477269268398739,
+            "terminal_entropy_nats": 1.0105995235103788
+          }
+        }
+      },
+      "seed": 5,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1792/9155",
+            "collider": "375/1831",
+            "fork": "5488/9155"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2142907278065818,
+              "X=1": 1.2142907278065818,
+              "Y=0": 0.9517251224709554,
+              "Y=1": 0.9517251224709554,
+              "Z=0": 1.0869707461806326,
+              "Z=1": 1.0869707461806326
+            },
+            "heldout_cross_entropy_nats": 1.0843288654860566,
+            "max_graph_probability": 0.5994538503549973,
+            "terminal_entropy_nats": 0.950767313599976
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1792/9155",
+            "collider": "375/1831",
+            "fork": "5488/9155"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2142907278065818,
+              "X=1": 1.2142907278065818,
+              "Y=0": 0.9517251224709554,
+              "Y=1": 0.9517251224709554,
+              "Z=0": 1.0869707461806326,
+              "Z=1": 1.0869707461806326
+            },
+            "heldout_cross_entropy_nats": 1.0843288654860566,
+            "max_graph_probability": 0.5994538503549973,
+            "terminal_entropy_nats": 0.950767313599976
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "12544/69341",
+            "collider": "28125/69341",
+            "fork": "28672/69341"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.225153316478442,
+              "X=1": 1.225153316478442,
+              "Y=0": 1.0323348200321605,
+              "Y=1": 1.0323348200321605,
+              "Z=0": 1.1250174222211382,
+              "Z=1": 1.1250174222211382
+            },
+            "heldout_cross_entropy_nats": 1.1275018529105802,
+            "max_graph_probability": 0.4134927387836922,
+            "terminal_entropy_nats": 1.0404768388672572
+          }
+        }
+      },
+      "seed": 5,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1792/9155",
+            "collider": "375/1831",
+            "fork": "5488/9155"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2250528408723815,
+              "X=1": 1.2250528408723815,
+              "Y=0": 1.6145966184559735,
+              "Y=1": 1.6145966184559735,
+              "Z=0": 1.3927291113736981,
+              "Z=1": 1.3927291113736981
+            },
+            "heldout_cross_entropy_nats": 1.4107928569006845,
+            "max_graph_probability": 0.5994538503549973,
+            "terminal_entropy_nats": 0.950767313599976
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1792/9155",
+            "collider": "375/1831",
+            "fork": "5488/9155"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2250528408723815,
+              "X=1": 1.2250528408723815,
+              "Y=0": 1.6145966184559735,
+              "Y=1": 1.6145966184559735,
+              "Z=0": 1.3927291113736981,
+              "Z=1": 1.3927291113736981
+            },
+            "heldout_cross_entropy_nats": 1.4107928569006845,
+            "max_graph_probability": 0.5994538503549973,
+            "terminal_entropy_nats": 0.950767313599976
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "12544/69341",
+            "collider": "28125/69341",
+            "fork": "28672/69341"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2185729076808451,
+              "X=1": 1.2185729076808451,
+              "Y=0": 1.499686741324186,
+              "Y=1": 1.499686741324186,
+              "Z=0": 1.3045531086747808,
+              "Z=1": 1.3045531086747808
+            },
+            "heldout_cross_entropy_nats": 1.3409375858932708,
+            "max_graph_probability": 0.4134927387836922,
+            "terminal_entropy_nats": 1.0404768388672572
+          }
+        }
+      },
+      "seed": 5,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/17265",
+            "collider": "125/3453",
+            "fork": "12544/17265"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1838091239288175,
+              "X=1": 1.1838091239288175,
+              "Y=0": 1.742610179815934,
+              "Y=1": 1.742610179815934,
+              "Z=0": 1.173341764958977,
+              "Z=1": 1.173341764958977
+            },
+            "heldout_cross_entropy_nats": 1.3665870229012427,
+            "max_graph_probability": 0.7265566174341153,
+            "terminal_entropy_nats": 0.6935426229709787
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/17265",
+            "collider": "125/3453",
+            "fork": "12544/17265"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1838091239288175,
+              "X=1": 1.1838091239288175,
+              "Y=0": 1.742610179815934,
+              "Y=1": 1.742610179815934,
+              "Z=0": 1.173341764958977,
+              "Z=1": 1.173341764958977
+            },
+            "heldout_cross_entropy_nats": 1.3665870229012427,
+            "max_graph_probability": 0.7265566174341153,
+            "terminal_entropy_nats": 0.6935426229709787
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "28672/116083",
+            "collider": "21875/116083",
+            "fork": "65536/116083"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1949465974499152,
+              "X=1": 1.1949465974499152,
+              "Y=0": 1.5610046526747219,
+              "Y=1": 1.5610046526747219,
+              "Z=0": 1.1730954639701212,
+              "Z=1": 1.1730954639701212
+            },
+            "heldout_cross_entropy_nats": 1.309682238031586,
+            "max_graph_probability": 0.5645615637087257,
+            "terminal_entropy_nats": 0.98266166776693
+          }
+        }
+      },
+      "seed": 5,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9153420302948014,
+              "X=1": 0.9153420302948014,
+              "Y=0": 1.2244106336882374,
+              "Y=1": 1.2244106336882374,
+              "Z=0": 1.1159647135093627,
+              "Z=1": 1.1159647135093627
+            },
+            "heldout_cross_entropy_nats": 1.0852391258308005,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9153420302948014,
+              "X=1": 0.9153420302948014,
+              "Y=0": 1.2244106336882374,
+              "Y=1": 1.2244106336882374,
+              "Z=0": 1.1159647135093627,
+              "Z=1": 1.1159647135093627
+            },
+            "heldout_cross_entropy_nats": 1.0852391258308005,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "896/4855",
+            "collider": "75/971",
+            "fork": "3584/4855"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.087044944401532,
+              "X=1": 1.087044944401532,
+              "Y=0": 1.38067282640009,
+              "Y=1": 1.38067282640009,
+              "Z=0": 1.072839394464171,
+              "Z=1": 1.072839394464171
+            },
+            "heldout_cross_entropy_nats": 1.1801857217552643,
+            "max_graph_probability": 0.7382080329557158,
+            "terminal_entropy_nats": 0.7337274497016806
+          }
+        }
+      },
+      "seed": 6,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4597",
+            "collider": "3125/4597",
+            "fork": "448/4597"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2604471580554524,
+              "X=1": 1.2604471580554524,
+              "Y=0": 1.2278930629210254,
+              "Y=1": 1.2278930629210254,
+              "Z=0": 1.2029695185153997,
+              "Z=1": 1.2029695185153997
+            },
+            "heldout_cross_entropy_nats": 1.2304365798306258,
+            "max_graph_probability": 0.6797911681531433,
+            "terminal_entropy_nats": 0.8237961592957708
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4597",
+            "collider": "3125/4597",
+            "fork": "448/4597"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2604471580554524,
+              "X=1": 1.2604471580554524,
+              "Y=0": 1.2278930629210254,
+              "Y=1": 1.2278930629210254,
+              "Z=0": 1.2029695185153997,
+              "Z=1": 1.2029695185153997
+            },
+            "heldout_cross_entropy_nats": 1.2304365798306258,
+            "max_graph_probability": 0.6797911681531433,
+            "terminal_entropy_nats": 0.8237961592957708
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/1265",
+            "collider": "125/253",
+            "fork": "512/1265"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.217926951265821,
+              "X=1": 1.217926951265821,
+              "Y=0": 1.0481616850638111,
+              "Y=1": 1.0481616850638111,
+              "Z=0": 1.1468865185089623,
+              "Z=1": 1.1468865185089623
+            },
+            "heldout_cross_entropy_nats": 1.1376583849461983,
+            "max_graph_probability": 0.49407114624505927,
+            "terminal_entropy_nats": 0.9462449008555416
+          }
+        }
+      },
+      "seed": 6,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4213",
+            "collider": "3125/4213",
+            "fork": "64/4213"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2217278518360144,
+              "X=1": 1.2217278518360144,
+              "Y=0": 1.3985149712104856,
+              "Y=1": 1.3985149712104856,
+              "Z=0": 1.229153918848721,
+              "Z=1": 1.229153918848721
+            },
+            "heldout_cross_entropy_nats": 1.283132247298407,
+            "max_graph_probability": 0.7417517208639924,
+            "terminal_entropy_nats": 0.6289914943427295
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/4213",
+            "collider": "3125/4213",
+            "fork": "64/4213"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2217278518360144,
+              "X=1": 1.2217278518360144,
+              "Y=0": 1.3985149712104856,
+              "Y=1": 1.3985149712104856,
+              "Z=0": 1.229153918848721,
+              "Z=1": 1.229153918848721
+            },
+            "heldout_cross_entropy_nats": 1.283132247298407,
+            "max_graph_probability": 0.7417517208639924,
+            "terminal_entropy_nats": 0.6289914943427295
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/3765",
+            "collider": "625/753",
+            "fork": "512/3765"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.212901270960588,
+              "X=1": 1.212901270960588,
+              "Y=0": 1.3975825133594426,
+              "Y=1": 1.3975825133594426,
+              "Z=0": 1.2196884417432976,
+              "Z=1": 1.2196884417432976
+            },
+            "heldout_cross_entropy_nats": 1.2767240753544427,
+            "max_graph_probability": 0.8300132802124834,
+            "terminal_entropy_nats": 0.5409269214863824
+          }
+        }
+      },
+      "seed": 6,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/3285",
+            "collider": "625/657",
+            "fork": "32/3285"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2189806448070883,
+              "X=1": 1.2189806448070883,
+              "Y=0": 1.384084803834288,
+              "Y=1": 1.384084803834288,
+              "Z=0": 1.357264905272729,
+              "Z=1": 1.357264905272729
+            },
+            "heldout_cross_entropy_nats": 1.3201101179713683,
+            "max_graph_probability": 0.9512937595129376,
+            "terminal_entropy_nats": 0.21906080323100297
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/3285",
+            "collider": "625/657",
+            "fork": "32/3285"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2189806448070883,
+              "X=1": 1.2189806448070883,
+              "Y=0": 1.384084803834288,
+              "Y=1": 1.384084803834288,
+              "Z=0": 1.357264905272729,
+              "Z=1": 1.357264905272729
+            },
+            "heldout_cross_entropy_nats": 1.3201101179713683,
+            "max_graph_probability": 0.9512937595129376,
+            "terminal_entropy_nats": 0.21906080323100297
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "X",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "896/6355",
+            "collider": "375/1271",
+            "fork": "3584/6355"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1850304602611783,
+              "X=1": 1.1850304602611783,
+              "Y=0": 1.5025702226815765,
+              "Y=1": 1.5025702226815765,
+              "Z=0": 1.182498263133136,
+              "Z=1": 1.182498263133136
+            },
+            "heldout_cross_entropy_nats": 1.290032982025297,
+            "max_graph_probability": 0.5639653815892998,
+            "terminal_entropy_nats": 0.9593678484717314
+          }
+        }
+      },
+      "seed": 6,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/6513",
+            "collider": "625/6513",
+            "fork": "1792/6513"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9270466080294546,
+              "X=1": 0.9270466080294546,
+              "Y=0": 1.2180427610019227,
+              "Y=1": 1.2180427610019227,
+              "Z=0": 1.074286428699706,
+              "Z=1": 1.074286428699706
+            },
+            "heldout_cross_entropy_nats": 1.0731252659103612,
+            "max_graph_probability": 0.6288960540457547,
+            "terminal_entropy_nats": 0.8716531143759455
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/6513",
+            "collider": "625/6513",
+            "fork": "1792/6513"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9270466080294546,
+              "X=1": 0.9270466080294546,
+              "Y=0": 1.2180427610019227,
+              "Y=1": 1.2180427610019227,
+              "Z=0": 1.074286428699706,
+              "Z=1": 1.074286428699706
+            },
+            "heldout_cross_entropy_nats": 1.0731252659103612,
+            "max_graph_probability": 0.6288960540457547,
+            "terminal_entropy_nats": 0.8716531143759455
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "64/153",
+            "collider": "25/153",
+            "fork": "64/153"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9833440356474888,
+              "X=1": 0.9833440356474888,
+              "Y=0": 1.2542265427513872,
+              "Y=1": 1.2542265427513872,
+              "Z=0": 1.0813673198013747,
+              "Z=1": 1.0813673198013747
+            },
+            "heldout_cross_entropy_nats": 1.106312632733417,
+            "max_graph_probability": 0.41830065359477125,
+            "terminal_entropy_nats": 1.0251507953026118
+          }
+        }
+      },
+      "seed": 7,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/17265",
+            "collider": "125/3453",
+            "fork": "12544/17265"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2113681443306001,
+              "X=1": 1.2113681443306001,
+              "Y=0": 0.9117031619137045,
+              "Y=1": 0.9117031619137045,
+              "Z=0": 1.070610398997989,
+              "Z=1": 1.070610398997989
+            },
+            "heldout_cross_entropy_nats": 1.064560568414098,
+            "max_graph_probability": 0.7265566174341153,
+            "terminal_entropy_nats": 0.6935426229709787
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "4096/17265",
+            "collider": "125/3453",
+            "fork": "12544/17265"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2113681443306001,
+              "X=1": 1.2113681443306001,
+              "Y=0": 0.9117031619137045,
+              "Y=1": 0.9117031619137045,
+              "Z=0": 1.070610398997989,
+              "Z=1": 1.070610398997989
+            },
+            "heldout_cross_entropy_nats": 1.064560568414098,
+            "max_graph_probability": 0.7265566174341153,
+            "terminal_entropy_nats": 0.6935426229709787
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "448/971",
+            "collider": "75/971",
+            "fork": "448/971"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2652742689546104,
+              "X=1": 1.2652742689546104,
+              "Y=0": 0.9878496901291257,
+              "Y=1": 0.9878496901291257,
+              "Z=0": 1.072839394464171,
+              "Z=1": 1.072839394464171
+            },
+            "heldout_cross_entropy_nats": 1.1086544511826357,
+            "max_graph_probability": 0.46138002059732236,
+            "terminal_entropy_nats": 0.9115846096311292
+          }
+        }
+      },
+      "seed": 7,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2432948594214654,
+              "X=1": 1.2432948594214654,
+              "Y=0": 1.4952834778870372,
+              "Y=1": 1.4952834778870372,
+              "Z=0": 1.3461219670232623,
+              "Z=1": 1.3461219670232623
+            },
+            "heldout_cross_entropy_nats": 1.3615667681105883,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2432948594214654,
+              "X=1": 1.2432948594214654,
+              "Y=0": 1.4952834778870372,
+              "Y=1": 1.4952834778870372,
+              "Z=0": 1.3461219670232623,
+              "Z=1": 1.3461219670232623
+            },
+            "heldout_cross_entropy_nats": 1.3615667681105883,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "64/153",
+            "collider": "25/153",
+            "fork": "64/153"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2316202983218068,
+              "X=1": 1.2316202983218068,
+              "Y=0": 1.577454348982591,
+              "Y=1": 1.577454348982591,
+              "Z=0": 1.417601564692326,
+              "Z=1": 1.417601564692326
+            },
+            "heldout_cross_entropy_nats": 1.4088920706655745,
+            "max_graph_probability": 0.41830065359477125,
+            "terminal_entropy_nats": 1.0251507953026118
+          }
+        }
+      },
+      "seed": 7,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "Z",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "784/1793",
+            "collider": "225/1793",
+            "fork": "784/1793"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2355791503663716,
+              "X=1": 1.2355791503663716,
+              "Y=0": 1.5744845893791786,
+              "Y=1": 1.5744845893791786,
+              "Z=0": 1.1708409097664494,
+              "Z=1": 1.1708409097664494
+            },
+            "heldout_cross_entropy_nats": 1.3269682165039998,
+            "max_graph_probability": 0.4372559955382041,
+            "terminal_entropy_nats": 0.9838842162680252
+          }
+        }
+      },
+      "seed": 7,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1568/7585",
+            "collider": "1125/1517",
+            "fork": "392/7585"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0008493127042168,
+              "X=1": 1.0008493127042168,
+              "Y=0": 1.3058667747045807,
+              "Y=1": 1.3058667747045807,
+              "Z=0": 1.2249716579862142,
+              "Z=1": 1.2249716579862142
+            },
+            "heldout_cross_entropy_nats": 1.177229248465004,
+            "max_graph_probability": 0.7415952537903757,
+            "terminal_entropy_nats": 0.7006880708849678
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1568/7585",
+            "collider": "1125/1517",
+            "fork": "392/7585"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.0008493127042168,
+              "X=1": 1.0008493127042168,
+              "Y=0": 1.3058667747045807,
+              "Y=1": 1.3058667747045807,
+              "Z=0": 1.2249716579862142,
+              "Z=1": 1.2249716579862142
+            },
+            "heldout_cross_entropy_nats": 1.177229248465004,
+            "max_graph_probability": 0.7415952537903757,
+            "terminal_entropy_nats": 0.7006880708849678
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1568/8089",
+            "collider": "5625/8089",
+            "fork": "896/8089"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.009804671010911,
+              "X=1": 1.009804671010911,
+              "Y=0": 1.2976249032466831,
+              "Y=1": 1.2976249032466831,
+              "Z=0": 1.2083529657141308,
+              "Z=1": 1.2083529657141308
+            },
+            "heldout_cross_entropy_nats": 1.1719275133239082,
+            "max_graph_probability": 0.695388799604401,
+            "terminal_entropy_nats": 0.8143879724052113
+          }
+        }
+      },
+      "seed": 8,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/993",
+            "collider": "625/993",
+            "fork": "112/993"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2648279930500312,
+              "X=1": 1.2648279930500312,
+              "Y=0": 1.2078508724600923,
+              "Y=1": 1.2078508724600923,
+              "Z=0": 1.1863243185558046,
+              "Z=1": 1.1863243185558046
+            },
+            "heldout_cross_entropy_nats": 1.219667728021976,
+            "max_graph_probability": 0.6294058408862034,
+            "terminal_entropy_nats": 0.8870024863441962
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/993",
+            "collider": "625/993",
+            "fork": "112/993"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2648279930500312,
+              "X=1": 1.2648279930500312,
+              "Y=0": 1.2078508724600923,
+              "Y=1": 1.2078508724600923,
+              "Z=0": 1.1863243185558046,
+              "Z=1": 1.1863243185558046
+            },
+            "heldout_cross_entropy_nats": 1.219667728021976,
+            "max_graph_probability": 0.6294058408862034,
+            "terminal_entropy_nats": 0.8870024863441962
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "6272/10981",
+            "collider": "1125/10981",
+            "fork": "3584/10981"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.3091055341484423,
+              "X=1": 1.3091055341484423,
+              "Y=0": 1.039214501035937,
+              "Y=1": 1.039214501035937,
+              "Z=0": 1.0748446461981873,
+              "Z=1": 1.0748446461981873
+            },
+            "heldout_cross_entropy_nats": 1.141054893794189,
+            "max_graph_probability": 0.5711683817502959,
+            "terminal_entropy_nats": 0.9187602557390607
+          }
+        }
+      },
+      "seed": 8,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/15785",
+            "collider": "3125/3157",
+            "fork": "32/15785"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2123231404555956,
+              "X=1": 1.2123231404555956,
+              "Y=0": 1.3863144104093008,
+              "Y=1": 1.3863144104093008,
+              "Z=0": 1.2123411814540634,
+              "Z=1": 1.2123411814540634
+            },
+            "heldout_cross_entropy_nats": 1.27032624410632,
+            "max_graph_probability": 0.9898637947418435,
+            "terminal_entropy_nats": 0.06169866273626612
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "128/15785",
+            "collider": "3125/3157",
+            "fork": "32/15785"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2123231404555956,
+              "X=1": 1.2123231404555956,
+              "Y=0": 1.3863144104093008,
+              "Y=1": 1.3863144104093008,
+              "Z=0": 1.2123411814540634,
+              "Z=1": 1.2123411814540634
+            },
+            "heldout_cross_entropy_nats": 1.27032624410632,
+            "max_graph_probability": 0.9898637947418435,
+            "terminal_entropy_nats": 0.06169866273626612
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "896/10783",
+            "collider": "9375/10783",
+            "fork": "512/10783"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2131470874709211,
+              "X=1": 1.2131470874709211,
+              "Y=0": 1.3901315193319213,
+              "Y=1": 1.3901315193319213,
+              "Z=0": 1.2166974567778102,
+              "Z=1": 1.2166974567778102
+            },
+            "heldout_cross_entropy_nats": 1.2733253545268841,
+            "max_graph_probability": 0.8694240934804786,
+            "terminal_entropy_nats": 0.47307014324284863
+          }
+        }
+      },
+      "seed": 8,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/897",
+            "collider": "625/897",
+            "fork": "16/897"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2559240273590933,
+              "X=1": 1.2559240273590933,
+              "Y=0": 1.3995157214864655,
+              "Y=1": 1.3995157214864655,
+              "Z=0": 1.2652771466487578,
+              "Z=1": 1.2652771466487578
+            },
+            "heldout_cross_entropy_nats": 1.306905631831439,
+            "max_graph_probability": 0.6967670011148273,
+            "terminal_entropy_nats": 0.6814174825405627
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "256/897",
+            "collider": "625/897",
+            "fork": "16/897"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2559240273590933,
+              "X=1": 1.2559240273590933,
+              "Y=0": 1.3995157214864655,
+              "Y=1": 1.3995157214864655,
+              "Z=0": 1.2652771466487578,
+              "Z=1": 1.2652771466487578
+            },
+            "heldout_cross_entropy_nats": 1.306905631831439,
+            "max_graph_probability": 0.6967670011148273,
+            "terminal_entropy_nats": 0.6814174825405627
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Z",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "512/3185",
+            "collider": "125/637",
+            "fork": "2048/3185"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.1820195258354682,
+              "X=1": 1.1820195258354682,
+              "Y=0": 1.5756114955943505,
+              "Y=1": 1.5756114955943505,
+              "Z=0": 1.1735608581621226,
+              "Z=1": 1.1735608581621226
+            },
+            "heldout_cross_entropy_nats": 1.3103972931973138,
+            "max_graph_probability": 0.6430141287284145,
+            "terminal_entropy_nats": 0.8973420506562082
+          }
+        }
+      },
+      "seed": 8,
+      "truth": "confounded"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9153420302948014,
+              "X=1": 0.9153420302948014,
+              "Y=0": 1.2244106336882374,
+              "Y=1": 1.2244106336882374,
+              "Z=0": 1.1159647135093627,
+              "Z=1": 1.1159647135093627
+            },
+            "heldout_cross_entropy_nats": 1.0852391258308005,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/1713",
+            "collider": "625/1713",
+            "fork": "64/1713"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9153420302948014,
+              "X=1": 0.9153420302948014,
+              "Y=0": 1.2244106336882374,
+              "Y=1": 1.2244106336882374,
+              "Z=0": 1.1159647135093627,
+              "Z=1": 1.1159647135093627
+            },
+            "heldout_cross_entropy_nats": 1.0852391258308005,
+            "max_graph_probability": 0.5977816695855225,
+            "terminal_entropy_nats": 0.7982546055312945
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2673",
+            "collider": "625/2673",
+            "fork": "1024/2673"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 0.9879972310384845,
+              "X=1": 0.9879972310384845,
+              "Y=0": 1.25324531056339,
+              "Y=1": 1.25324531056339,
+              "Z=0": 1.091398565597883,
+              "Z=1": 1.091398565597883
+            },
+            "heldout_cross_entropy_nats": 1.1108803690665858,
+            "max_graph_probability": 0.3830901608679386,
+            "terminal_entropy_nats": 1.0749263985358772
+          }
+        }
+      },
+      "seed": 9,
+      "truth": "chain"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "7168/30995",
+            "collider": "375/6199",
+            "fork": "21952/30995"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2117205894265939,
+              "X=1": 1.2117205894265939,
+              "Y=0": 0.9163667653779868,
+              "Y=1": 0.9163667653779868,
+              "Z=0": 1.07176442076167,
+              "Z=1": 1.07176442076167
+            },
+            "heldout_cross_entropy_nats": 1.0666172585220834,
+            "max_graph_probability": 0.7082432650427488,
+            "terminal_entropy_nats": 0.7526340448699429
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "7168/30995",
+            "collider": "375/6199",
+            "fork": "21952/30995"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2117205894265939,
+              "X=1": 1.2117205894265939,
+              "Y=0": 0.9163667653779868,
+              "Y=1": 0.9163667653779868,
+              "Z=0": 1.07176442076167,
+              "Z=1": 1.07176442076167
+            },
+            "heldout_cross_entropy_nats": 1.0666172585220834,
+            "max_graph_probability": 0.7082432650427488,
+            "terminal_entropy_nats": 0.7526340448699429
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "7168/16211",
+            "collider": "1875/16211",
+            "fork": "7168/16211"
+          },
+          "scores": {
+            "directed_edge_errors": 2,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2633795551867615,
+              "X=1": 1.2633795551867615,
+              "Y=0": 0.9959994867884251,
+              "Y=1": 0.9959994867884251,
+              "Z=0": 1.0760671877616683,
+              "Z=1": 1.0760671877616683
+            },
+            "heldout_cross_entropy_nats": 1.111815409912285,
+            "max_graph_probability": 0.4421688976620813,
+            "terminal_entropy_nats": 0.9711684487563292
+          }
+        }
+      },
+      "seed": 9,
+      "truth": "fork"
+    },
+    {
+      "in_family": true,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "64/693",
+            "collider": "625/693",
+            "fork": "4/693"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.213655063226178,
+              "X=1": 1.213655063226178,
+              "Y=0": 1.388042016359129,
+              "Y=1": 1.388042016359129,
+              "Z=0": 1.2148074622984009,
+              "Z=1": 1.2148074622984009
+            },
+            "heldout_cross_entropy_nats": 1.2721681806279026,
+            "max_graph_probability": 0.9018759018759018,
+            "terminal_entropy_nats": 0.3428936703807409
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "64/693",
+            "collider": "625/693",
+            "fork": "4/693"
+          },
+          "scores": {
+            "directed_edge_errors": 0,
+            "exact_match": true,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.213655063226178,
+              "X=1": 1.213655063226178,
+              "Y=0": 1.388042016359129,
+              "Y=1": 1.388042016359129,
+              "Z=0": 1.2148074622984009,
+              "Z=1": 1.2148074622984009
+            },
+            "heldout_cross_entropy_nats": 1.2721681806279026,
+            "max_graph_probability": 0.9018759018759018,
+            "terminal_entropy_nats": 0.3428936703807409
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/11317",
+            "collider": "3125/11317",
+            "fork": "7168/11317"
+          },
+          "scores": {
+            "directed_edge_errors": 4,
+            "exact_match": false,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2277529421306286,
+              "X=1": 1.2277529421306286,
+              "Y=0": 1.6031481291287673,
+              "Y=1": 1.6031481291287673,
+              "Z=0": 1.3560643315924112,
+              "Z=1": 1.3560643315924112
+            },
+            "heldout_cross_entropy_nats": 1.3956551342839356,
+            "max_graph_probability": 0.6333834054961562,
+            "terminal_entropy_nats": 0.8619955252023979
+          }
+        }
+      },
+      "seed": 9,
+      "truth": "collider"
+    },
+    {
+      "in_family": false,
+      "policies": {
+        "greedy": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "lookahead": {
+          "actions": [
+            {
+              "target": "Y",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 0
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/2097",
+            "collider": "625/2097",
+            "fork": "448/2097"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2757811691738552,
+              "X=1": 1.2757811691738552,
+              "Y=0": 1.4724982442508066,
+              "Y=1": 1.4724982442508066,
+              "Z=0": 1.1828506901597868,
+              "Z=1": 1.1828506901597868
+            },
+            "heldout_cross_entropy_nats": 1.3103767011948162,
+            "max_graph_probability": 0.48831664282308057,
+            "terminal_entropy_nats": 1.0405523593992951
+          }
+        },
+        "random": {
+          "actions": [
+            {
+              "target": "X",
+              "value": 0
+            },
+            {
+              "target": "Y",
+              "value": 1
+            }
+          ],
+          "cost": 2,
+          "posterior": {
+            "chain": "1024/5173",
+            "collider": "3125/5173",
+            "fork": "1024/5173"
+          },
+          "scores": {
+            "directed_edge_errors": null,
+            "exact_match": null,
+            "heldout_cross_entropy_by_action_nats": {
+              "X=0": 1.2201350498929875,
+              "X=1": 1.2201350498929875,
+              "Y=0": 1.38902053578899,
+              "Y=1": 1.38902053578899,
+              "Z=0": 1.2399735110803178,
+              "Z=1": 1.2399735110803178
+            },
+            "heldout_cross_entropy_nats": 1.2830430322540984,
+            "max_graph_probability": 0.6040982022037502,
+            "terminal_entropy_nats": 0.94573317349269
+          }
+        }
+      },
+      "seed": 9,
+      "truth": "confounded"
+    }
+  ],
+  "exact_first_choice_differences": 0,
+  "exact_passive_histories": 64,
+  "exact_terminal_entropy_nats": {
+    "greedy": 0.8111340963151439,
+    "lookahead": 0.8111340963151439,
+    "random": 0.8691564685529292
+  },
+  "example_seed_17": {
+    "outcomes": [
+      {
+        "decision": "stop",
+        "map_graph": "collider",
+        "posterior": {
+          "chain": "50176/132185",
+          "collider": "13125/26437",
+          "fork": "16384/132185"
+        },
+        "spent": 2,
+        "status": "budget_exhausted"
+      },
+      {
+        "decision": "stop",
+        "map_graph": "collider",
+        "posterior": {
+          "chain": "1024/4597",
+          "collider": "3125/4597",
+          "fork": "448/4597"
+        },
+        "spent": 2,
+        "status": "budget_exhausted"
+      },
+      {
+        "decision": "stop",
+        "map_graph": "collider",
+        "posterior": {
+          "chain": "1024/4597",
+          "collider": "3125/4597",
+          "fork": "448/4597"
+        },
+        "spent": 2,
+        "status": "budget_exhausted"
+      }
+    ],
+    "scores": [
+      {
+        "directed_edge_errors": 2,
+        "exact_match": false,
+        "heldout_cross_entropy_by_action_nats": {
+          "X=0": 0.9643433798134003,
+          "X=1": 0.9643433798134003,
+          "Y=0": 1.2525780903806336,
+          "Y=1": 1.2525780903806336,
+          "Z=0": 1.14751999961975,
+          "Z=1": 1.14751999961975
+        },
+        "heldout_cross_entropy_nats": 1.121480489937928,
+        "max_graph_probability": 0.4964632900858645,
+        "terminal_entropy_nats": 0.9741309603362646
+      },
+      {
+        "directed_edge_errors": 2,
+        "exact_match": false,
+        "heldout_cross_entropy_by_action_nats": {
+          "X=0": 1.0007199256477608,
+          "X=1": 1.0007199256477608,
+          "Y=0": 1.292372907410628,
+          "Y=1": 1.292372907410628,
+          "Z=0": 1.2029695185153997,
+          "Z=1": 1.2029695185153997
+        },
+        "heldout_cross_entropy_nats": 1.165354117191263,
+        "max_graph_probability": 0.6797911681531433,
+        "terminal_entropy_nats": 0.8237961592957708
+      },
+      {
+        "directed_edge_errors": 2,
+        "exact_match": false,
+        "heldout_cross_entropy_by_action_nats": {
+          "X=0": 1.0007199256477608,
+          "X=1": 1.0007199256477608,
+          "Y=0": 1.292372907410628,
+          "Y=1": 1.292372907410628,
+          "Z=0": 1.2029695185153997,
+          "Z=1": 1.2029695185153997
+        },
+        "heldout_cross_entropy_nats": 1.165354117191263,
+        "max_graph_probability": 0.6797911681531433,
+        "terminal_entropy_nats": 0.8237961592957708
+      }
+    ],
+    "truth": "chain"
+  },
+  "findings": "A hard intervention separates the observationally matched chain and fork, while greedy and two-step design select identical actions in this fixture.",
+  "limits": "All evidence comes from fixed synthetic binary mechanisms, including a hidden-cause world omitted from the prior.",
+  "observational_law_by_graph": {
+    "chain": [
+      "7/20",
+      "7/80",
+      "1/80",
+      "1/20",
+      "1/20",
+      "1/80",
+      "7/80",
+      "7/20"
+    ],
+    "collider": [
+      "7/32",
+      "3/32",
+      "1/32",
+      "5/32",
+      "5/32",
+      "1/32",
+      "3/32",
+      "7/32"
+    ],
+    "confounded": [
+      "73/200",
+      "9/200",
+      "9/200",
+      "9/200",
+      "9/200",
+      "9/200",
+      "9/200",
+      "73/200"
+    ],
+    "fork": [
+      "7/20",
+      "7/80",
+      "1/80",
+      "1/20",
+      "1/20",
+      "1/80",
+      "7/80",
+      "7/20"
+    ]
+  },
+  "outcome_order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "paired_differences": {
+    "greedy_minus_random": {
+      "directed_edge_errors": {
+        "mean": -0.3333333333333333,
+        "range": [
+          -4,
+          4
+        ],
+        "values": [
+          0,
+          -2,
+          4,
+          -2,
+          0,
+          0,
+          -2,
+          0,
+          2,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          -2,
+          2,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          -2,
+          -4
+        ]
+      },
+      "heldout_cross_entropy_nats": {
+        "mean": -0.007293690953877271,
+        "range": [
+          -0.12348695365603302,
+          0.11821975319522737
+        ],
+        "values": [
+          0.01861307999792383,
+          -0.04409388276853776,
+          0.11821975319522737,
+          -0.08509431771118403,
+          -0.037980053932538116,
+          0.01586567379025161,
+          -0.05023817823122356,
+          0.06632334170999821,
+          0.057566360658861226,
+          0.009874296941813077,
+          -0.05115183038249449,
+          0.008655557835796301,
+          0.026473412825114284,
+          -0.010535700587490426,
+          -0.11468122048281781,
+          0.06046836551844503,
+          -0.04317298742452369,
+          0.06985527100741362,
+          -0.09494659592446375,
+          0.09277819488442751,
+          0.006408171943964369,
+          -0.033187366823055786,
+          -0.04409388276853776,
+          -0.04732530255498624,
+          0.005301735141095776,
+          0.0786128342277872,
+          -0.0029991104205642216,
+          -0.025641243235785316,
+          -0.04519815139020156,
+          -0.12348695365603302
+        ]
+      }
+    },
+    "lookahead_minus_greedy": {
+      "directed_edge_errors": {
+        "mean": 0,
+        "range": [
+          0,
+          0
+        ],
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "heldout_cross_entropy_nats": {
+        "mean": 0.0,
+        "range": [
+          0.0,
+          0.0
+        ],
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "panels": [
+    {
+      "caption": "Setting the middle node changes the chain prediction while the fork retains its causal response.",
+      "labels": [
+        "Chain observe",
+        "Chain set",
+        "Fork observe",
+        "Fork set"
+      ],
+      "title": "Conditioning versus setting Y",
+      "unit": "P(X = 1)",
+      "values": [
+        0.875,
+        0.5,
+        0.875,
+        0.875
+      ]
+    },
+    {
+      "caption": "Greedy and two-step search attain the same expected entropy under the fixture prior.",
+      "labels": [
+        "Random",
+        "Greedy",
+        "Lookahead"
+      ],
+      "title": "Expected terminal uncertainty",
+      "unit": "nats",
+      "values": [
+        0.8691564685529292,
+        0.8111340963151439,
+        0.8111340963151439
+      ]
+    },
+    {
+      "caption": "The predictive comparison scores interventions across all three known graph classes.",
+      "labels": [
+        "Random",
+        "Greedy",
+        "Lookahead"
+      ],
+      "title": "Held-out interventional loss",
+      "unit": "nats",
+      "values": [
+        1.197004921219532,
+        1.1897112302656545,
+        1.1897112302656545
+      ]
+    },
+    {
+      "caption": "Directed edge errors count both an added and a removed arrow when its direction reverses.",
+      "labels": [
+        "Random",
+        "Greedy",
+        "Lookahead"
+      ],
+      "title": "Directed graph errors",
+      "unit": "edges",
+      "values": [
+        1.4,
+        1.0666666666666667,
+        1.0666666666666667
+      ]
+    }
+  ],
+  "question": "When does a second planned intervention help distinguish causal graphs?",
+  "schema": "gnn-causal-discovery/pilot-v1",
+  "short": "Two-Intervention Discovery",
+  "summary": {
+    "confounded": {
+      "greedy": {
+        "heldout_cross_entropy_nats": 1.3212448929757048,
+        "max_graph_probability": 0.6215704241511474,
+        "terminal_entropy_nats": 0.8333572564879873
+      },
+      "lookahead": {
+        "heldout_cross_entropy_nats": 1.3212448929757048,
+        "max_graph_probability": 0.6215704241511474,
+        "terminal_entropy_nats": 0.8333572564879873
+      },
+      "random": {
+        "heldout_cross_entropy_nats": 1.3178557618323152,
+        "max_graph_probability": 0.5967884715362982,
+        "terminal_entropy_nats": 0.8655265251786537
+      }
+    },
+    "in_family": {
+      "greedy": {
+        "directed_edge_errors": 1.0666666666666667,
+        "exact_match": 0.6333333333333333,
+        "heldout_cross_entropy_nats": 1.1897112302656545,
+        "max_graph_probability": 0.6487282519030552,
+        "terminal_entropy_nats": 0.8084202165002481
+      },
+      "lookahead": {
+        "directed_edge_errors": 1.0666666666666667,
+        "exact_match": 0.6333333333333333,
+        "heldout_cross_entropy_nats": 1.1897112302656545,
+        "max_graph_probability": 0.6487282519030552,
+        "terminal_entropy_nats": 0.8084202165002481
+      },
+      "random": {
+        "directed_edge_errors": 1.4,
+        "exact_match": 0.43333333333333335,
+        "heldout_cross_entropy_nats": 1.197004921219532,
+        "max_graph_probability": 0.5810538317868934,
+        "terminal_entropy_nats": 0.8816570721083885
+      }
+    }
+  },
+  "title": "Separating Causal Graphs with Two Interventions"
+}

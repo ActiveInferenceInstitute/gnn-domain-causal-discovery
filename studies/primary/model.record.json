@@ -1,0 +1,336 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "graph_direction",
+        ">",
+        "intervention_readouts"
+      ],
+      [
+        "intervention_readouts",
+        ">",
+        "graph_prediction"
+      ],
+      [
+        "graph_prediction",
+        ">",
+        "outcome"
+      ],
+      [
+        "graph_direction",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "intervention_readouts=observe(graph_direction)\ngraph_prediction=decide(intervention_readouts)\noutcome=score(graph_direction,graph_prediction)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "accuracy": 0.85,
+      "compliance": 0.62,
+      "model_accuracy": 0.85,
+      "model_compliance": 0.62,
+      "strength": 0.34,
+      "trials": 18
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "When does conditioning on an imperfect compliance audit improve graph recovery? Condition graph likelihoods on noisy per-trial evidence of intervention completion. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Audit-conditioned causal discovery",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 0,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "graph_direction": "HiddenState",
+      "graph_prediction": "Action",
+      "intervention_readouts": "Observation",
+      "outcome": "Outcome"
+    },
+    "passive_model": false,
+    "state_factors": [],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "graph_direction",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "intervention_readouts",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "graph_prediction",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "When does conditioning on an imperfect compliance audit improve graph recovery? Condition graph likelihoods on noisy per-trial evidence of intervention completion. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "graph_direction"
+        ],
+        "targets": [
+          "intervention_readouts"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "intervention_readouts"
+        ],
+        "targets": [
+          "graph_prediction"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "graph_prediction"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "graph_direction"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Audit-conditioned causal discovery",
+    "ontology": {
+      "graph_direction": "HiddenState",
+      "graph_prediction": "Action",
+      "intervention_readouts": "Observation",
+      "outcome": "Outcome"
+    },
+    "parameters": [
+      {
+        "name": "trials",
+        "section": "InitialParameterization",
+        "value": 18
+      },
+      {
+        "name": "compliance",
+        "section": "InitialParameterization",
+        "value": 0.62
+      },
+      {
+        "name": "accuracy",
+        "section": "InitialParameterization",
+        "value": 0.85
+      },
+      {
+        "name": "strength",
+        "section": "InitialParameterization",
+        "value": 0.34
+      },
+      {
+        "name": "model_compliance",
+        "section": "InitialParameterization",
+        "value": 0.62
+      },
+      {
+        "name": "model_accuracy",
+        "section": "InitialParameterization",
+        "value": 0.85
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "intervention_readouts=observe(graph_direction)\ngraph_prediction=decide(intervention_readouts)\noutcome=score(graph_direction,graph_prediction)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "graph_direction",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "intervention_readouts",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "graph_prediction",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1284,
+    "name": "model.gnn.md",
+    "sha256": "sha256:957798d7f16e261fca674945516604306145565cce53a41c46b358d19ec349a7"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

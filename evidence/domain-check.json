@@ -1,0 +1,56 @@
+{
+  "finding": "The calibrated audit raises error from 34.91% at zero flip probability to 35.35% at chance, where the exact risk equals masking the audit.",
+  "limitation": "Audit flips are independent symmetric errors conditional on actual success. Wrong audit models use a fair guess on both impossible histories and ties. No audit cost is modeled.",
+  "measures": {
+    "rows": [
+      {
+        "audit_flip_probability": "0",
+        "correct_model_error_percent": 34.912109375,
+        "correct_model_risk": "715/2048",
+        "perfect_model_error_percent_with_fair_ties": 34.912109375,
+        "perfect_model_risk_with_fair_ties": "715/2048",
+        "probability_impossible_under_perfect_model": "0"
+      },
+      {
+        "audit_flip_probability": "1/20",
+        "correct_model_error_percent": 35.17138671875,
+        "correct_model_risk": "72031/204800",
+        "perfect_model_error_percent_with_fair_ties": 35.680419921875,
+        "perfect_model_risk_with_fair_ties": "146147/409600",
+        "probability_impossible_under_perfect_model": "127/5120"
+      },
+      {
+        "audit_flip_probability": "1/10",
+        "correct_model_error_percent": 35.3515625,
+        "correct_model_risk": "181/512",
+        "perfect_model_error_percent_with_fair_ties": 36.447265625,
+        "perfect_model_risk_with_fair_ties": "18661/51200",
+        "probability_impossible_under_perfect_model": "63/1280"
+      },
+      {
+        "audit_flip_probability": "1/4",
+        "correct_model_error_percent": 35.3515625,
+        "correct_model_risk": "181/512",
+        "perfect_model_error_percent_with_fair_ties": 38.739013671875,
+        "perfect_model_risk_with_fair_ties": "6347/16384",
+        "probability_impossible_under_perfect_model": "123/1024"
+      },
+      {
+        "audit_flip_probability": "1/2",
+        "correct_model_error_percent": 35.3515625,
+        "correct_model_risk": "181/512",
+        "perfect_model_error_percent_with_fair_ties": 42.529296875,
+        "perfect_model_risk_with_fair_ties": "871/2048",
+        "probability_impossible_under_perfect_model": "59/256"
+      }
+    ],
+    "schedule": [
+      0,
+      1
+    ],
+    "unaudited_error_percent": 35.3515625,
+    "unaudited_risk": "181/512"
+  },
+  "question": "Does a noisy audit improve graph discrimination when its error is measured or ignored?",
+  "schema": "gnn-causal-discovery/imperfect-audit-v1"
+}

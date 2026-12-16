@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "marginal_readout",
+    "audit_conditioned"
+  ],
+  "design": "81ff722f3ed80cb83c5d17ac449eabf5cb6cb51b11846db4d1db952d648a553f",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "graph misclassification loss per campaign",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "ba378dd63d5e95b5b38ccc1f3fd50dda44e593a322e9e487bade831168d414ee",
+  "preregistration": "1e0d1d8fa46bf6ec0cfdda3fda462942043e08162bf83b291e8b67b363757c4d",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Brier loss for the posterior probability of a fork.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "08.primary",
+  "validator": "b6a506d80eeceea7df9dc2cd98cca24c33d3e39104b6df0eeee6357d313eda32"
+}

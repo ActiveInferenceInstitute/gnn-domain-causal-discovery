@@ -1,0 +1,77 @@
+{
+  "schema_version": "template-infrastructure-figure-registry-v1",
+  "figures": [
+    {
+      "filename": "panel-1.png",
+      "caption": "Setting the middle node changes the chain prediction while the fork retains its causal response.",
+      "label": "fig:panel1",
+      "metadata": {
+        "alt_text": "P(X = 1). Chain observe 0.875, Chain set 0.5, Fork observe 0.875, Fork set 0.875."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-2.png",
+      "caption": "Greedy and two-step search attain the same expected entropy under the fixture prior.",
+      "label": "fig:panel2",
+      "metadata": {
+        "alt_text": "nats. Random 0.86916, Greedy 0.81113, Lookahead 0.81113."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-3.png",
+      "caption": "The predictive comparison scores interventions across all three known graph classes.",
+      "label": "fig:panel3",
+      "metadata": {
+        "alt_text": "nats. Random 1.197, Greedy 1.1897, Lookahead 1.1897."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-4.png",
+      "caption": "Directed edge errors count both an added and a removed arrow when its direction reverses.",
+      "label": "fig:panel4",
+      "metadata": {
+        "alt_text": "edges. Random 1.4, Greedy 1.0667, Lookahead 1.0667."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-5.png",
+      "caption": "A changed first action is weighted by the probability of its passive history under that prior.",
+      "label": "fig:panel5",
+      "metadata": {
+        "alt_text": "percent of passive mass. Uniform 0, Chain-heavy 0, Fork-heavy 0, Chain 80 percent 48.316, Chain and collider 20.453."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-6.png",
+      "caption": "Lowest exact two-trial error across fixed schedules. The intervention success probability is hidden and shared within each pair. +a denotes a recorded success indicator.",
+      "label": "fig:panel6",
+      "metadata": {
+        "alt_text": "Bayes error (%). X 38.428, XY 35.352, XYZ 35.352, XY+a 34.912, XYZ+a 34.912."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-7.png",
+      "caption": "Mean graph decision loss plus query cost per campaign across the held-out worlds. Lower values are preferred. The first two rows form the paired comparison.",
+      "label": "fig:panel7",
+      "metadata": {
+        "alt_text": "graph decision loss plus query cost per campaign. greedy 0.56969, adaptive 0.61511, adaptive masked 0.58963, random 0.63219."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "paired.png",
+      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "label": "fig:paired",
+      "metadata": {
+        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+      },
+      "generated_by": "scripts/illustrate.py"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "axes": {
+      "cost": [
+        3,
+        4
+      ],
+      "graphProbability": [
+        3
+      ],
+      "intervention": [
+        3,
+        4
+      ],
+      "mechanism": [
+        3,
+        3
+      ],
+      "noise": [
+        4,
+        3
+      ],
+      "observed": [
+        3,
+        4,
+        3
+      ],
+      "posterior": [
+        3,
+        4,
+        3
+      ],
+      "regimeLaw": [
+        3,
+        7,
+        8
+      ],
+      "terminalLoss": [
+        3
+      ]
+    },
+    "edge_count": 9,
+    "file": "models/bounded-intervention.gnn.md",
+    "model": "Finite-budget causal discovery",
+    "parameter_names": [
+      "nodes",
+      "passive_reads",
+      "intervention_budget",
+      "intervention_cost",
+      "prior"
+    ],
+    "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "source_sha256": "9df149be38f0aaf10465e49b460297577997bb43fb1731fdf4629d4595652219"
+  }
+]

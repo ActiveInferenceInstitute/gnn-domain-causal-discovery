@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Cite the software commit used for the calculation. The working manuscript
+  is a separate draft.
+title: gnn-domain-causal-discovery — Experimental identification under incomplete
+  compliance and confounding
+type: software
+authors:
+- name: Active Inference Institute
+license: Apache-2.0
+version: 2026.12.16.dev10
+abstract: Two related questions motivate the simulations. When does conditioning on
+  an imperfect compliance audit improve graph recovery? When does randomized encouragement
+  recover a causal effect more accurately than treatment association? We study Bayesian
+  design under a shared but unknown intervention compliance rate and partial node
+  readouts. A finite campaign can observe, attempt a manipulation, pay for an imperfect
+  success audit, or stop. Exact adaptive design lowers expected graph decision loss
+  plus cost under its assumed model relative to one-step greedy design, 0.55092 versus
+  0.55176. Under held-out compliance and audit shifts, the observed average contrast
+  reverses. The adaptive rule costs 0.04542 more per campaign (paired standard error
+  0.05959, 128 campaigns) while spending fewer credits on average. Equal history-indexed
+  public kernels imply identical laws for adaptive histories. An X-only readout after
+  an attempted assignment to Y separates the passive-equivalent chain and fork when
+  compliance is positive and the fork effect is operative. In the second experiment,
+  the proposed rule changes the mean stress score by -0.2626 squared effect error
+  per sample relative to the comparator (paired standard error 0.005354).
+
+repository-code: "https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery"

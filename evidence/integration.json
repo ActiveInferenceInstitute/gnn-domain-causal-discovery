@@ -1,0 +1,701 @@
+{
+  "bridge": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+  "files": {
+    "models/acquisition.gnn.md": {
+      "graph": {
+        "annotations": {
+          "read": "Action",
+          "sensor": "LikelihoodMapping",
+          "signal": "Observation",
+          "state": "HiddenState",
+          "transition": "TransitionMatrix"
+        },
+        "axes": {
+          "belief": [
+            2
+          ],
+          "fee": [
+            2
+          ],
+          "read": [
+            2
+          ],
+          "risk": [
+            1
+          ],
+          "sensor": [
+            2,
+            2,
+            2
+          ],
+          "signal": [
+            2
+          ],
+          "state": [
+            2
+          ],
+          "transition": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "state"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "read"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "sensor"
+            ],
+            "DIRECTED",
+            [
+              "signal"
+            ]
+          ],
+          [
+            [
+              "signal"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "transition"
+            ]
+          ],
+          [
+            [
+              "transition"
+            ],
+            "DIRECTED",
+            [
+              "state"
+            ]
+          ],
+          [
+            [
+              "fee"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "read"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "08-causal-discovery optional sensing",
+        "parameters": {
+          "early_cost": 0.05,
+          "late_cost": 0.05,
+          "outcomes": 2,
+          "prior_yes": 0.5
+        }
+      },
+      "identifiers": {
+        "read": "term-action",
+        "sensor": "term-likelihood",
+        "signal": "term-observation",
+        "state": "term-hidden-state",
+        "transition": "term-transition"
+      },
+      "local_roles": [
+        "belief",
+        "fee",
+        "risk"
+      ],
+      "original_labels": {},
+      "sha256": "745c3dd325793cbd57eb89586d1940b217c0613834a0b3059166acba3e7a9111"
+    },
+    "models/bounded-intervention.gnn.md": {
+      "graph": {
+        "annotations": {
+          "graphProbability": "Prior",
+          "intervention": "Action",
+          "observed": "Observation"
+        },
+        "axes": {
+          "cost": [
+            3,
+            4
+          ],
+          "graphProbability": [
+            3
+          ],
+          "intervention": [
+            3,
+            4
+          ],
+          "mechanism": [
+            3,
+            3
+          ],
+          "noise": [
+            4,
+            3
+          ],
+          "observed": [
+            3,
+            4,
+            3
+          ],
+          "posterior": [
+            3,
+            4,
+            3
+          ],
+          "regimeLaw": [
+            3,
+            7,
+            8
+          ],
+          "terminalLoss": [
+            3
+          ]
+        },
+        "edges": [
+          [
+            [
+              "mechanism"
+            ],
+            "DIRECTED",
+            [
+              "regimeLaw"
+            ]
+          ],
+          [
+            [
+              "intervention"
+            ],
+            "DIRECTED",
+            [
+              "regimeLaw"
+            ]
+          ],
+          [
+            [
+              "regimeLaw"
+            ],
+            "DIRECTED",
+            [
+              "observed"
+            ]
+          ],
+          [
+            [
+              "noise"
+            ],
+            "DIRECTED",
+            [
+              "observed"
+            ]
+          ],
+          [
+            [
+              "observed"
+            ],
+            "DIRECTED",
+            [
+              "posterior"
+            ]
+          ],
+          [
+            [
+              "graphProbability"
+            ],
+            "DIRECTED",
+            [
+              "posterior"
+            ]
+          ],
+          [
+            [
+              "posterior"
+            ],
+            "DIRECTED",
+            [
+              "intervention"
+            ]
+          ],
+          [
+            [
+              "intervention"
+            ],
+            "DIRECTED",
+            [
+              "cost"
+            ]
+          ],
+          [
+            [
+              "posterior"
+            ],
+            "DIRECTED",
+            [
+              "terminalLoss"
+            ]
+          ]
+        ],
+        "horizon": 4,
+        "name": "Finite-budget causal discovery",
+        "parameters": {
+          "intervention_budget": 2,
+          "intervention_cost": 1,
+          "nodes": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "passive_reads": 2,
+          "prior": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        }
+      },
+      "identifiers": {
+        "graphProbability": "term-prior",
+        "intervention": "term-action",
+        "observed": "term-observation"
+      },
+      "local_roles": [
+        "cost",
+        "mechanism",
+        "noise",
+        "posterior",
+        "regimeLaw",
+        "terminalLoss"
+      ],
+      "original_labels": {},
+      "sha256": "9df149be38f0aaf10465e49b460297577997bb43fb1731fdf4629d4595652219"
+    },
+    "models/reference.gnn.md": {
+      "graph": {
+        "annotations": {
+          "A": "LikelihoodMapping",
+          "B": "TransitionMatrix",
+          "C": "Preference",
+          "D": "Prior",
+          "o": "Observation",
+          "s": "HiddenState",
+          "t": "Time",
+          "u": "Action"
+        },
+        "axes": {
+          "A": [
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            1
+          ],
+          "C": [
+            2
+          ],
+          "D": [
+            2
+          ],
+          "o": [
+            2
+          ],
+          "s": [
+            2
+          ],
+          "t": [
+            1
+          ],
+          "u": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            "UNDIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "B"
+            ]
+          ],
+          [
+            [
+              "u"
+            ],
+            "DIRECTED",
+            [
+              "B"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "Separating causal hypotheses / two-step observation control",
+        "parameters": {
+          "emission_no": 0.8,
+          "emission_yes": 0.5,
+          "enter_yes": 0,
+          "prior_yes": 0.5,
+          "stay_yes": 1
+        }
+      },
+      "identifiers": {
+        "A": "term-likelihood",
+        "B": "term-transition",
+        "C": "term-preference",
+        "D": "term-prior",
+        "o": "term-observation",
+        "s": "term-hidden-state",
+        "t": "term-time",
+        "u": "term-action"
+      },
+      "local_roles": [],
+      "original_labels": {
+        "A": "LikelihoodMatrix",
+        "B": "TransitionMatrix",
+        "C": "LogPreferenceVector",
+        "D": "PriorOverHiddenStates",
+        "o": "Observation",
+        "s": "HiddenState",
+        "t": "Time",
+        "u": "Action"
+      },
+      "sha256": "9c5f2b3583390addd2dc8d967f839a5a94214e984be4d804a65c72a535f44ea8"
+    },
+    "models/v2.gnn.md": {
+      "graph": {
+        "annotations": {
+          "action": "Action",
+          "compliance": "HiddenState",
+          "graph": "HiddenState",
+          "readout": "Observation"
+        },
+        "axes": {
+          "action": [
+            8
+          ],
+          "audit": [
+            2
+          ],
+          "belief": [
+            3,
+            2,
+            2
+          ],
+          "budget": [
+            1
+          ],
+          "compliance": [
+            2
+          ],
+          "graph": [
+            3
+          ],
+          "mechanism": [
+            2
+          ],
+          "nodes": [
+            3,
+            2
+          ],
+          "readout": [
+            4
+          ],
+          "risk": [
+            1
+          ],
+          "success": [
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "graph"
+            ],
+            "DIRECTED",
+            [
+              "nodes"
+            ]
+          ],
+          [
+            [
+              "mechanism"
+            ],
+            "DIRECTED",
+            [
+              "nodes"
+            ]
+          ],
+          [
+            [
+              "compliance"
+            ],
+            "DIRECTED",
+            [
+              "success"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "success"
+            ]
+          ],
+          [
+            [
+              "success"
+            ],
+            "DIRECTED",
+            [
+              "nodes"
+            ]
+          ],
+          [
+            [
+              "success"
+            ],
+            "DIRECTED",
+            [
+              "audit"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "audit"
+            ]
+          ],
+          [
+            [
+              "nodes"
+            ],
+            "DIRECTED",
+            [
+              "readout"
+            ]
+          ],
+          [
+            [
+              "readout"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "audit"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "budget"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "action"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "budget"
+            ]
+          ]
+        ],
+        "horizon": 5,
+        "name": "Causal experiments with a noisy compliance audit",
+        "parameters": {
+          "audit_accuracy": 0.83,
+          "audit_cost": 3,
+          "budget": 5,
+          "credit_fee": 0.003,
+          "intervene_cost": 2,
+          "observe_cost": 1
+        }
+      },
+      "identifiers": {
+        "action": "term-action",
+        "compliance": "term-hidden-state",
+        "graph": "term-hidden-state",
+        "readout": "term-observation"
+      },
+      "local_roles": [
+        "audit",
+        "belief",
+        "budget",
+        "mechanism",
+        "nodes",
+        "risk",
+        "success"
+      ],
+      "original_labels": {},
+      "sha256": "c63dc1f10df06eb436fa2d1bf48f3f1fe1157cb6b8f036f3d362c0391c2358dd"
+    }
+  },
+  "finite_law": {
+    "comparison": "strict improvement greater than 1e-14 nats",
+    "first": {
+      "information_nats": 0.0506718369856,
+      "posterior": [
+        [
+          0.3846153846153846,
+          0.6153846153846154
+        ],
+        [
+          0.7142857142857143,
+          0.28571428571428564
+        ]
+      ],
+      "predictive": [
+        0.65,
+        0.35
+      ]
+    },
+    "last": {
+      "information_nats": 0.0506718369856,
+      "posterior": [
+        [
+          0.3846153846153846,
+          0.6153846153846154
+        ],
+        [
+          0.7142857142857143,
+          0.28571428571428564
+        ]
+      ],
+      "predictive": [
+        0.65,
+        0.35
+      ]
+    },
+    "last_posterior": 0.6097560975609756,
+    "reachable_checks": 18,
+    "scales": 6,
+    "transition_next_previous_action": [
+      [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "zero_mass_policy": "no contribution"
+  },
+  "upstream": {
+    "Active_Inference_Ontology": "2e87cb3659eab765386222c33b5b7d880ca36583",
+    "Generalized_Notation_Notation": "4c249ce89d8375ee3f67afbdad30bfee704cec63",
+    "fep_formal": "a1088835807114d014fa5dc8752d8747805d4485"
+  }
+}

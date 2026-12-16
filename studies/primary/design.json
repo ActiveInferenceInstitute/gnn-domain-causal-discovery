@@ -1,0 +1,34 @@
+{
+  "action": "graph_prediction",
+  "baseline": "marginal_readout",
+  "direction": "min",
+  "latent": "graph_direction",
+  "limitation": "The two graph candidates and independent Bernoulli trials omit richer mechanisms.",
+  "mechanism": "Condition graph likelihoods on noisy per-trial evidence of intervention completion.",
+  "name": "Audit-conditioned causal discovery",
+  "observation": "intervention_readouts",
+  "parameters": {
+    "accuracy": 0.85,
+    "compliance": 0.62,
+    "model_accuracy": 0.85,
+    "model_compliance": 0.62,
+    "strength": 0.34,
+    "trials": 18
+  },
+  "proposal": "audit_conditioned",
+  "question": "When does conditioning on an imperfect compliance audit improve graph recovery?",
+  "recovery": "Brier loss for the posterior probability of a fork.",
+  "settings": {
+    "development": {},
+    "mechanism": {
+      "accuracy": 0.94,
+      "compliance": 0.4
+    },
+    "stress": {
+      "accuracy": 0.58,
+      "compliance": 0.22
+    }
+  },
+  "stress": "Lower actual compliance and audit accuracy while holding the planning model fixed.",
+  "unit": "graph misclassification loss per campaign"
+}

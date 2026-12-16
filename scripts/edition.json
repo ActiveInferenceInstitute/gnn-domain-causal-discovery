@@ -1,0 +1,14 @@
+{
+  "id": "08",
+  "series": "Causal inference",
+  "motif": "Chain, fork and collider on three binary nodes",
+  "color": "#633E95",
+  "light": "#D7C0FF",
+  "interpretation": [
+    "Observation keeps the usual causes of the middle node. Setting it removes the incoming edges while preserving downstream effects.",
+    "Entropy measures uncertainty over the candidate graphs. This expectation averages possible observations under the stated prior.",
+    "Lower loss rewards accurate predictions under intervention. A more concentrated graph posterior can still predict poorly.",
+    "A reversed arrow changes the directed edge set. The score distinguishes graph recovery from outcome prediction."
+  ],
+  "paper_title": "Experimental identification under incomplete compliance and confounding"
+}

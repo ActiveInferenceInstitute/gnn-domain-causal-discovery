@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "as_treated",
+    "assignment_instrument"
+  ],
+  "design": "3d05148bed59d26e9920f6fda39ba4abbc07a54117184743091a9aa20f97d330",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "squared effect error per sample",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "cfae69ad3737370df96329564a87a7f027939831af79ce38990553ffa7cdc7b5",
+  "preregistration": "408f82ee6e645ce42e097d1385ac4a90d8f137f8595001f59d5293cd8fb8c1bb",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Absolute error in the homogeneous treatment effect.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "08.second",
+  "validator": "c82d6854a718c89ec7eb0843e5c9a6e752a5a077d828be3a92ac3044908a303d"
+}

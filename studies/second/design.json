@@ -1,0 +1,34 @@
+{
+  "action": "effect_estimate",
+  "baseline": "as_treated",
+  "direction": "min",
+  "latent": "unmeasured_confounder",
+  "limitation": "Instrument exclusion, random assignment, and a constant treatment effect hold by construction.",
+  "mechanism": "Use the randomized assignment contrast and measured first stage to estimate the effect of receipt.",
+  "name": "Encouragement under latent confounding",
+  "observation": "assignment_treatment_outcome",
+  "parameters": {
+    "first_stage": 0.36,
+    "magnitude": 0.2,
+    "min_first_stage": 0.1,
+    "outcome_confounding": 0.67,
+    "per_arm": 450,
+    "treatment_confounding": 0.63
+  },
+  "proposal": "assignment_instrument",
+  "question": "When does randomized encouragement recover a causal effect more accurately than treatment association?",
+  "recovery": "Absolute error in the homogeneous treatment effect.",
+  "settings": {
+    "development": {},
+    "mechanism": {
+      "outcome_confounding": 0.0
+    },
+    "stress": {
+      "first_stage": 0.12,
+      "outcome_confounding": 0.72,
+      "treatment_confounding": 0.76
+    }
+  },
+  "stress": "Reduce the first stage and increase the strength of common causes.",
+  "unit": "squared effect error per sample"
+}

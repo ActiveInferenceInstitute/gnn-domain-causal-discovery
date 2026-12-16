@@ -1,0 +1,13 @@
+{
+  "case": "08-causal-discovery",
+  "metrics": {
+    "first_posterior": 0.384615384615,
+    "last_posterior": 0.609756097561,
+    "prediction": 0.384615384615,
+    "sequence_probability": 0.205
+  },
+  "repository": "gnn-causal-discovery",
+  "schema": "gnn-research/reference-v1",
+  "source_sha256": "9c5f2b3583390addd2dc8d967f839a5a94214e984be4d804a65c72a535f44ea8",
+  "stage": "synthetic"
+}

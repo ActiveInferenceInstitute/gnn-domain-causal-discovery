@@ -1,0 +1,175 @@
+{
+  "finding": "At half compliance the two-trial Bayes error is 38.87% with X alone and 34.77% with both X and Y.",
+  "generic_control": {
+    "first_posterior": 0.3846153846153846,
+    "last_posterior": 0.6097560975609756,
+    "prediction": 0.3846153846153846,
+    "sequence_probability": 0.205
+  },
+  "generic_posterior_percent": 60.98,
+  "ideal_domain_posterior_percent": 69.57,
+  "limitation": "Two equally likely mechanisms, known compliance and repeated attempts to set Y to one.",
+  "question": "Does observing the assigned node help discriminate chain and fork when assignment can fail?",
+  "rates": [
+    {
+      "X": {
+        "bayes_error": "1/2",
+        "chain": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "fork": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "percent": 50.0
+      },
+      "XY": {
+        "bayes_error": "1/2",
+        "chain": {
+          "00": "7/16",
+          "01": "1/16",
+          "10": "1/16",
+          "11": "7/16"
+        },
+        "fork": {
+          "00": "7/16",
+          "01": "1/16",
+          "10": "1/16",
+          "11": "7/16"
+        },
+        "percent": 50.0
+      },
+      "chain_after_10": "1/2",
+      "compliance": "0"
+    },
+    {
+      "X": {
+        "bayes_error": "919/2048",
+        "chain": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "fork": {
+          "0": "13/32",
+          "1": "19/32"
+        },
+        "percent": 44.87
+      },
+      "XY": {
+        "bayes_error": "107/256",
+        "chain": {
+          "00": "21/64",
+          "01": "11/64",
+          "10": "3/64",
+          "11": "29/64"
+        },
+        "fork": {
+          "00": "21/64",
+          "01": "5/64",
+          "10": "3/64",
+          "11": "35/64"
+        },
+        "percent": 41.8
+      },
+      "chain_after_10": "256/503",
+      "compliance": "1/4"
+    },
+    {
+      "X": {
+        "bayes_error": "199/512",
+        "chain": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "fork": {
+          "0": "5/16",
+          "1": "11/16"
+        },
+        "percent": 38.87
+      },
+      "XY": {
+        "bayes_error": "89/256",
+        "chain": {
+          "00": "7/32",
+          "01": "9/32",
+          "10": "1/32",
+          "11": "15/32"
+        },
+        "fork": {
+          "00": "7/32",
+          "01": "3/32",
+          "10": "1/32",
+          "11": "21/32"
+        },
+        "percent": 34.77
+      },
+      "chain_after_10": "64/119",
+      "compliance": "1/2"
+    },
+    {
+      "X": {
+        "bayes_error": "655/2048",
+        "chain": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "fork": {
+          "0": "7/32",
+          "1": "25/32"
+        },
+        "percent": 31.98
+      },
+      "XY": {
+        "bayes_error": "37/128",
+        "chain": {
+          "00": "7/64",
+          "01": "25/64",
+          "10": "1/64",
+          "11": "31/64"
+        },
+        "fork": {
+          "00": "7/64",
+          "01": "7/64",
+          "10": "1/64",
+          "11": "49/64"
+        },
+        "percent": 28.91
+      },
+      "chain_after_10": "256/431",
+      "compliance": "3/4"
+    },
+    {
+      "X": {
+        "bayes_error": "31/128",
+        "chain": {
+          "0": "1/2",
+          "1": "1/2"
+        },
+        "fork": {
+          "0": "1/8",
+          "1": "7/8"
+        },
+        "percent": 24.22
+      },
+      "XY": {
+        "bayes_error": "31/128",
+        "chain": {
+          "00": "0",
+          "01": "1/2",
+          "10": "0",
+          "11": "1/2"
+        },
+        "fork": {
+          "00": "0",
+          "01": "1/8",
+          "10": "0",
+          "11": "7/8"
+        },
+        "percent": 24.22
+      },
+      "chain_after_10": "16/23",
+      "compliance": "1"
+    }
+  ]
+}

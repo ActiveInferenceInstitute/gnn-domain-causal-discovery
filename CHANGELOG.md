@@ -1,0 +1,37 @@
+# Version 2026.12.15.dev9
+
+Add separately registered independent validation, two fresh 512-world comparisons per study, paired Monte Carlo error, native backend checks and a revised manuscript. The 128-world ledgers are retained.
+
+# Inference edition
+
+Version 2026.12.15.dev8 adds paired outcome inference and covariance estimates for changes across shared seeds. The distribution includes JAX policy replays and independent RxInfer checks of the probability models. The two earlier study ledgers and membership of each phase are unchanged.
+
+# Domain edition
+
+Version 2026.12.15.dev7 adds the new registry, shared methods and two operator-based experiments.
+
+# Change log
+
+## 2026.12.15.dev3 · Publication review
+
+At half compliance the two-trial Bayes error is 38.87% with X alone and 34.77% with both X and Y.
+
+The cover now shows correspondence details and DOI status. Display equations use automatic numbers in print and offline HTML. The original pilot and first follow-up remain reproducible.
+
+## 2026.12.15.dev2 · Extended analysis
+
+Greedy and lookahead chose different first actions in 2 of 5 settings. The largest expected lookahead gain was 0.000567 nats.
+
+The added comparison has a separate evidence record and executable checks. The first edition’s pilot remains unchanged.
+
+## 2026.12.15.dev1 · Local research candidate
+
+When does a second planned intervention help distinguish causal graphs?
+
+A hard intervention separates the observationally matched chain and fork, while greedy and two-step design select identical actions in this fixture. All evidence comes from fixed synthetic binary mechanisms, including a hidden-cause world omitted from the prior.
+
+Adds the standalone experiment or evaluation workflow, executable checks, evidence-producing scripts, graphical abstracts and an independent manuscript build.
+
+## 2026.12.14.dev0 · Initial handoff
+
+Restorable synthetic baseline and original task specification on `main`. The v1 numerical interface remains available.
