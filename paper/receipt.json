@@ -1,0 +1,37 @@
+{
+  "source_sha256": "d108b68afdb959ab2d7df9ee4c89e1619672923de49e1387c9406b19c044bac5",
+  "formal_blocks": {
+    "def:campaign-compliance": "Definition 1",
+    "prop:causal-adaptive-history": "Proposition 1",
+    "prop:causal-separating-witness": "Proposition 2",
+    "prop:fair-audit-odds": "Proposition 3"
+  },
+  "extension_sha256": "478b3953704f8526d8cbb8cba055db98b5efa8d60138d8d6c09ad17a6d72fc2d",
+  "generative_sha256": "c63b36257ac651233af1b293603630b21c8e848759ee16109c7f341448da8d54",
+  "domain_check_sha256": "5262f221244146351a105a95c937745ccfb790a3b133b5063f5b790b59f894aa",
+  "domain_proof_sha256": "b87caa6b4f77952de5f4d64ac9590be057d36b6efd8dd90524665e7125df92c6",
+  "market_sha256": "a96f3add1419b2b58998da72616ee1bbc9ce300a449e362cc9449e909fff6503",
+  "integration_sha256": "e4b3d1dfd8a847c0e29a9eeab4daf371400cb7af7874324bfd057c3dfed3a0c4",
+  "offline_sha256": "5ef7454a543bc7883d18c9f4e8ae169f071a24e0087ec95187433239a2ca4a0a",
+  "figures": 9,
+  "mathml": 55,
+  "numbered_equations": {
+    "causal-partial-kernel": "1",
+    "causal-stop-or-acquire": "2",
+    "m5e24285ad9e2": "3",
+    "mc402e46c0279": "4",
+    "m648fffd57862": "5",
+    "md0883ca386be": "6",
+    "pairedrestore": "7"
+  },
+  "contact": "daniel@activeinference.institute",
+  "doi_status": "10.5281/zenodo.25247923 (reserved)",
+  "reserved_doi": "10.5281/zenodo.25247923",
+  "model_study_sha256": "2a06d317dba82d52d93ce112c5e6b326b0d35b52d27779d719c97729809922ff",
+  "acquisition_sha256": "b1fc89afeec38c964cec09c53c3d4ff0d73d90e5e1f32b83afe0162806e54e84",
+  "internal_links": 61,
+  "commit": "9511703422a5edcaf99c3d54487a0426c679f4ad",
+  "pdf_sha256": "79180c1c69e38235c3035c2707dc64336097c846d1aea151558c92758e0948da",
+  "pilot_sha256": "ddfc3ee658684b54a6a0b41db007751e0d7701c5f3987c87a3d744290c598ae4",
+  "robustness_sha256": "e44417a1d616daf30001a237f03123e33f8708a741a64bec1f74e5ff7025db65"
+}
