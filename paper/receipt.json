@@ -1,5 +1,5 @@
 {
-  "source_sha256": "d108b68afdb959ab2d7df9ee4c89e1619672923de49e1387c9406b19c044bac5",
+  "source_sha256": "844b826f0b84e16fc7201751a66b188c5303f99bf7d82b54e020bad1c34650bc",
   "formal_blocks": {
     "def:campaign-compliance": "Definition 1",
     "prop:causal-adaptive-history": "Proposition 1",
@@ -12,9 +12,9 @@
   "domain_proof_sha256": "b87caa6b4f77952de5f4d64ac9590be057d36b6efd8dd90524665e7125df92c6",
   "market_sha256": "a96f3add1419b2b58998da72616ee1bbc9ce300a449e362cc9449e909fff6503",
   "integration_sha256": "e4b3d1dfd8a847c0e29a9eeab4daf371400cb7af7874324bfd057c3dfed3a0c4",
-  "offline_sha256": "5ef7454a543bc7883d18c9f4e8ae169f071a24e0087ec95187433239a2ca4a0a",
+  "offline_sha256": "d7cd9bee30a1a344cc0b462e32f9a404887ad07df187a7ea2f9c1d0ded669315",
   "figures": 9,
-  "mathml": 55,
+  "mathml": 71,
   "numbered_equations": {
     "causal-partial-kernel": "1",
     "causal-stop-or-acquire": "2",
@@ -22,16 +22,19 @@
     "mc402e46c0279": "4",
     "m648fffd57862": "5",
     "md0883ca386be": "6",
-    "pairedrestore": "7"
+    "pairedrestore": "7",
+    "twofactors": "8",
+    "recoverysign": "9",
+    "omitpairs": "10"
   },
   "contact": "daniel@activeinference.institute",
-  "doi_status": "10.5281/zenodo.25247923 (reserved)",
-  "reserved_doi": "10.5281/zenodo.25247923",
+  "doi_status": "10.5281/zenodo.25247923",
+  "manuscript_doi": "10.5281/zenodo.25247923",
   "model_study_sha256": "2a06d317dba82d52d93ce112c5e6b326b0d35b52d27779d719c97729809922ff",
   "acquisition_sha256": "b1fc89afeec38c964cec09c53c3d4ff0d73d90e5e1f32b83afe0162806e54e84",
-  "internal_links": 61,
-  "commit": "9511703422a5edcaf99c3d54487a0426c679f4ad",
-  "pdf_sha256": "79180c1c69e38235c3035c2707dc64336097c846d1aea151558c92758e0948da",
+  "internal_links": 73,
+  "commit": "48173362418bf60a71cca7acfbdfdf54d7b75ed7",
+  "pdf_sha256": "c0767b4f9baa2b052904e3a3ec0c8151b79fdff059e6168a232e7b3b7dae88a7",
   "pilot_sha256": "ddfc3ee658684b54a6a0b41db007751e0d7701c5f3987c87a3d744290c598ae4",
   "robustness_sha256": "e44417a1d616daf30001a237f03123e33f8708a741a64bec1f74e5ff7025db65"
 }
