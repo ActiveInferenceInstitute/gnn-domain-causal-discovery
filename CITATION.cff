@@ -8,6 +8,10 @@ license: Apache-2.0
 version: 2026.12.23
 abstract: A record of compliance can change a graph probability without changing the selected graph. A weak instrument can appear advantageous when a competing estimate is severely biased. We examined both phenomena in separate preregistered synthetic studies with 512 fresh paired worlds each. Under stress, conditioning on the audit increased graph classification loss by an estimated 0.01758 (paired standard error 0.01691). The estimated direction reversed when audit accuracy improved. The encouragement rule reduced squared effect error by 0.2514 (0.00306) under weak encouragement and confounding. Removing outcome confounding reversed the ranking while the first stage stayed weak. The results distinguish recovery of a homogeneous effect under stated assumptions from the value of a particular estimator, including the rule used when the first stage is small.
 repository-code: https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery
+identifiers:
+- type: url
+  value: https://www.alphaxiv.org/abs/2612.experimental-identification-compliance-confounding
+  description: alphaXiv AI Track discussion page
 date-released: '2026-12-23'
 preferred-citation:
   type: unpublished
