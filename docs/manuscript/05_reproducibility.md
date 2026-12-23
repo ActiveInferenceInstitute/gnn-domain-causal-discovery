@@ -62,7 +62,7 @@ The [registration commit](https://github.com/ActiveInferenceInstitute/gnn-domain
 
 ## Sensitivity analysis and source access
 
-Use [the versioned source](https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery/tree/v2026.12.16) to reproduce the figures. The `exploratory` directory records the additional analysis. The [formal checks](https://github.com/ActiveInferenceInstitute/gnn-research/tree/v2026.12.16/formal/recovery-check) separate calculations on recorded scores from conditional statements proved in Lean. The earlier experiments retain their own labels, protocols and numerical checks.
+Use [the versioned source](https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery/tree/v2026.12.23) to reproduce the figures. The `exploratory` directory records the additional analysis. The [formal checks](https://github.com/ActiveInferenceInstitute/gnn-research/tree/v2026.12.23.1/formal/recovery-check) separate calculations on recorded scores from conditional statements proved in Lean. The earlier experiments retain their own labels, protocols and numerical checks.
 
 ## Authorship and AI assistance
 

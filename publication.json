@@ -8,13 +8,21 @@
     "scripts/offline.py": "c51f1a42e42fe5d5844c869c3a20d51d855f7fc2775617f54140ffc9dc14b2ee",
     "tests/test_publication.py": "2cf143741a664a55e56f17647006392845975ef10c491be590d46871c95e4c9b"
   },
-  "doi": "10.5281/zenodo.25247923",
+  "concept_doi": "10.5281/zenodo.25247922",
+  "conceptrecid": "25247922",
+  "doi": "10.5281/zenodo.25581505",
+  "github_release": "https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery/releases/tag/v2026.12.23",
   "heading": "When do compliance records help, and when do they mislead?",
   "previous": "c567d0aaf072f71cf97bd626e712331e99391a2e",
+  "publication_date": "2026-12-23",
+  "release_status": "published",
+  "release_tag": "v2026.12.23",
   "studies": [
     "Graph error avoided",
     "Squared effect error avoided"
   ],
   "title": "Experimental identification under incomplete compliance and confounding",
-  "version": "2026.12.16"
+  "version": "2026.12.23",
+  "zenodo_record_id": "25581505",
+  "zenodo_record_url": "https://zenodo.org/records/25581505"
 }
