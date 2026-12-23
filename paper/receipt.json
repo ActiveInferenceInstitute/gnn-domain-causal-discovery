@@ -1,5 +1,5 @@
 {
-  "source_sha256": "7b0efbc50557fb8339f8b061497656d473751cd2a0db48243313818f475415e8",
+  "source_sha256": "87caaf6e16782006acf36a5b4cd423063f27058f96a140da2fa9b261499ba5a2",
   "formal_blocks": {
     "def:first-stage-guard": "Definition 1",
     "def:campaign-compliance": "Definition 2",
@@ -17,7 +17,7 @@
   "domain_proof_sha256": "b87caa6b4f77952de5f4d64ac9590be057d36b6efd8dd90524665e7125df92c6",
   "market_sha256": "a96f3add1419b2b58998da72616ee1bbc9ce300a449e362cc9449e909fff6503",
   "integration_sha256": "e4b3d1dfd8a847c0e29a9eeab4daf371400cb7af7874324bfd057c3dfed3a0c4",
-  "offline_sha256": "addbcea97b6a8582cfa83087362f5999adf35cc4cdbeb49b28025b92f6f3a04e",
+  "offline_sha256": "2eb151c5477e3065b184cc33ac9ca02bc37ab2161ed74d2c3aa43011b65af140",
   "figures": 11,
   "pages": 33,
   "mathml": 137,
@@ -37,13 +37,13 @@
     "omission-bound": "13"
   },
   "contact": "daniel@activeinference.institute",
-  "doi_status": "10.5281/zenodo.25247923",
-  "manuscript_doi": "10.5281/zenodo.25247923",
+  "doi_status": "10.5281/zenodo.25581505",
+  "manuscript_doi": "10.5281/zenodo.25581505",
   "model_study_sha256": "2a06d317dba82d52d93ce112c5e6b326b0d35b52d27779d719c97729809922ff",
   "acquisition_sha256": "b1fc89afeec38c964cec09c53c3d4ff0d73d90e5e1f32b83afe0162806e54e84",
   "internal_links": 119,
-  "commit": "c1906eb01f64672d1577b89f42305b17844b1d60",
-  "pdf_sha256": "d160a7ead24e168bb002333d84a23b0ae970d06ea6a1cdf3c51cd1056ad69bba",
+  "commit": "d2604b9f1197e617aabf295db10cfd76d5022e44",
+  "pdf_sha256": "4055949b9b1dd025e3632420f163e0f08dc5f6c28082e0ebe13126dc2fa3087a",
   "pilot_sha256": "ddfc3ee658684b54a6a0b41db007751e0d7701c5f3987c87a3d744290c598ae4",
   "robustness_sha256": "e44417a1d616daf30001a237f03123e33f8708a741a64bec1f74e5ff7025db65"
 }
