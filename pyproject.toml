@@ -7,6 +7,10 @@ dependencies = []
 license = "Apache-2.0"
 readme = "README.md"
 
+[dependency-groups]
+# The manuscript render path imports these at module scope (scripts/illustrate.py).
+render = ["matplotlib", "pillow", "pyyaml"]
+
 [tool.uv]
 package = false
 
