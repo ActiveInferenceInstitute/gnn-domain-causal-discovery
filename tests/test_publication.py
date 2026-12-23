@@ -76,6 +76,21 @@ class PublicationTests(previous.PublicationTests):
         ].items():
             self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), h, p)
 
+    def test_presentation_metadata_and_new_figures(self):
+        publication = json.loads((ROOT / "publication.json").read_bytes())
+        self.assertIn(publication["alt"], (ROOT / "docs/manuscript/config.yaml").read_text())
+        self.assertEqual(publication["heading"], "When do compliance records help, and when do they mislead?")
+        registry = json.loads(
+            (ROOT / "docs/manuscript/figures/figure_registry.json").read_bytes()
+        )["figures"]
+        labels = {row["label"]: row for row in registry}
+        self.assertEqual(len(labels), 10)
+        for label in ("fig:design", "fig:sensitivity", "fig:paired"):
+            self.assertIn(label, labels)
+            self.assertTrue(labels[label]["metadata"]["alt_text"].strip())
+        self.assertEqual(labels["fig:paired"]["filename"], "paired.png")
+        self.assertTrue((ROOT / "docs/manuscript/figures/cover.png").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
