@@ -4,7 +4,7 @@
 
 Daniel Ari Friedman · Active Inference Institute · [daniel@activeinference.institute](mailto:daniel@activeinference.institute)
 
-**Preprint** · [DOI 10.5281/zenodo.25581505](https://doi.org/10.5281/zenodo.25581505) · [Concept DOI 10.5281/zenodo.25247922](https://doi.org/10.5281/zenodo.25247922) · [Source release v2026.12.23](https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery/tree/v2026.12.23) · [Zenodo record 25581505](https://zenodo.org/records/25581505) · [Exploratory analysis](exploratory/) · [Offline HTML](paper/gnn-domain-causal-discovery.html)
+**Preprint** · [DOI 10.5281/zenodo.25581505](https://doi.org/10.5281/zenodo.25581505) · [Concept DOI 10.5281/zenodo.25247922](https://doi.org/10.5281/zenodo.25247922) · [Source release v2026.12.23](https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery/tree/v2026.12.23) · [Zenodo record 25581505](https://zenodo.org/records/25581505) · [alphaXiv AI Track discussion](https://www.alphaxiv.org/abs/2612.experimental-identification-compliance-confounding) · [Exploratory analysis](exploratory/) · [Offline HTML](paper/gnn-domain-causal-discovery.html)
 
 For software citations, use the [GNN release index](https://github.com/ActiveInferenceInstitute/.github/blob/main/standards/gnn-releases.md) and the [core archive](https://doi.org/10.5281/zenodo.25306355). For an exact replay, follow the original engine revisions recorded with each result. The calendar date groups releases and does not override those pins.
 
