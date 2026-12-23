@@ -115,7 +115,7 @@ wheels = [
 
 [[package]]
 name = "gnn-domain-causal-discovery"
-version = "2026.12.16"
+version = "2026.12.23"
 source = { virtual = "." }
 
 [package.dev-dependencies]
