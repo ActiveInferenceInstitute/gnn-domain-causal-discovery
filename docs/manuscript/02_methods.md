@@ -61,7 +61,7 @@ $$
 \end{cases}
 $$ {#eq:encouragement-estimator}
 
-The threshold and clipping are part of the evaluated policy. A replay audit found that subtracting rounded proportions rejected the exact boundary on three historical stress seeds; rational count comparison restored those cases. In the corrected validation replay, the fallback frequency and mean squared error are reported together with the conditional error among admitted ratios, because a lower unconditional error can hide frequent fallback and weak identification. Proposition [@prop:first-stage-boundary] records the resulting count boundary and the condition under which the unclipped ratio improves on the zero fallback in squared error.
+The threshold and clipping are part of the evaluated policy. A replay audit found that subtracting rounded proportions rejected the exact boundary on three historical stress seeds; rational count comparison restored those cases. In the corrected validation replay, the fallback frequency and mean squared error are reported together with the conditional error among admitted ratios, because a lower unconditional error can hide frequent fallback and weak identification. [@prop:first-stage-boundary] records the resulting count boundary and the condition under which the unclipped ratio improves on the zero fallback in squared error.
 
 ## Adaptive campaign design
 
