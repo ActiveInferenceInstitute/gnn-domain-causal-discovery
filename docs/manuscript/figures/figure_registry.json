@@ -6,7 +6,7 @@
       "caption": "Chain and fork share passive P(X = 1) = 7/8, while an attempt to set Y = 1 changes only the chain prediction to 1/2, leaving a 3/8 gap in the X-marginal readout.",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "Horizontal lollipop chart of P(X = 1): Chain observe 0.875 (7/8), Chain set Y=1 0.5 (1/2), Fork observe 0.875 (7/8), Fork set Y=1 0.875 (7/8); chain-fork intervention gap 0.375 (3/8); exact fixture law, no sampling error."
+        "alt_text": "Horizontal lollipop chart of P(X = 1): Chain observe 0.875 (7/8), Chain set Y=1 0.500 (1/2), Fork observe 0.875 (7/8), Fork set Y=1 0.875 (7/8); chain-fork intervention gap 0.375 (3/8); exact fixture law, no sampling error."
       },
       "generated_by": "scripts/illustrate.py"
     },
@@ -39,10 +39,10 @@
     },
     {
       "filename": "panel-5.png",
-      "caption": "Changing only the prior weights breaks greedy and lookahead first-action agreement in two of five settings: 48.32% of passive-history mass (12 of 64 histories) under the Chain 80 percent prior and 20.45% (8 of 64) under the Chain and collider prior; the largest expected lookahead gain is 0.000567 nats.",
+      "caption": "Changing only the prior weights breaks greedy and lookahead first-action agreement in 2 of 5 settings: 48.32% of passive-history mass (12 of 64 histories) under the Chain 80 percent prior and 20.45% of passive-history mass (8 of 64 histories) under the Chain and collider prior; the largest expected lookahead gain is 0.000567 nats.",
       "label": "fig:panel5",
       "metadata": {
-        "alt_text": "Horizontal lollipop chart of percent of passive-history mass on which the greedy first action changes across five priors: Uniform 0, Chain-heavy 0, Fork-heavy 0, Chain 80 percent 48.32, Chain and collider 20.45; 64 histories per setting; prior weights and differing history counts given beside each row."
+        "alt_text": "Horizontal lollipop chart of percent of passive-history mass where greedy and lookahead first actions differ across five priors, with prior weights and differing-history counts beside each row: Uniform (1/3 each) 0.00% (0/64); Chain-heavy (70/20/10) 0.00% (0/64); Fork-heavy (20/70/10) 0.00% (0/64); Chain 80 percent (80/5/15) 48.32% (12/64); Chain and collider (45/5/50) 20.45% (8/64); 64 passive histories per setting."
       },
       "generated_by": "scripts/illustrate.py"
     },
@@ -69,13 +69,13 @@
       "caption": "Design at a glance for the two linked paired studies: observation channels, policy rules, information boundaries and evidence stages, together with the separate adaptive campaign specification.",
       "label": "fig:design",
       "metadata": {
-        "alt_text": "Two-column schematic of Study I and Study II: Study I uses 18 trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses 450 observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use 64 development, 128 mechanism, 128 stress, 512 validation and 512 replication worlds, with a separate adaptive campaign using a five-credit budget and costs 1, 2, 3 credits."
+        "alt_text": "Two-column schematic of Study I and Study II: Study I uses 18 trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses 450 observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use 64 development, 128 mechanism, 128 stress, 512 validation and 512 replication worlds, with a separate adaptive campaign using a 5-credit budget and costs 1, 2, 3 credits."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "sensitivity-forest.png",
-      "caption": "Two-factor exploratory sensitivity of the paired gains. Audit accuracy raises the Study I gain under both assumed-compliance settings, while outcome confounding lowers the Study II gain under both first-stage settings; points are paired mean gains over 512 shared labels and whiskers span 1.96 paired standard errors.",
+      "caption": "Two-factor exploratory sensitivity of the paired gains. Audit accuracy generally raises the Study I gain across the grid under both assumed-compliance settings, while outcome confounding lowers the Study II gain under both first-stage settings; points are paired mean gains over 512 shared labels and whiskers span 1.96 paired standard errors.",
       "label": "fig:sensitivity",
       "metadata": {
         "alt_text": "Two-panel forest sensitivity plot: Study I gain in graph misclassification loss per campaign across audit accuracy levels 0.58 to 0.94 for model compliance 0.62 and 0.22, interaction 0.00977 (SE 0.02799); Study II gain in squared effect error per sample across outcome confounding levels 0.72 to 0.0 for first stage 0.12 and 0.22, interaction 0.00800 (SE 0.00390); zero lines included; 512 paired labels per point."

@@ -12,7 +12,7 @@ Table [@tbl:design-glance] summarizes the two linked paired studies and the sepa
 | Information boundary | Public readouts and audit bits over 18 trials; graph, completion and strength hidden | Public assignment, receipt and outcome records; liability and effect hidden | Public partial readouts, optional audit bit, costs and remaining credits; graph, mechanism and compliance hidden |
 | Primary outcome (lower better) | Graph misclassification loss per campaign | Squared effect error per sample | Graph decision loss plus query cost per campaign |
 | Recovery endpoint | Brier loss for the posterior probability of a fork | Absolute error in the homogeneous effect | Graph log loss |
-| Primary contrast and pairing | Proposed minus comparator within matched worlds | Proposed minus comparator within matched worlds | Adaptive minus greedy within matched campaigns |
+| Primary contrast and pairing | Oriented paired gain within matched worlds: comparator minus proposed for the lower-is-better score (positive favors proposed) | Oriented paired gain within matched worlds: comparator minus proposed for the lower-is-better score (positive favors proposed) | Adaptive minus greedy within matched campaigns (positive favors greedy) |
 | Sample sizes | 64 development, 128 mechanism, 128 stress; 512 validation; 512 replication | 64 development, 128 mechanism, 128 stress; 512 validation; 512 replication | 64 development; 128 held-out |
 | Uncertainty | Paired Monte Carlo standard error; beta-prior sensitivity; exploratory intervals | Paired Monte Carlo standard error; beta-prior sensitivity; exploratory intervals | Exact assumed-law risk; paired Monte Carlo standard error |
 
@@ -40,14 +40,14 @@ with $\widehat c_t(0)$ defined analogously from $1-a_{\text{plan}}$, and $\wideh
 
 ## Study II: encouragement under latent confounding
 
-Each sampled world contains a hidden binary liability $U$, a randomized assignment $Z$, a recorded receipt $D$ and a recorded binary outcome $Y$, with 450 observations per assignment arm. Assignment is balanced and independent of $U$. Receipt probability depends on $U$ and $Z$ through the first stage, and the outcome mean depends on $U$ and $D$ through a homogeneous effect $\tau$ of magnitude 0.20 with random sign. Under random assignment, exclusion of a direct assignment effect and a homogeneous additive effect, the population contrasts obey [@eq:encouragement-identity]:
+Each sampled world contains a hidden binary liability $U$, a randomized assignment $Z$, a recorded receipt $D$ and a recorded binary outcome $Y$, with 450 observations per assignment arm. Assignment is balanced and independent of $U$. Receipt probability depends on $Z$ and on $U$, with its assignment contrast controlled by the first-stage parameter, and the outcome mean depends additively on $D$ through a homogeneous effect $\tau$ of magnitude 0.20 with random sign and linearly on $U$ through the outcome-confounding parameter. Under random assignment, exclusion of a direct assignment effect and a homogeneous additive effect, the population contrasts obey [@eq:encouragement-identity]:
 
 $$
 \mathbb E[Y\mid Z=1]-\mathbb E[Y\mid Z=0]
 = \tau\bigl(\mathbb E[D\mid Z=1]-\mathbb E[D\mid Z=0]\bigr).
 $$ {#eq:encouragement-identity}
 
-The planning parameters set the first stage to 0.36, treatment confounding to 0.63 and outcome confounding to 0.67. Development worlds use those values. The mechanism setting sets outcome confounding to 0.0 while keeping the first stage weak; the stress setting uses first stage 0.12, treatment confounding 0.76 and outcome confounding 0.72. The comparator `as_treated` compares observed outcome means by receipt status. The proposed `assignment_instrument` policy implements the guarded, clipped ratio rule of [@def:first-stage-guard], written explicitly in [@eq:encouragement-estimator]. The score is squared effect error per sample; the recovery endpoint is absolute error in the homogeneous effect.
+The planning parameters set the first stage to 0.36, treatment confounding to 0.63 and outcome confounding to 0.67. Development worlds use those values. The mechanism setting sets outcome confounding to 0.0 while leaving the first stage at its planning value; the stress setting uses first stage 0.12, treatment confounding 0.76 and outcome confounding 0.72. The comparator `as_treated` compares observed outcome means by receipt status. The proposed `assignment_instrument` policy implements the guarded, clipped ratio rule of [@def:first-stage-guard], written explicitly in [@eq:encouragement-estimator]. The score is squared effect error per sample; the recovery endpoint is absolute error in the homogeneous effect.
 
 ::: {#def:first-stage-guard .definition title="First-stage-guarded encouragement estimator"}
 Let $\bar D_z$ and $\bar Y_z$ be the sample means of receipt and outcome within assignment arm $z\in\{0,1\}$, let $\bar Y_{D=1}$ and $\bar Y_{D=0}$ be the observed outcome means by receipt status, and let $\kappa=0.10$ be the minimum first stage. The as-treated comparator is $\hat\tau_{\mathrm{AT}}=\bar Y_{D=1}-\bar Y_{D=0}$. The proposed rule returns zero when $\bar D_1-\bar D_0<\kappa$, and otherwise returns the assignment contrast in outcomes divided by the first-stage contrast, clipped to the risk-difference interval $[-1,1]$ as stated in [@eq:encouragement-estimator].
@@ -90,7 +90,7 @@ The `random` policy chooses uniformly among feasible paid actions until the budg
 
 ## Identification and decision boundaries
 
-The formal statements below collect the exact conditions used in the text. Their Lean counterparts are recorded in `formal/obligations.json` and `formal/integrated-obligations.json`. Public history equivalence under equal kernels is used to delimit what a policy can learn from the available experiment family.
+The formal statements below collect the exact conditions used in the text. Their Lean counterparts appear in `formal/Domain.lean`, `formal/Paired.lean` and `formal/Integrated.lean`; `formal/integrated-obligations.json` binds the decision-boundary theorems to the study sources. Public history equivalence under equal kernels is used to delimit what a policy can learn from the available experiment family.
 
 ::: {#prop:causal-adaptive-history .proposition title="Public history under equal kernels"}
 If two worlds have equal public outcome kernels at every history and next action, then applying the same stochastic policy gives the same probability to every finite public history in both worlds. Including stop as a terminal action gives the same law of public stopping histories.
@@ -99,13 +99,13 @@ If two worlds have equal public outcome kernels at every history and next action
 Multiplying the policy probability and the public observation probability at each step yields the history law, and induction over the suffix proves [@prop:causal-adaptive-history] in `formal/Domain.lean` (`adaptive_history_indistinguishable`). For a known matched pair of mechanisms, passive $X,Y$ agrees across the chain and fork. The theorem requires conditional kernels to agree given the whole history when a campaign shares unknown parameters.
 
 ::: {#prop:causal-separating-witness .proposition title="A partial separating intervention"}
-After an attempt to set $Y=1$, $P(X=1)$ is one half in the chain and $(1-\eta)/2+\eta q$ in the fork. Thus the X-only readout permits separation whenever $\eta>0$ and $q>1/2$.
+Let $\eta\in[0,1]$ be the completion probability (compliance) of an attempt to set $Y=1$, and let $q$ be the probability that $X$ agrees with its fork parent $Y$. After that attempt, $P(X=1)$ is one half in the chain and $(1-\eta)/2+\eta q$ in the fork. Thus the X-only readout permits separation whenever $\eta>0$ and $q>1/2$.
 :::
 
 The gap proved in [@prop:causal-separating-witness] is $\eta(q-1/2)$, vanishing at zero compliance or zero fork effect and proved in `formal/Domain.lean` (`compliant_intervention_separates`). At a fair audit accuracy of one half, the audit multiplies all graph likelihoods by the same factor and preserves the posterior.
 
 ::: {#prop:fair-audit-odds .proposition title="A chance-level audit preserves graph probabilities"}
-When the audit independently flips each true success bit with probability one half, appending its readings leaves the graph posterior and minimum classification risk unchanged at positive evidence.
+When each of two audit bits independently agrees with its true success bit with probability one half, appending both readings leaves the graph posterior and minimum classification risk unchanged whenever the observed readout has positive predictive probability.
 :::
 
 The identity in [@prop:fair-audit-odds] is formalized in `formal/Domain.lean` (`fair_audit_leaves_graph_posterior`) and checked numerically in [@tbl:audit-noise]. A worked numerical instance makes the separation and its chance-level cancellation concrete.
@@ -117,10 +117,10 @@ Take the chain and fork with fair roots, fork strength $q=0.8$ and compliance $\
 The Brier loss used as the graph recovery endpoint has an exact decomposition that separates calibrated probability forecasting from threshold classification.
 
 ::: {#prop:brier-boundary .proposition title="Excess Brier loss and the classification threshold"}
-Let $B(p,q)=p(1-q)^2+(1-p)q^2$ be the expected Brier loss of forecast $p$ for a binary event with probability $q$. Then $B(p,q)-B(p,p)=(q-p)^2$. If $p$ and $q$ lie on the same side of $1/2$ with $p\ne q$, the threshold classification agrees, yet $B(p,p)<B(p,q)$.
+Let $B(p,q)=p(1-q)^2+(1-p)q^2$ be the expected Brier loss of forecast $q$ for a binary event with probability $p$. Then $B(p,q)-B(p,p)=(q-p)^2$. If $p$ and $q$ lie on the same side of $1/2$ with $p\ne q$, the threshold decisions agree, yet $B(p,p)<B(p,q)$.
 :::
 
-The decomposition in [@prop:brier-boundary] is recorded as [@eq:brier-loss] and proved in `formal/Integrated.lean` (`Integrated.Causal.primary_regret` and `primary_same_class`). It explains why two policies can record identical graph choices with different Brier recovery, and why a small gain in posterior calibration need not change a discrete verdict.
+The decomposition in [@prop:brier-boundary] is recorded as [@eq:brier-loss] and proved in `formal/Integrated.lean` (`Integrated.Causal.primary_regret` and `primary_same_class`; the latter covers the case where $p$ and $q$ both exceed one half). It explains why two policies can record identical graph choices with different Brier recovery, and why a small gain in posterior calibration need not change a discrete verdict.
 
 $$
 B(p,q)-B(p,p)=(q-p)^2,\qquad B(p,q)=p(1-q)^2+(1-p)q^2.
@@ -139,7 +139,7 @@ Both parts of [@prop:first-stage-boundary] are checked in `formal/Integrated.lea
 For a study with baseline arm $B$, proposed arm $P$ and loss $L$ oriented so that lower values are preferred, the evidence is organized around paired within-world gains.
 
 ::: {#def:oriented-paired-gain .definition title="Oriented paired gain"}
-For world $i$ in setting $r$, let $g_i(r)=L_i(B)-L_i(P)$ when lower loss is better and define the reverse orientation if higher loss is better. Positive $g_i(r)$ favors the proposal. The paired estimand in setting $r$ is $\Delta(r)=\mathbb{E}[g_i(r)]$, estimated by the sample mean over shared worlds. The single-factor restoration contrast from stress $s$ to restored value $r$ is $\Delta(r)-\Delta(s)$, and the exploratory two-factor interaction is defined in [@eq:two-factor-interaction].
+For world $i$ in setting $c$, let $g_i(c)=L_i(B)-L_i(P)$ when lower loss is better and define the reverse orientation if higher loss is better. Positive $g_i(c)$ favors the proposal. The paired estimand in setting $c$ is $\Delta(c)=\mathbb{E}[g_i(c)]$, estimated by the sample mean over shared worlds. The single-factor restoration contrast from stressed setting $s$ to restored setting $r$ is $\Delta(r)-\Delta(s)$, and the exploratory two-factor interaction is defined in [@eq:two-factor-interaction].
 :::
 
 All reported paired contrasts follow [@def:oriented-paired-gain]. For $n$ paired worlds with gains $g_{i,c}$ in condition $c$, the mean change and its Monte Carlo variance are estimated in [@eq:paired-monte-carlo], where the labels are reused across the mechanism and stress conditions:
@@ -181,4 +181,4 @@ The original fixture compares the chain, fork and collider on binary variables $
 
 The validation protocol separates aims, data-generating mechanisms, estimands, methods and performance measures following [@morris2019simulation]. An independent generator draws each world; a separate evaluator reconstructs charges and recovery from realized decisions, and both policies receive the same admissible observations. The independent validation uses 512 fresh labels per study in the mechanism and stress settings. The prospective replication fixes both protocols and scoring rules before drawing 512 new labels per study for mechanism, stress and the single-factor restoration diagnostic; a restoration reuses the stress label and contributes no independent observation. All generated labels are retained, including ties and zeros, and no stopping rule depends on outcomes. Exploratory sensitivity analyses were chosen after inspecting the registered outcomes and reuse the public labels; they are reported as exploratory descriptions, not as independent replication. Implementation checks cover the GNN bindings, replay of the reference policy, JAX action outputs and RxInfer probability factors, with tolerances recorded in `evidence/inference.json`. The experimental design paths are summarized in [@fig:design].
 
-![Design at a glance for the two linked paired studies: observation channels, policy rules, information boundaries and evidence stages, together with the separate adaptive campaign specification.](figures/design-flow.png){#fig:design width=94% fig-alt="Two-column schematic of Study I and Study II: Study I uses 18 trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses 450 observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use 64 development, 128 mechanism, 128 stress, 512 validation and 512 replication worlds, with a separate adaptive campaign using a five-credit budget and costs 1, 2, 3 credits."}
+![Design at a glance for the two linked paired studies: observation channels, policy rules, information boundaries and evidence stages, together with the separate adaptive campaign specification.](figures/design-flow.png){#fig:design width=94% fig-alt="Two-column schematic of Study I and Study II: Study I uses 18 trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses 450 observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use 64 development, 128 mechanism, 128 stress, 512 validation and 512 replication worlds, with a separate adaptive campaign using a 5-credit budget and costs 1, 2, 3 credits."}

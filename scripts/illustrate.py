@@ -248,8 +248,8 @@ def cover(record) -> None:
 
     strip([0.08, 0.290, 0.345, 0.058], [(p_mech["gain"][0], p_mech["gain"][1], TEAL), (p_stress["gain"][0], p_stress["gain"][1], ORANGE)], (-0.06, 0.12), (-0.05, 0.0, 0.05, 0.10))
     strip([0.56, 0.290, 0.345, 0.058], [(s_mech["gain"][0], s_mech["gain"][1], ORANGE), (s_stress["gain"][0], s_stress["gain"][1], TEAL)], (-0.01, 0.27), (0.0, 0.1, 0.2))
-    ax.text(0.045, 0.262, "n = 512 paired worlds per contrast · positive favors the proposed policy", fontsize=9.0, color=MUTED, va="top")
-    ax.text(0.525, 0.262, "n = 512 paired worlds per contrast · positive favors the proposed policy", fontsize=9.0, color=MUTED, va="top")
+    ax.text(0.045, 0.262, f"n = {p_mech['n']} paired worlds per contrast · positive favors the proposed policy", fontsize=9.0, color=MUTED, va="top")
+    ax.text(0.525, 0.262, f"n = {s_mech['n']} paired worlds per contrast · positive favors the proposed policy", fontsize=9.0, color=MUTED, va="top")
 
     rule(fig, 0.222, 0.045, 0.955, RULE, 1.0)
     p_restored = pub["primary"]["phases"]["restored"]
@@ -261,7 +261,7 @@ def cover(record) -> None:
     ax.text(0.525, 0.202, f"Removing outcome confounding: gain moves {fmt(s_stress['gain'][0], 5)} to {fmt(s_restored['gain'][0], 5)}", fontsize=10.0, color=INK, va="top")
     ax.text(0.525, 0.174, f"(change {fmt(s_restoration[0], 4, sign=True)}, SE {fmt(s_restoration[1], 5)}).", fontsize=10.0, color=MUTED, va="top")
     ax.text(0.045, 0.132, "Scope: synthetic paired worlds only, conditional on the stated channel, exclusion and homogeneity assumptions; no field validation is claimed.", fontsize=9.4, color=MUTED, va="top")
-    ax.text(0.045, 0.094, "Source: evidence/public-summary.json, exploratory/primary.json, exploratory/second.json · Paper 08 · DOI 10.5281/zenodo.25247923", fontsize=8.9, color=MUTED, va="top")
+    ax.text(0.045, 0.094, f"Source: evidence/public-summary.json, exploratory/primary.json, exploratory/second.json · Paper {SPEC['id']} · DOI {record['doi']}", fontsize=8.9, color=MUTED, va="top")
     save(fig, "cover.png")
     shutil.copyfile(FIG / "cover.png", ROOT / "output/figures/cover.png")
 
@@ -324,11 +324,12 @@ def plate1() -> dict:
     ax.annotate("", xy=(0.95, y[1] + 0.30), xytext=(0.95, y[2] - 0.30), arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=1.5))
     ax.text(0.97, (y[1] + y[2]) / 2, "gap\n3/8 = 0.375", fontsize=10.8, color=ORANGE, va="center", ha="left")
     save(fig, "panel-1.png")
+    gap = Fraction(ci["fork"]["intervention"]) - Fraction(ci["chain"]["intervention"])
     return {
         "filename": "panel-1.png",
-        "caption": "Chain and fork share passive P(X = 1) = 7/8, while an attempt to set Y = 1 changes only the chain prediction to 1/2, leaving a 3/8 gap in the X-marginal readout.",
+        "caption": f"Chain and fork share passive P(X = 1) = {ci['chain']['conditional']}, while an attempt to set Y = 1 changes only the chain prediction to {ci['chain']['intervention']}, leaving a {gap} gap in the X-marginal readout.",
         "label": "fig:panel1",
-        "alt": "Horizontal lollipop chart of P(X = 1): Chain observe 0.875 (7/8), Chain set Y=1 0.5 (1/2), Fork observe 0.875 (7/8), Fork set Y=1 0.875 (7/8); chain-fork intervention gap 0.375 (3/8); exact fixture law, no sampling error.",
+        "alt": f"Horizontal lollipop chart of P(X = 1): Chain observe {fmt(vals[0], 3)} ({fracs[0]}), Chain set Y=1 {fmt(vals[1], 3)} ({fracs[1]}), Fork observe {fmt(vals[2], 3)} ({fracs[2]}), Fork set Y=1 {fmt(vals[3], 3)} ({fracs[3]}); chain-fork intervention gap {float(gap):.3f} ({gap}); exact fixture law, no sampling error.",
         "heading": "A hard intervention separates chain from fork",
     }
 
@@ -336,15 +337,17 @@ def plate1() -> dict:
 def plate2() -> dict:
     pilot = load("evidence/pilot.json")
     ent = pilot["exact_terminal_entropy_nats"]
+    histories = pilot["exact_passive_histories"]
+    differences = pilot["exact_first_choice_differences"]
     labels = ["Random", "Greedy", "Lookahead"]
     vals = [ent["random"], ent["greedy"], ent["lookahead"]]
     fig, ax = plate_frame(
         2,
-        "Greedy and two-step design tie on exact entropy",
+        "Greedy and two-step design tie on exact terminal entropy",
         "",
         "expected terminal entropy (nats) · lower is better",
-        "Greedy and two-step lookahead attain the same exact expected terminal entropy, 0.81113 nats, below random acquisition at 0.86916 nats. Two-step search adds no expected entropy reduction over greedy in this fixture.",
-        "Exact calculation under the uniform fixture prior. All 64 two-observation passive histories gave the same first action for greedy and lookahead (0 of 64 differed).",
+        f"Greedy and two-step lookahead attain the same exact expected terminal entropy, {ent['greedy']:.5f} nats, below random acquisition at {ent['random']:.5f} nats. Two-step search adds no expected entropy reduction over greedy in this fixture.",
+        f"Exact calculation under the uniform fixture prior. All {histories} two-observation passive histories gave the same first action for greedy and lookahead ({differences} of {histories} differed).",
     )
     y = [2, 1, 0]
     colors = [MUTED, ACCENT, TEAL]
@@ -361,13 +364,13 @@ def plate2() -> dict:
     gain = ent["random"] - ent["greedy"]
     ax.annotate("", xy=(ent["random"], 2.28), xytext=(ent["greedy"], 1.72), arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.5, connectionstyle="arc3,rad=-0.2"))
     ax.text(0.915, 2.30, f"random − greedy = {fmt(gain, 5)} nats", fontsize=10.9, color=ORANGE, ha="right", va="center")
-    ax.text(ent["greedy"] + 0.012, 0.45, "exact tie: greedy = lookahead", fontsize=10.6, color=MUTED, va="center")
+    ax.text(0.99, 0.45, "exact tie: greedy = lookahead", fontsize=10.6, color=MUTED, va="center", ha="right")
     save(fig, "panel-2.png")
     return {
         "filename": "panel-2.png",
-        "caption": "Under the fixture prior, greedy and two-step lookahead attain the same exact expected terminal entropy, 0.81113 nats, below random acquisition at 0.86916 nats; lower entropy is preferred.",
+        "caption": f"Under the fixture prior, greedy and two-step lookahead attain the same exact expected terminal entropy, {ent['greedy']:.5f} nats, below random acquisition at {ent['random']:.5f} nats; lower entropy is preferred.",
         "label": "fig:panel2",
-        "alt": "Horizontal lollipop chart of exact expected terminal entropy in nats: Random 0.86916, Greedy 0.81113, Lookahead 0.81113; exact fixture calculation over 64 passive histories, 0 of 64 first actions differed; lower is better.",
+        "alt": f"Horizontal lollipop chart of exact expected terminal entropy in nats: Random {ent['random']:.5f}, Greedy {ent['greedy']:.5f}, Lookahead {ent['lookahead']:.5f}; exact fixture calculation over {histories} passive histories, {differences} of {histories} first actions differed; lower is better.",
         "heading": "Greedy and two-step design tie on exact terminal entropy",
     }
 
@@ -394,13 +397,15 @@ def plate3() -> dict:
     stats, diff, exact, n = pilot_metric("heldout_cross_entropy_nats")
     labels = ["Random", "Greedy", "Lookahead"]
     policies = ["random", "greedy", "lookahead"]
+    r_mean, g_mean, l_mean = (stats[p][0] for p in policies)
+    diff_mean, diff_se = diff
     fig, ax = plate_frame(
         3,
         "Greedy and lookahead lower mean held-out loss",
         "",
         "held-out interventional loss (nats) · lower is better",
-        "Across 30 in-family episodes, greedy and lookahead reach the same mean held-out loss, 1.1897 nats versus 1.1970 nats for random; the paired difference is -0.00729 nats (SE 0.01115), so the pilot contrast is imprecise.",
-        "n = 30 in-family episodes (seeds 0–9 × chain, fork, collider). Whiskers span 1.96 standard errors; x-axis zoomed. Mean over evaluator scores of terminal posteriors.",
+        f"Across {n} in-family episodes, greedy and lookahead reach the same mean held-out loss, {g_mean:.4f} nats versus {r_mean:.4f} nats for random; the paired difference is {diff_mean:.5f} nats (SE {diff_se:.5f}), so the pilot contrast is imprecise.",
+        f"n = {n} in-family episodes (seeds 0–9 × chain, fork, collider). Whiskers span 1.96 standard errors; x-axis zoomed. Mean over evaluator scores of terminal posteriors.",
     )
     y = [2, 1, 0]
     colors = [MUTED, ACCENT, TEAL]
@@ -415,14 +420,14 @@ def plate3() -> dict:
     ax.set_xlabel("mean held-out interventional loss (nats)", fontsize=12.5, color=INK, labelpad=8)
     style_axes(ax)
     ax.text(1.248, 2.70, f"paired greedy − random = {fmt(diff[0], 5)} nats (SE {fmt(diff[1], 5)})", fontsize=10.1, color=ORANGE, ha="right", va="center")
-    ax.text(1.248, -0.52, "exact graph matches: greedy and lookahead 19/30 · random 13/30", fontsize=9.9, color=MUTED, ha="right", va="center")
+    ax.text(1.248, -0.52, f"exact graph matches: greedy and lookahead {exact['greedy']}/{n} · random {exact['random']}/{n}", fontsize=9.9, color=MUTED, ha="right", va="center")
     ax.set_ylim(-0.82, 2.95)
     save(fig, "panel-3.png")
     return {
         "filename": "panel-3.png",
-        "caption": "Across 30 in-family pilot episodes (seeds 0 to 9 times three graphs), mean held-out interventional loss is 1.1970 nats for random, 1.1897 nats for greedy and 1.1897 nats for lookahead; the paired greedy-minus-random difference is -0.00729 nats (paired SE 0.01115).",
+        "caption": f"Across {n} in-family pilot episodes (seeds 0 to 9 times three graphs), mean held-out interventional loss is {r_mean:.4f} nats for random, {g_mean:.4f} nats for greedy and {l_mean:.4f} nats for lookahead; the paired greedy-minus-random difference is {diff_mean:.5f} nats (paired SE {diff_se:.5f}).",
         "label": "fig:panel3",
-        "alt": "Point and error-bar chart of mean held-out interventional loss in nats across 30 in-family pilot episodes: Random 1.1970, Greedy 1.1897, Lookahead 1.1897; whiskers span 1.96 standard errors; paired greedy-minus-random difference -0.00729 (SE 0.01115); lower is better.",
+        "alt": f"Point and error-bar chart of mean held-out interventional loss in nats across {n} in-family pilot episodes: Random {r_mean:.4f}, Greedy {g_mean:.4f}, Lookahead {l_mean:.4f}; whiskers span 1.96 standard errors; paired greedy-minus-random difference {diff_mean:.5f} (SE {diff_se:.5f}); lower is better.",
         "heading": "Greedy and lookahead lower mean held-out loss",
     }
 
@@ -431,13 +436,15 @@ def plate4() -> dict:
     stats, diff, exact, n = pilot_metric("directed_edge_errors")
     labels = ["Random", "Greedy", "Lookahead"]
     policies = ["random", "greedy", "lookahead"]
+    r_mean, g_mean, l_mean = (stats[p][0] for p in policies)
+    diff_mean, diff_se = diff
     fig, ax = plate_frame(
         4,
         "Greedy and lookahead reduce directed edge errors",
         "",
         "directed edge errors (edges) · lower is better",
-        "Across 30 in-family episodes, mean directed edge errors fall from 1.4 edges for random to 1.0667 edges for greedy and lookahead; exact graph matches rise from 13/30 to 19/30. A reversed arrow counts twice.",
-        "n = 30 in-family episodes (seeds 0–9 × chain, fork, collider). Whiskers span 1.96 standard errors; edge error is the symmetric difference between estimated and true arrow sets.",
+        f"Across {n} in-family episodes, mean directed edge errors fall from {r_mean:g} edges for random to {g_mean:.4f} edges for greedy and lookahead; exact graph matches rise from {exact['random']}/{n} to {exact['greedy']}/{n}. A reversed arrow counts twice.",
+        f"n = {n} in-family episodes (seeds 0–9 × chain, fork, collider). Whiskers span 1.96 standard errors; edge error is the symmetric difference between estimated and true arrow sets.",
     )
     y = [2, 1, 0]
     colors = [MUTED, ACCENT, TEAL]
@@ -458,9 +465,9 @@ def plate4() -> dict:
     save(fig, "panel-4.png")
     return {
         "filename": "panel-4.png",
-        "caption": "Across the same 30 in-family pilot episodes, mean directed edge errors fall from 1.4 edges for random to 1.0667 edges for greedy and lookahead, and exact graph matches rise from 13/30 to 19/30; reversed arrows count twice.",
+        "caption": f"Across the same {n} in-family pilot episodes, mean directed edge errors fall from {r_mean:g} edges for random to {g_mean:.4f} edges for greedy and lookahead, and exact graph matches rise from {exact['random']}/{n} to {exact['greedy']}/{n}; reversed arrows count twice.",
         "label": "fig:panel4",
-        "alt": "Point and error-bar chart of mean directed edge errors in edges across 30 in-family pilot episodes: Random 1.4, Greedy 1.0667, Lookahead 1.0667; exact matches 13/30 versus 19/30; whiskers span 1.96 standard errors; lower is better.",
+        "alt": f"Point and error-bar chart of mean directed edge errors in edges across {n} in-family pilot episodes: Random {r_mean:g}, Greedy {g_mean:.4f}, Lookahead {l_mean:.4f}; exact matches {exact['random']}/{n} versus {exact['greedy']}/{n}; whiskers span 1.96 standard errors; lower is better.",
         "heading": "Greedy and lookahead reduce directed edge errors",
     }
 
@@ -475,18 +482,28 @@ def panel5() -> tuple[str, str]:
     panel = rob["panel"]
     labels, vals = panel["labels"], panel["values"]
     cases = rob["cases"]
+    total = len(cases[labels[0]]["histories"])
+    zero_settings = sum(cases[label]["differing_history_count"] == 0 for label in labels)
+    changed = [(label, v, cases[label]["differing_history_count"]) for label, v in zip(labels, vals) if v > 0]
+    breaking = len(changed)
+    max_gain = max(cases[label]["expected_lookahead_gain_nats"] for label in labels)
+
+    def prior_text(label: str) -> str:
+        fractions = [Fraction(x) for x in cases[label]["prior"]]
+        if len(set(fractions)) == 1:
+            return f"{fractions[0]} each"
+        return "/".join(f"{float(x) * 100:g}" for x in fractions)
+
     fig = plt.figure(figsize=(11.5, 6.2), dpi=170, facecolor=PAPERWHITE)
     fig.text(0.045, 0.945, f"GNN  /  {SPEC['series'].upper()}", fontsize=10, color=ACCENT, weight="bold")
     fig.text(0.955, 0.945, "FOLLOW-UP  ·  PRIOR SENSITIVITY", fontsize=10, color=ACCENT, ha="right", weight="bold")
     fig.text(0.045, 0.885, panel["title"], fontsize=18.5, color=INK, weight="bold")
-    fig.text(0.045, 0.835, f"Unit: {panel['unit']} · 64 passive histories per setting · zero means first action agrees", fontsize=10.6, color=ACCENT)
+    fig.text(0.045, 0.835, f"Unit: {panel['unit']} · {total} passive histories per setting · zero means the first actions agree", fontsize=10.6, color=ACCENT)
     ax = fig.add_axes([0.29, 0.255, 0.65, 0.52])
     y = list(range(len(labels)))[::-1]
     ytick_labels = []
     for label in labels:
-        prior = cases[label]["prior"]
-        prior_text = "/".join(f"{float(Fraction(x)) * 100:g}" for x in prior)
-        ytick_labels.append(f"{label}\nprior {prior_text} · {cases[label]['differing_history_count']}/64")
+        ytick_labels.append(f"{label}\nprior {prior_text(label)} · {cases[label]['differing_history_count']}/{total}")
     for yi, v in zip(y, vals):
         color = ORANGE if v > 0 else MUTED
         ax.hlines(yi, 0, v, color=color, linewidth=3, alpha=0.9)
@@ -495,15 +512,23 @@ def panel5() -> tuple[str, str]:
     ax.set_yticks(y, ytick_labels, fontsize=10.2)
     ax.set_xlim(-1.5, 58)
     ax.set_xticks([0, 20, 40], ["0", "20", "40"])
-    ax.set_xlabel("percent of passive-history mass where greedy first action changes", fontsize=11.2, color=INK, labelpad=8)
+    ax.set_xlabel("percent of passive-history mass where greedy and lookahead first actions differ", fontsize=11.2, color=INK, labelpad=8)
     style_axes(ax)
     fig.text(0.045, 0.115, "TAKEAWAY", fontsize=10, color=ACCENT, weight="bold")
-    fig.text(0.045, 0.072, "Changing only prior weights breaks first-action agreement in 2 of 5 settings; the largest expected lookahead gain is 0.000567 nats.", fontsize=11.0, color=INK)
-    fig.text(0.045, 0.032, "Exploratory reweighting of the same three fixed mechanisms; uniform prior has 0 differing histories.", fontsize=9.2, color=MUTED)
+    fig.text(0.045, 0.072, f"Changing only prior weights breaks first-action agreement in {breaking} of {len(labels)} settings; the largest expected lookahead gain is {max_gain:.6f} nats.", fontsize=11.0, color=INK)
+    fig.text(0.045, 0.032, f"Exploratory reweighting of the same three fixed mechanisms; {zero_settings} of {len(labels)} settings have 0 differing histories.", fontsize=9.2, color=MUTED)
     save(fig, "panel-5.png")
+    changed_text = " and ".join(
+        f"{v:.2f}% of passive-history mass ({count} of {total} histories) under the {label} prior"
+        for label, v, count in changed
+    )
+    settings_alt = "; ".join(
+        f"{label} ({prior_text(label)}) {v:.2f}% ({cases[label]['differing_history_count']}/{total})"
+        for label, v in zip(labels, vals)
+    )
     return (
-        "Changing only the prior weights breaks greedy and lookahead first-action agreement in two of five settings: 48.32% of passive-history mass (12 of 64 histories) under the Chain 80 percent prior and 20.45% (8 of 64) under the Chain and collider prior; the largest expected lookahead gain is 0.000567 nats.",
-        "Horizontal lollipop chart of percent of passive-history mass on which the greedy first action changes across five priors: Uniform 0, Chain-heavy 0, Fork-heavy 0, Chain 80 percent 48.32, Chain and collider 20.45; 64 histories per setting; prior weights and differing history counts given beside each row.",
+        f"Changing only the prior weights breaks greedy and lookahead first-action agreement in {breaking} of {len(labels)} settings: {changed_text}; the largest expected lookahead gain is {max_gain:.6f} nats.",
+        f"Horizontal lollipop chart of percent of passive-history mass where greedy and lookahead first actions differ across five priors, with prior weights and differing-history counts beside each row: {settings_alt}; {total} passive histories per setting.",
     )
 
 
@@ -536,14 +561,27 @@ def panel6() -> tuple[str, str]:
     fig.text(0.045, 0.022, "Exact two-trial risk from evidence/extension.json; +a denotes a recorded success indicator. Lower is better.", fontsize=9.0, color=MUTED)
     save(fig, "panel-6.png")
     return (
-        "Exact two-trial Bayes error with an unknown intervention success probability shared within each pair is 38.428% with X alone, 35.352% with XY or XYZ, and 34.912% with a recorded success bit (+a); adding Z does not change the exact risk.",
-        "Horizontal bar chart of exact two-trial Bayes error in percent: X 38.428 (787/2048), XY 35.352 (181/512), XYZ 35.352 (181/512), XY+a 34.912 (715/2048), XYZ+a 34.912 (715/2048); exact equally weighted chain-fork pair; lower is better.",
+        f"Exact two-trial Bayes error with an unknown intervention success probability shared within each pair is {vals[0]:.3f}% with X alone, {vals[1]:.3f}% with XY or XYZ, and {vals[3]:.3f}% with a recorded success bit (+a); adding Z does not change the exact risk.",
+        f"Horizontal bar chart of exact two-trial Bayes error in percent: X {vals[0]:.3f} ({risks['X']}), XY {vals[1]:.3f} ({risks['XY']}), XYZ {vals[2]:.3f} ({risks['XYZ']}), XY+a {vals[3]:.3f} ({risks['XY+a']}), XYZ+a {vals[4]:.3f} ({risks['XYZ+a']}); exact equally weighted chain-fork pair; lower is better.",
     )
 
 
 def panel7() -> tuple[str, str]:
     gen = load("evidence/generative.json")
     held = gen["phases"]["heldout"]
+    trials = [json.loads(line) for line in (ROOT / "evidence/trials.jsonl").read_text().splitlines() if line.strip()]
+    held_trials = [row for row in trials if row.get("phase") == "heldout"]
+
+    def usage(policy: str) -> tuple[float, int]:
+        spent = statistics.fmean(row["public"][policy]["spent"] for row in held_trials)
+        audits = sum(
+            sum(1 for step in row["public"][policy]["trials"] if step.get("action", "").startswith("audit"))
+            for row in held_trials
+        )
+        return spent, audits
+
+    greedy_spent, greedy_audits = usage("greedy")
+    adaptive_spent, adaptive_audits = usage("adaptive")
     order = ["greedy", "adaptive_masked", "adaptive", "random"]
     display = {"greedy": "Greedy", "adaptive_masked": "Adaptive masked", "adaptive": "Adaptive", "random": "Random"}
     labels = [display[p] for p in order]
@@ -554,7 +592,7 @@ def panel7() -> tuple[str, str]:
     fig.text(0.045, 0.945, f"GNN  /  {SPEC['series'].upper()}", fontsize=10, color=ACCENT, weight="bold")
     fig.text(0.955, 0.945, "HELD OUT  ·  ADAPTIVE CAMPAIGN", fontsize=10, color=ACCENT, ha="right", weight="bold")
     fig.text(0.045, 0.885, "Held-out campaign performance", fontsize=18.5, color=INK, weight="bold")
-    fig.text(0.045, 0.835, f"Unit: {gen['spec']['unit']} · lower is better · n = {held['n']} held-out campaigns", fontsize=10.4, color=ACCENT)
+    fig.text(0.045, 0.835, f"Unit: {gen['spec']['unit']} · lower is better · n = {held['n']} held-out campaigns · whiskers span 1.96 SE", fontsize=10.4, color=ACCENT)
     ax = fig.add_axes([0.23, 0.27, 0.70, 0.49])
     y = list(range(len(order)))[::-1]
     colors = [ACCENT, ORANGE, ORANGE, MUTED]
@@ -573,11 +611,17 @@ def panel7() -> tuple[str, str]:
     fig.text(0.045, 0.130, "TAKEAWAY", fontsize=10, color=ACCENT, weight="bold")
     fig.text(0.045, 0.088, "Greedy has the lowest mean held-out loss, but the paired adaptive-minus-greedy difference", fontsize=11.0, color=INK)
     fig.text(0.045, 0.054, "is imprecise and compatible with no difference.", fontsize=11.0, color=INK)
-    fig.text(0.045, 0.022, "Exact design gains do not establish realized campaign gains: greedy spent 5.0 credits with 128 audits, adaptive 4.52 credits with 87 audits.", fontsize=9.0, color=MUTED)
+    fig.text(
+        0.045,
+        0.022,
+        f"Exact design gains do not establish realized campaign gains: greedy spent {round(greedy_spent, 2):.1f} credits with {greedy_audits} audits, adaptive {round(adaptive_spent, 2):.2f} credits with {adaptive_audits} audits.",
+        fontsize=9.0,
+        color=MUTED,
+    )
     save(fig, "panel-7.png")
     return (
-        "Across 128 held-out campaigns, mean graph decision loss plus query cost per campaign is 0.56969 for greedy, 0.58963 for adaptive masked, 0.61511 for adaptive and 0.63219 for random; the paired adaptive-minus-greedy difference is 0.04542 (SE 0.05959).",
-        "Point and error-bar chart of mean graph decision loss plus query cost per campaign across 128 held-out campaigns: Greedy 0.56969, Adaptive masked 0.58963, Adaptive 0.61511, Random 0.63219; whiskers span 1.96 standard errors; paired adaptive-minus-greedy difference 0.04542 (SE 0.05959); lower is better.",
+        f"Across {held['n']} held-out campaigns, mean graph decision loss plus query cost per campaign is {means[0]:.5f} for greedy, {means[1]:.5f} for adaptive masked, {means[2]:.5f} for adaptive and {means[3]:.5f} for random; the paired adaptive-minus-greedy difference is {contrast['mean']:.5f} (SE {contrast['se']:.5f}).",
+        f"Point and error-bar chart of mean graph decision loss plus query cost per campaign across {held['n']} held-out campaigns: Greedy {means[0]:.5f}, Adaptive masked {means[1]:.5f}, Adaptive {means[2]:.5f}, Random {means[3]:.5f}; whiskers span 1.96 standard errors; paired adaptive-minus-greedy difference {contrast['mean']:.5f} (SE {contrast['se']:.5f}); lower is better.",
     )
 
 
@@ -652,16 +696,19 @@ def paired() -> tuple[str, str]:
             ax.axhline(3.5, color=RULE, linewidth=0.8)
         else:
             ax.axhline(3.5, color=RULE, linewidth=0.8)
+    n_orig = summaries["primary"][0]["phases"]["mechanism"]["summary"]["n"]
+    n_val = summaries["primary"][1]["phases"]["mechanism"]["n"]
+    n_rep = summaries["primary"][2]["phases"]["mechanism"]["n"]
     legend_handles = [
-        Line2D([0], [0], marker="s", color=MUTED, mfc=PAPERWHITE, lw=0, markersize=8, markeredgewidth=1.8, label="Original (128)"),
-        Line2D([0], [0], marker="D", color=MUTED, mfc=PAPERWHITE, lw=0, markersize=8, markeredgewidth=1.8, label="Validation (512)"),
-        Line2D([0], [0], marker="o", color=MUTED, lw=0, markersize=8, label="Replication (512)"),
-        Line2D([0], [0], marker="^", color=MUTED, lw=0, markersize=8, label="Replication restored (512)"),
+        Line2D([0], [0], marker="s", color=MUTED, mfc=PAPERWHITE, lw=0, markersize=8, markeredgewidth=1.8, label=f"Original ({n_orig})"),
+        Line2D([0], [0], marker="D", color=MUTED, mfc=PAPERWHITE, lw=0, markersize=8, markeredgewidth=1.8, label=f"Validation ({n_val})"),
+        Line2D([0], [0], marker="o", color=MUTED, lw=0, markersize=8, label=f"Replication ({n_rep})"),
+        Line2D([0], [0], marker="^", color=MUTED, lw=0, markersize=8, label=f"Replication restored ({n_rep})"),
     ]
     fig.legend(handles=legend_handles, loc="lower center", ncol=4, frameon=False, fontsize=9.4, bbox_to_anchor=(0.5, 0.018), handletextpad=0.4, columnspacing=1.4)
     save(fig, "paired.png")
     return (
-        "Paired gains across evidence stages for both linked studies. Squares show the original 128-world samples, diamonds the independent 512-world validation, circles the 512-world prospective replication and triangles its restoration diagnostic; whiskers span 1.96 paired standard errors and units differ by study.",
+        f"Paired gains across evidence stages for both linked studies. Squares show the original {n_orig}-world samples, diamonds the independent {n_val}-world validation, circles the {n_rep}-world prospective replication and triangles its restoration diagnostic; whiskers span 1.96 paired standard errors and units differ by study.",
         "Two-panel forest plot of oriented paired gains with 1.96 paired standard-error whiskers. Study I (graph misclassification loss per campaign) shows original, validation and replication estimates for mechanism and stress plus replication restored; Study II (squared effect error per sample) shows the same stages; positive values favor the proposed policy.",
     )
 
@@ -716,7 +763,7 @@ def design_figure() -> tuple[str, str]:
         [
             f"Chain vs fork (G = 1 is fork); γ = {p1['strength']:g}; {p1['trials']} trials per campaign",
             "Completion C ~ Bernoulli(compliance); audit A agrees with probability accuracy; public sees (X, A)",
-            f"Hidden: graph G, completion C, structural strength θ; planning c = {p1['model_compliance']:g}, a = {p1['model_accuracy']:g}",
+            f"Hidden: graph G, completion C, structural strength γ; planning c = {p1['model_compliance']:g}, a = {p1['model_accuracy']:g}",
             f"Development c = {s1['development'].get('compliance', p1['compliance']):g}, a = {s1['development'].get('accuracy', p1['accuracy']):g}; mechanism c = {s1['mechanism']['compliance']:g}, a = {s1['mechanism']['accuracy']:g}; stress c = {s1['stress']['compliance']:g}, a = {s1['stress']['accuracy']:g}",
             "Policies: marginal_readout pools readout; audit_conditioned conditions on A",
         ],
@@ -781,7 +828,7 @@ def design_figure() -> tuple[str, str]:
         "Decision and evaluation endpoints",
         [
             "Comparator as_treated: outcome mean difference by receipt D",
-            "Proposal assignment_instrument: Wald ratio with guard 0.10 and clip [-1, 1]",
+            f"Proposal assignment_instrument: Wald ratio with guard {p2['min_first_stage']:.2f} and clip [-1, 1]",
             "Score: squared effect error per sample; recovery: absolute error",
             "Zero fallback below cutoff; complete guarded rule evaluated",
         ],
@@ -808,7 +855,7 @@ def design_figure() -> tuple[str, str]:
     save(fig, "design-flow.png")
     return (
         "Design at a glance for the two linked paired studies: observation channels, policy rules, information boundaries and evidence stages, together with the separate adaptive campaign specification.",
-        "Two-column schematic of Study I and Study II: Study I uses 18 trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses 450 observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use 64 development, 128 mechanism, 128 stress, 512 validation and 512 replication worlds, with a separate adaptive campaign using a five-credit budget and costs 1, 2, 3 credits.",
+        f"Two-column schematic of Study I and Study II: Study I uses {p1['trials']} trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses {p2['per_arm']} observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use {n_dev} development, {n_mech} mechanism, {n_stress} stress, {n_val} validation and {n_rep} replication worlds, with a separate adaptive campaign using a {par['budget']}-credit budget and costs {par['observe_cost']}, {par['intervene_cost']}, {par['audit_cost']} credits.",
     )
 
 
@@ -876,8 +923,8 @@ def sensitivity() -> tuple[str, str]:
         ax.legend(loc=legend_loc, frameon=True, facecolor=PAPERWHITE, edgecolor=RULE, framealpha=0.95, fontsize=7.9, handletextpad=0.4, borderpad=0.5)
     save(fig, "sensitivity-forest.png")
     return (
-        "Two-factor exploratory sensitivity of the paired gains. Audit accuracy raises the Study I gain under both assumed-compliance settings, while outcome confounding lowers the Study II gain under both first-stage settings; points are paired mean gains over 512 shared labels and whiskers span 1.96 paired standard errors.",
-        "Two-panel forest sensitivity plot: Study I gain in graph misclassification loss per campaign across audit accuracy levels 0.58 to 0.94 for model compliance 0.62 and 0.22, interaction 0.00977 (SE 0.02799); Study II gain in squared effect error per sample across outcome confounding levels 0.72 to 0.0 for first stage 0.12 and 0.22, interaction 0.00800 (SE 0.00390); zero lines included; 512 paired labels per point.",
+        f"Two-factor exploratory sensitivity of the paired gains. Audit accuracy generally raises the Study I gain across the grid under both assumed-compliance settings, while outcome confounding lowers the Study II gain under both first-stage settings; points are paired mean gains over {p['n']} shared labels and whiskers span 1.96 paired standard errors.",
+        f"Two-panel forest sensitivity plot: Study I gain in graph misclassification loss per campaign across audit accuracy levels {p['levels'][0]:g} to {p['levels'][-1]:g} for model compliance {p['contexts'][0]:g} and {p['contexts'][1]:g}, interaction {p['interaction'][0]:.5f} (SE {p['interaction'][1]:.5f}); Study II gain in squared effect error per sample across outcome confounding levels {s['levels'][0]:g} to {s['levels'][-1]} for first stage {s['contexts'][0]:g} and {s['contexts'][1]:g}, interaction {s['interaction'][0]:.5f} (SE {s['interaction'][1]:.5f}); zero lines included; {p['n']} paired labels per point.",
     )
 
 
