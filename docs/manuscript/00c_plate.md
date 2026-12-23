@@ -1,3 +1,3 @@
-# Held-out interventional loss
+# Greedy and lookahead lower mean held-out loss
 
-![The predictive comparison scores interventions across all three known graph classes.](figures/panel-3.png){#fig:panel3 width=100% fig-alt="nats. Random 1.197, Greedy 1.1897, Lookahead 1.1897."}
+![Across 30 in-family pilot episodes (seeds 0 to 9 times three graphs), mean held-out interventional loss is 1.1970 nats for random, 1.1897 nats for greedy and 1.1897 nats for lookahead; the paired greedy-minus-random difference is -0.00729 nats (paired SE 0.01115).](figures/panel-3.png){#fig:panel3 width=100% fig-alt="Point and error-bar chart of mean held-out interventional loss in nats across 30 in-family pilot episodes: Random 1.1970, Greedy 1.1897, Lookahead 1.1897; whiskers span 1.96 standard errors; paired greedy-minus-random difference -0.00729 (SE 0.01115); lower is better."}

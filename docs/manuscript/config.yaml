@@ -2,7 +2,7 @@ paper:
   title: Experimental identification under incomplete compliance and confounding
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Paired mean gains with standard errors for Graph error avoided and Squared effect error avoided under two alternative settings.
+    alt: Graphical abstract asking when compliance records help and when they mislead. Study I contrasts chain and fork under an attempted Y assignment with a noisy audit; in 512 paired prospective-replication worlds audit conditioning gives graph misclassification loss gain +0.0762 (SE 0.01727) under mechanism and -0.01758 (SE 0.01691) under stress. Study II contrasts randomized assignment, hidden liability, receipt and outcome; in 512 paired worlds the guarded assignment instrument gives squared effect error gain +0.2514 (SE 0.00306) under stress and -0.00735 (SE 0.000482) under mechanism. Single-factor restorations move the Study I gain by +0.1074 (SE 0.02557) and the Study II gain by -0.3015 (SE 0.00441); synthetic worlds only, conditional on stated assumptions.
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md
