@@ -1163,74 +1163,72 @@ all reported evidence comes from controlled synthetic worlds.</li>
 class="header-section-number">6.3</span> Relation to prior work</h2>
 <p>The graph study sits within the literature on causal discovery under
 interventions. Pearl <span class="citation" data-cites="pearl1995">(<a
-href="#ref-pearl1995" role="doc-biblioref">Pearl 1995</a>)</span>
-introduced the do-operator and causal diagrams as a language for
-distinguishing observation from intervention. Eberhardt and Scheines
-<span class="citation" data-cites="eberhardt2007interventions">(<a
-href="#ref-eberhardt2007interventions" role="doc-biblioref">Eberhardt
-and Scheines 2007</a>)</span> compared hard and soft interventions and
-showed how their evidential value depends on which mechanisms they alter
-and on the assumptions of the experimental setup. Hauser and B{"u}hlmann
-<span class="citation" data-cites="hauser2012">(<a
-href="#ref-hauser2012" role="doc-biblioref">Hauser and Bühlmann
-2012</a>)</span> characterized interventional Markov equivalence classes
-and greedy learning under interventions, while Yang, Katcoff and Uhler
-<span class="citation" data-cites="yang2018characterizing">(<a
-href="#ref-yang2018characterizing" role="doc-biblioref">Yang et al.
-2018</a>)</span> characterized which graph distinctions are learnable
-under general interventions. The present chain and fork are deliberately
-restricted: passive data agree exactly, a target assignment separates
-them only when it completes and the fork effect is operative, and the
-study asks how a noisy completion audit changes the value of that same
-partial readout for a fixed budget. It therefore complements
-equivalence-class theory with a finite decision analysis of incompletely
-observed interventions.</p>
+href="#ref-pearl1995" role="doc-biblioref">1995</a>)</span> introduced
+the do-operator and causal diagrams as a language for distinguishing
+observation from intervention. Eberhardt and Scheines <span
+class="citation" data-cites="eberhardt2007interventions">(<a
+href="#ref-eberhardt2007interventions"
+role="doc-biblioref">2007</a>)</span> compared hard and soft
+interventions and showed how their evidential value depends on which
+mechanisms they alter and on the assumptions of the experimental setup.
+Hauser and B{"u}hlmann <span class="citation"
+data-cites="hauser2012">(<a href="#ref-hauser2012"
+role="doc-biblioref">2012</a>)</span> characterized interventional
+Markov equivalence classes and greedy learning under interventions,
+while Yang, Katcoff and Uhler <span class="citation"
+data-cites="yang2018characterizing">(<a
+href="#ref-yang2018characterizing" role="doc-biblioref">2018</a>)</span>
+characterized which graph distinctions are learnable under general
+interventions. The present chain and fork are deliberately restricted:
+passive data agree exactly, a target assignment separates them only when
+it completes and the fork effect is operative, and the study asks how a
+noisy completion audit changes the value of that same partial readout
+for a fixed budget. It therefore complements equivalence-class theory
+with a finite decision analysis of incompletely observed
+interventions.</p>
 <p>Experimental design provides the second background. Lindley <span
 class="citation" data-cites="lindley1956">(<a href="#ref-lindley1956"
-role="doc-biblioref">Lindley 1956</a>)</span> measured the expected
-information of an experiment, Blackwell <span class="citation"
+role="doc-biblioref">1956</a>)</span> measured the expected information
+of an experiment, Blackwell <span class="citation"
 data-cites="blackwell1953">(<a href="#ref-blackwell1953"
-role="doc-biblioref">Blackwell 1953</a>)</span> gave a general
-comparison of experiments for statistical decisions, and Chaloner and
-Verdinelli <span class="citation" data-cites="chaloner1995">(<a
-href="#ref-chaloner1995" role="doc-biblioref">Chaloner and Verdinelli
-1995</a>)</span> reviewed Bayesian design as a decision-theoretic
-problem uniting design criteria and utility functions. Blackwell’s
-ordering and expected information are not the objectives here. The
-adaptive campaign instead minimizes a loss that adds graph
-misclassification risk to a per-credit query fee, and the paper reports
-both the exact assumed-law value and the realized paired performance of
-policies under a shifted generator. That separation between optimum
-design value and finite-sample realized cost is central to the
-interpretation of the adaptive results and the earlier audit-control
-comparisons.</p>
+role="doc-biblioref">1953</a>)</span> gave a general comparison of
+experiments for statistical decisions, and Chaloner and Verdinelli <span
+class="citation" data-cites="chaloner1995">(<a href="#ref-chaloner1995"
+role="doc-biblioref">1995</a>)</span> reviewed Bayesian design as a
+decision-theoretic problem uniting design criteria and utility
+functions. Blackwell’s ordering and expected information are not the
+objectives here. The adaptive campaign instead minimizes a loss that
+adds graph misclassification risk to a per-credit query fee, and the
+paper reports both the exact assumed-law value and the realized paired
+performance of policies under a shifted generator. That separation
+between optimum design value and finite-sample realized cost is central
+to the interpretation of the adaptive results and the earlier
+audit-control comparisons.</p>
 <p>The encouragement study connects to instrumental-variable
 identification and weak-instrument sensitivity. Angrist, Imbens and
 Rubin <span class="citation" data-cites="angrist1996">(<a
-href="#ref-angrist1996" role="doc-biblioref">Angrist et al.
-1996</a>)</span> derived identification of complier-average effects
-under random assignment, exclusion, monotonicity and a nonzero first
-stage; Imbens and Rubin <span class="citation"
-data-cites="imbens2015">(<a href="#ref-imbens2015"
-role="doc-biblioref">Imbens and Rubin 2015</a>)</span> place those
+href="#ref-angrist1996" role="doc-biblioref">1996</a>)</span> derived
+identification of complier-average effects under random assignment,
+exclusion, monotonicity and a nonzero first stage; Imbens and Rubin
+<span class="citation" data-cites="imbens2015">(<a
+href="#ref-imbens2015" role="doc-biblioref">2015</a>)</span> place those
 results within the potential-outcomes framework. Balke and Pearl <span
 class="citation" data-cites="balke1997">(<a href="#ref-balke1997"
-role="doc-biblioref">Balke and Pearl 1997</a>)</span> showed that
-imperfect compliance can be handled by sharp nonparametric bounds rather
-than a single point estimate. Staiger and Stock <span class="citation"
+role="doc-biblioref">1997</a>)</span> showed that imperfect compliance
+can be handled by sharp nonparametric bounds rather than a single point
+estimate. Staiger and Stock <span class="citation"
 data-cites="staiger1994weak">(<a href="#ref-staiger1994weak"
-role="doc-biblioref">Staiger and Stock 1994</a>)</span> and Andrews,
-Stock and Sun <span class="citation" data-cites="andrews2019weak">(<a
-href="#ref-andrews2019weak" role="doc-biblioref">Andrews et al.
-2019</a>)</span> analyzed the instability of instrumental-variable
-estimators when the instrument is weakly associated with the endogenous
-regressor, and Kitagawa <span class="citation"
-data-cites="kitagawa2015">(<a href="#ref-kitagawa2015"
-role="doc-biblioref">Kitagawa 2015</a>)</span> developed testable
-implications of instrument validity. In the present simulation the
-exclusion restriction, random assignment and homogeneous additive effect
-hold by construction; the binary latent-liability design isolates the
-bias-variance tradeoff between as-treated association and the Wald
+role="doc-biblioref">1994</a>)</span> and Andrews, Stock and Sun <span
+class="citation" data-cites="andrews2019weak">(<a
+href="#ref-andrews2019weak" role="doc-biblioref">2019</a>)</span>
+analyzed the instability of instrumental-variable estimators when the
+instrument is weakly associated with the endogenous regressor, and
+Kitagawa <span class="citation" data-cites="kitagawa2015">(<a
+href="#ref-kitagawa2015" role="doc-biblioref">2015</a>)</span> developed
+testable implications of instrument validity. In the present simulation
+the exclusion restriction, random assignment and homogeneous additive
+effect hold by construction; the binary latent-liability design isolates
+the bias-variance tradeoff between as-treated association and the Wald
 ratio, and includes an explicit first-stage cutoff and clipping rule.
 The boundary results reported here apply to that complete decision rule
 rather than to an untrimmed estimator alone.</p>
