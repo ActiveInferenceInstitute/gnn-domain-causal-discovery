@@ -3,73 +3,91 @@
   "figures": [
     {
       "filename": "panel-1.png",
-      "caption": "Setting the middle node changes the chain prediction while the fork retains its causal response.",
+      "caption": "Chain and fork share passive P(X = 1) = 7/8, while an attempt to set Y = 1 changes only the chain prediction to 1/2, leaving a 3/8 gap in the X-marginal readout.",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "P(X = 1). Chain observe 0.875, Chain set 0.5, Fork observe 0.875, Fork set 0.875."
+        "alt_text": "Horizontal lollipop chart of P(X = 1): Chain observe 0.875 (7/8), Chain set Y=1 0.5 (1/2), Fork observe 0.875 (7/8), Fork set Y=1 0.875 (7/8); chain-fork intervention gap 0.375 (3/8); exact fixture law, no sampling error."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-2.png",
-      "caption": "Greedy and two-step search attain the same expected entropy under the fixture prior.",
+      "caption": "Under the fixture prior, greedy and two-step lookahead attain the same exact expected terminal entropy, 0.81113 nats, below random acquisition at 0.86916 nats; lower entropy is preferred.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "nats. Random 0.86916, Greedy 0.81113, Lookahead 0.81113."
+        "alt_text": "Horizontal lollipop chart of exact expected terminal entropy in nats: Random 0.86916, Greedy 0.81113, Lookahead 0.81113; exact fixture calculation over 64 passive histories, 0 of 64 first actions differed; lower is better."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "The predictive comparison scores interventions across all three known graph classes.",
+      "caption": "Across 30 in-family pilot episodes (seeds 0 to 9 times three graphs), mean held-out interventional loss is 1.1970 nats for random, 1.1897 nats for greedy and 1.1897 nats for lookahead; the paired greedy-minus-random difference is -0.00729 nats (paired SE 0.01115).",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "nats. Random 1.197, Greedy 1.1897, Lookahead 1.1897."
+        "alt_text": "Point and error-bar chart of mean held-out interventional loss in nats across 30 in-family pilot episodes: Random 1.1970, Greedy 1.1897, Lookahead 1.1897; whiskers span 1.96 standard errors; paired greedy-minus-random difference -0.00729 (SE 0.01115); lower is better."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-4.png",
-      "caption": "Directed edge errors count both an added and a removed arrow when its direction reverses.",
+      "caption": "Across the same 30 in-family pilot episodes, mean directed edge errors fall from 1.4 edges for random to 1.0667 edges for greedy and lookahead, and exact graph matches rise from 13/30 to 19/30; reversed arrows count twice.",
       "label": "fig:panel4",
       "metadata": {
-        "alt_text": "edges. Random 1.4, Greedy 1.0667, Lookahead 1.0667."
+        "alt_text": "Point and error-bar chart of mean directed edge errors in edges across 30 in-family pilot episodes: Random 1.4, Greedy 1.0667, Lookahead 1.0667; exact matches 13/30 versus 19/30; whiskers span 1.96 standard errors; lower is better."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-5.png",
-      "caption": "A changed first action is weighted by the probability of its passive history under that prior.",
+      "caption": "Changing only the prior weights breaks greedy and lookahead first-action agreement in two of five settings: 48.32% of passive-history mass (12 of 64 histories) under the Chain 80 percent prior and 20.45% (8 of 64) under the Chain and collider prior; the largest expected lookahead gain is 0.000567 nats.",
       "label": "fig:panel5",
       "metadata": {
-        "alt_text": "percent of passive mass. Uniform 0, Chain-heavy 0, Fork-heavy 0, Chain 80 percent 48.316, Chain and collider 20.453."
+        "alt_text": "Horizontal lollipop chart of percent of passive-history mass on which the greedy first action changes across five priors: Uniform 0, Chain-heavy 0, Fork-heavy 0, Chain 80 percent 48.32, Chain and collider 20.45; 64 histories per setting; prior weights and differing history counts given beside each row."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-6.png",
-      "caption": "Lowest exact two-trial error across fixed schedules. The intervention success probability is hidden and shared within each pair. +a denotes a recorded success indicator.",
+      "caption": "Exact two-trial Bayes error with an unknown intervention success probability shared within each pair is 38.428% with X alone, 35.352% with XY or XYZ, and 34.912% with a recorded success bit (+a); adding Z does not change the exact risk.",
       "label": "fig:panel6",
       "metadata": {
-        "alt_text": "Bayes error (%). X 38.428, XY 35.352, XYZ 35.352, XY+a 34.912, XYZ+a 34.912."
+        "alt_text": "Horizontal bar chart of exact two-trial Bayes error in percent: X 38.428 (787/2048), XY 35.352 (181/512), XYZ 35.352 (181/512), XY+a 34.912 (715/2048), XYZ+a 34.912 (715/2048); exact equally weighted chain-fork pair; lower is better."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-7.png",
-      "caption": "Mean graph decision loss plus query cost per campaign across the held-out worlds. Lower values are preferred. The first two rows form the paired comparison.",
+      "caption": "Across 128 held-out campaigns, mean graph decision loss plus query cost per campaign is 0.56969 for greedy, 0.58963 for adaptive masked, 0.61511 for adaptive and 0.63219 for random; the paired adaptive-minus-greedy difference is 0.04542 (SE 0.05959).",
       "label": "fig:panel7",
       "metadata": {
-        "alt_text": "graph decision loss plus query cost per campaign. greedy 0.56969, adaptive 0.61511, adaptive masked 0.58963, random 0.63219."
+        "alt_text": "Point and error-bar chart of mean graph decision loss plus query cost per campaign across 128 held-out campaigns: Greedy 0.56969, Adaptive masked 0.58963, Adaptive 0.61511, Random 0.63219; whiskers span 1.96 standard errors; paired adaptive-minus-greedy difference 0.04542 (SE 0.05959); lower is better."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "design-flow.png",
+      "caption": "Design at a glance for the two linked paired studies: observation channels, policy rules, information boundaries and evidence stages, together with the separate adaptive campaign specification.",
+      "label": "fig:design",
+      "metadata": {
+        "alt_text": "Two-column schematic of Study I and Study II: Study I uses 18 trials with hidden graph and completion and compares marginal readout with audit-conditioned graph prediction scored by misclassification loss and Brier recovery; Study II uses 450 observations per arm with hidden liability and compares as-treated association with a first-stage-guarded Wald ratio scored by squared effect error and absolute error; both stages use 64 development, 128 mechanism, 128 stress, 512 validation and 512 replication worlds, with a separate adaptive campaign using a five-credit budget and costs 1, 2, 3 credits."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "sensitivity-forest.png",
+      "caption": "Two-factor exploratory sensitivity of the paired gains. Audit accuracy raises the Study I gain under both assumed-compliance settings, while outcome confounding lowers the Study II gain under both first-stage settings; points are paired mean gains over 512 shared labels and whiskers span 1.96 paired standard errors.",
+      "label": "fig:sensitivity",
+      "metadata": {
+        "alt_text": "Two-panel forest sensitivity plot: Study I gain in graph misclassification loss per campaign across audit accuracy levels 0.58 to 0.94 for model compliance 0.62 and 0.22, interaction 0.00977 (SE 0.02799); Study II gain in squared effect error per sample across outcome confounding levels 0.72 to 0.0 for first stage 0.12 and 0.22, interaction 0.00800 (SE 0.00390); zero lines included; 512 paired labels per point."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "paired.png",
-      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "caption": "Paired gains across evidence stages for both linked studies. Squares show the original 128-world samples, diamonds the independent 512-world validation, circles the 512-world prospective replication and triangles its restoration diagnostic; whiskers span 1.96 paired standard errors and units differ by study.",
       "label": "fig:paired",
       "metadata": {
-        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+        "alt_text": "Two-panel forest plot of oriented paired gains with 1.96 paired standard-error whiskers. Study I (graph misclassification loss per campaign) shows original, validation and replication estimates for mechanism and stress plus replication restored; Study II (squared effect error per sample) shows the same stages; positive values favor the proposed policy."
       },
       "generated_by": "scripts/illustrate.py"
     }

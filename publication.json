@@ -1,15 +1,15 @@
 {
-  "alt": "Paired mean gains with standard errors for Graph error avoided and Squared effect error avoided under two alternative settings.",
+  "alt": "Graphical abstract asking when compliance records help and when they mislead. Study I contrasts chain and fork under an attempted Y assignment with a noisy audit; in 512 paired prospective-replication worlds audit conditioning gives graph misclassification loss gain +0.0762 (SE 0.01727) under mechanism and -0.01758 (SE 0.01691) under stress. Study II contrasts randomized assignment, hidden liability, receipt and outcome; in 512 paired worlds the guarded assignment instrument gives squared effect error gain +0.2514 (SE 0.00306) under stress and -0.00735 (SE 0.000482) under mechanism. Single-factor restorations move the Study I gain by +0.1074 (SE 0.02557) and the Study II gain by -0.3015 (SE 0.00441); synthetic worlds only, conditional on stated assumptions.",
   "category": "Causal inference",
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
-    "scripts/illustrate.py": "5e0870992f2683ffad1f44aaf855f01c13ca0c44560d1516e8a57778a6259509",
-    "scripts/offline.py": "278d516dc6b46190856a93620522cc5e9111ce4a88f76f62224bb475ebad80ba",
-    "tests/test_publication.py": "dabb28a90cedaa53caf037f2c54b4944ecc5c9f6cde9bf586f43cfc4f5126a32"
+    "scripts/illustrate.py": "1a6420ad771d05a487af6225d7cb8f0ac3ab78f5c9bcb16ff395436a22276f50",
+    "scripts/offline.py": "7eecd5a7f2090415aac659bfce44a8fdcfbec0b755b74e0088dce2004661d4ec",
+    "tests/test_publication.py": "2cf143741a664a55e56f17647006392845975ef10c491be590d46871c95e4c9b"
   },
   "doi": "10.5281/zenodo.25247923",
-  "heading": "Compliance records and effect recovery",
+  "heading": "When do compliance records help, and when do they mislead?",
   "previous": "c567d0aaf072f71cf97bd626e712331e99391a2e",
   "studies": [
     "Graph error avoided",
