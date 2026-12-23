@@ -218,7 +218,7 @@ def cover(record) -> None:
     stat_block(0.525, "Mechanism", 0.570, s_mech["gain"][0], s_mech["gain"][1], s_mech["gain"][0] - 1.96 * s_mech["gain"][1], s_mech["gain"][0] + 1.96 * s_mech["gain"][1], ORANGE, "squared effect error per sample")
     stat_block(0.525, "Stress (primary)", 0.435, s_stress["gain"][0], s_stress["gain"][1], s_stress["gain"][0] - 1.96 * s_stress["gain"][1], s_stress["gain"][0] + 1.96 * s_stress["gain"][1], TEAL, "squared effect error per sample")
 
-    def strip(rect, rows, bounds, ticks):
+    def strip(rect, rows, bounds, ticks, labels=None):
         axes = fig.add_axes(rect)
         axes.set_facecolor(PAPERWHITE)
         axes.axvline(0, color=MUTED, linewidth=1.0)
@@ -235,6 +235,20 @@ def cover(record) -> None:
                 capsize=3.5,
                 markersize=5.8,
             )
+            if labels:
+                text, tx, ha = labels[j]
+                axes.text(
+                    tx,
+                    y,
+                    text,
+                    fontsize=7.0,
+                    color=color,
+                    weight="bold",
+                    ha=ha,
+                    va="center",
+                    bbox=dict(facecolor=PAPERWHITE, edgecolor="none", pad=0.8),
+                    zorder=6,
+                )
         axes.set_xlim(*bounds)
         axes.set_ylim(-0.45, 1.45)
         axes.set_yticks([])
@@ -247,7 +261,16 @@ def cover(record) -> None:
         axes.set_axisbelow(True)
 
     strip([0.08, 0.290, 0.345, 0.058], [(p_mech["gain"][0], p_mech["gain"][1], TEAL), (p_stress["gain"][0], p_stress["gain"][1], ORANGE)], (-0.06, 0.12), (-0.05, 0.0, 0.05, 0.10))
-    strip([0.56, 0.290, 0.345, 0.058], [(s_mech["gain"][0], s_mech["gain"][1], ORANGE), (s_stress["gain"][0], s_stress["gain"][1], TEAL)], (-0.01, 0.27), (0.0, 0.1, 0.2))
+    strip(
+        [0.56, 0.290, 0.345, 0.058],
+        [(s_mech["gain"][0], s_mech["gain"][1], ORANGE), (s_stress["gain"][0], s_stress["gain"][1], TEAL)],
+        (-0.01, 0.27),
+        (0.0, 0.1, 0.2),
+        labels=[
+            (f"mechanism {'−' if s_mech['gain'][0] < 0 else '+'}{abs(s_mech['gain'][0]):.5f}", 0.012, "left"),
+            (f"stress {'−' if s_stress['gain'][0] < 0 else '+'}{abs(s_stress['gain'][0]):.5f}", 0.236, "right"),
+        ],
+    )
     ax.text(0.045, 0.262, f"n = {p_mech['n']} paired worlds per contrast · positive favors the proposed policy", fontsize=9.0, color=MUTED, va="top")
     ax.text(0.525, 0.262, f"n = {s_mech['n']} paired worlds per contrast · positive favors the proposed policy", fontsize=9.0, color=MUTED, va="top")
 
@@ -923,7 +946,7 @@ def sensitivity() -> tuple[str, str]:
         ax.legend(loc=legend_loc, frameon=True, facecolor=PAPERWHITE, edgecolor=RULE, framealpha=0.95, fontsize=7.9, handletextpad=0.4, borderpad=0.5)
     save(fig, "sensitivity-forest.png")
     return (
-        f"Two-factor exploratory sensitivity of the paired gains. Audit accuracy generally raises the Study I gain across the grid under both assumed-compliance settings, while outcome confounding lowers the Study II gain under both first-stage settings; points are paired mean gains over {p['n']} shared labels and whiskers span 1.96 paired standard errors.",
+        f"Two-factor exploratory sensitivity of the paired gains. Audit accuracy generally raises the Study I gain across the grid under both assumed-compliance settings, while outcome confounding raises the Study II gain under both first-stage settings (so reducing outcome confounding lowers it); points are paired mean gains over {p['n']} shared labels and whiskers span 1.96 paired standard errors.",
         f"Two-panel forest sensitivity plot: Study I gain in graph misclassification loss per campaign across audit accuracy levels {p['levels'][0]:g} to {p['levels'][-1]:g} for model compliance {p['contexts'][0]:g} and {p['contexts'][1]:g}, interaction {p['interaction'][0]:.5f} (SE {p['interaction'][1]:.5f}); Study II gain in squared effect error per sample across outcome confounding levels {s['levels'][0]:g} to {s['levels'][-1]} for first stage {s['contexts'][0]:g} and {s['contexts'][1]:g}, interaction {s['interaction'][0]:.5f} (SE {s['interaction'][1]:.5f}); zero lines included; {p['n']} paired labels per point.",
     )
 
