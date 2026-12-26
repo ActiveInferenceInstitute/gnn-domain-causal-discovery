@@ -168,7 +168,8 @@ class ManuscriptTests(previous.ManuscriptTests):
         audit.close()
         self.assertIn("mailto:" + receipt["contact"], audit.contacts)
 
-        source = "\n".join(p.read_text() for p in sorted(PAPER.glob("[0-9][0-9]_*.md")))
+        # The four introductory plates (00a–00d) precede numbered chapters.
+        source = "\n".join(p.read_text() for p in sorted(PAPER.glob("0*.md")))
         displays = DISPLAY.findall(source)
         numbers = {key: str(i) for i, (_, key) in enumerate(displays, 1)}
         self.assertEqual(receipt["numbered_equations"], numbers)
