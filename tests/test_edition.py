@@ -180,6 +180,9 @@ class ManuscriptTests(previous.ManuscriptTests):
         receipt = json.loads((edition / "receipt.json").read_bytes())
         document = (edition / "gnn-domain-causal-discovery.html").read_bytes()
         self.assertEqual(sha256(document).hexdigest(), receipt["offline_sha256"])
+        self.assertEqual(
+            digest(edition / "gnn-domain-causal-discovery.pdf"), receipt["pdf_sha256"]
+        )
         publication = json.loads((ROOT / "publication.json").read_bytes())
         self.assertEqual(receipt["manuscript_doi"], publication["doi"])
         audit = FigureAudit()
