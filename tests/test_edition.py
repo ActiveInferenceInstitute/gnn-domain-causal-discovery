@@ -91,7 +91,11 @@ class ManuscriptTests(previous.ManuscriptTests):
                 self.displays = {}
                 self.annotations = {}
                 self.annotation = None
-                self.contacts = set()
+                self.byline = []
+                self.in_byline = False
+                self.contact = None
+                self.contact_text = []
+                self.in_contact = False
 
             def handle_starttag(self, tag, attrs):
                 super().handle_starttag(tag, attrs)
@@ -104,17 +108,26 @@ class ManuscriptTests(previous.ManuscriptTests):
                 if tag == "figure":
                     self.figure = attributes["id"]
                 elif tag == "figcaption":
+                    if self.figure in self.captions:
+                        raise ValueError(f"Repeated caption for {self.figure}")
                     self.caption = []
-                elif tag == "a" and attributes.get("href", "").startswith("mailto:"):
-                    self.contacts.add(attributes["href"])
+                elif tag == "div" and attributes.get("class") == "author":
+                    self.in_byline = True
+                elif self.in_byline and tag == "a":
+                    href = attributes.get("href", "")
+                    if href.startswith("mailto:"):
+                        self.in_contact = True
+                        self.contact = href
                 elif tag == "span" and target.startswith("eq:"):
                     self.equation = target[3:]
                 elif tag == "math" and self.equation and attributes.get("display") == "block":
+                    if self.equation in self.displays:
+                        raise ValueError(f"Repeated display for {self.equation}")
                     self.math = []
-                elif tag == "annotation":
-                    # Separate the rendered MathML from the source TeX.
+                elif tag == "annotation" and self.math is not None:
+                    # Only the numbered display's own annotation can attest its source.
                     self.finish_equation()
-                    if self.equation and attributes.get("encoding") == "application/x-tex":
+                    if attributes.get("encoding") == "application/x-tex":
                         self.annotation = []
                         self.annotations[self.equation] = self.annotation
                 if tag != "img":
@@ -130,6 +143,10 @@ class ManuscriptTests(previous.ManuscriptTests):
                 self.images.append((self.figure, sha256(png).hexdigest(), alt))
 
             def handle_data(self, data):
+                if self.in_byline:
+                    self.byline.append(data)
+                if self.in_contact:
+                    self.contact_text.append(data)
                 if self.caption is not None:
                     self.caption.append(data)
                 if self.math is not None:
@@ -143,7 +160,11 @@ class ManuscriptTests(previous.ManuscriptTests):
                     self.math = None
 
             def handle_endtag(self, tag):
-                if tag == "figcaption":
+                if tag == "div":
+                    self.in_byline = False
+                elif tag == "a":
+                    self.in_contact = False
+                elif tag == "figcaption":
                     self.captions[self.figure] = normalized("".join(self.caption))
                     self.caption = None
                 elif tag == "figure":
@@ -161,12 +182,12 @@ class ManuscriptTests(previous.ManuscriptTests):
         self.assertEqual(sha256(document).hexdigest(), receipt["offline_sha256"])
         publication = json.loads((ROOT / "publication.json").read_bytes())
         self.assertEqual(receipt["manuscript_doi"], publication["doi"])
-        html = document.decode("utf-8")
-        self.assertIn("DOI " + publication["doi"], html)
         audit = FigureAudit()
-        audit.feed(html)
+        audit.feed(document.decode("utf-8"))
         audit.close()
-        self.assertIn("mailto:" + receipt["contact"], audit.contacts)
+        self.assertEqual(audit.contact, "mailto:" + receipt["contact"])
+        self.assertEqual(normalized("".join(audit.contact_text)), receipt["contact"])
+        self.assertEqual(re.findall(r"\bDOI\s+(\S+)", "".join(audit.byline)), [publication["doi"]])
 
         # The four introductory plates (00a–00d) precede numbered chapters.
         source = "\n".join(p.read_text() for p in sorted(PAPER.glob("0*.md")))
