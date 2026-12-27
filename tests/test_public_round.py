@@ -43,14 +43,27 @@ class PublicRound(unittest.TestCase):
         )
 
     def test_explicit_sample(self):
-        self.run_command("sh", "run.sh", "inference", "primary", ok=False)
-        values = [
-            json.loads(
-                self.run_command("sh", "run.sh", "inference", "primary", "--sample", s)
-            )
-            for s in ["registered", "historical", "validation"]
-        ]
-        self.assertEqual(len({r["ledger"] for r in values}), 3)
+        for key in ("primary", "second"):
+            with self.subTest(study=key):
+                self.run_command("sh", "run.sh", "inference", key, ok=False)
+                design = json.loads((ROOT / "studies" / key / "freeze.json").read_bytes())
+                ledgers = set()
+                for sample, filename in (
+                    ("registered", f"public-{key}.json"),
+                    ("historical", f"{key}.json"),
+                    ("validation", f"validation-{key}.json"),
+                ):
+                    with self.subTest(sample=sample):
+                        raw = (ROOT / "evidence" / filename).read_bytes()
+                        result = json.loads(
+                            self.run_command("sh", "run.sh", "inference", key, "--sample", sample)
+                        )
+                        ledgers.add(result["ledger"])
+                        self.assertEqual(result["sample"], sample)
+                        self.assertEqual(result["ledger"], sha256(raw).hexdigest())
+                        self.assertEqual(result["study"], design["study"])
+                        self.assertEqual(json.loads(raw)["study"], design["study"])
+                self.assertEqual(len(ledgers), 3)
 
     def test_registered_contrasts_use_paired_scores(self):
         phases = ("mechanism", "stress", "restored")
