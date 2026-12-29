@@ -12,6 +12,7 @@ from math import log
 from pathlib import Path
 from random import Random
 
+from examples.policy_decision import decision
 from src.gnn_causal_discovery.bayes import Observation, View, infer
 from src.gnn_causal_discovery.binding import FIXTURE, MODEL, ROOT, check_model
 from src.gnn_causal_discovery.design import Policy, action_values, choose, expected_entropy
@@ -188,6 +189,30 @@ class DomainTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "all three"):
             Observation(None, (1, 0), 0)
+
+    def test_bad_policy_name_does_not_default_or_draw(self) -> None:
+        rng = Random(19)
+        before = rng.getstate()
+        for remaining in (0, 1, 2):
+            for name in ("", "greddy", "LOOKAHEAD", "random "):
+                with self.subTest(remaining=remaining, name=name):
+                    with self.assertRaises(ValueError):
+                        decision(self.config, View((), remaining), name, rng)
+                    self.assertEqual(before, rng.getstate())
+
+    def test_named_policy_preserves_choice_belief_entropy_and_draws(self) -> None:
+        config = self.config
+        for remaining in (0, 1, 2):
+            view = View((Observation(None, (1, 1, 1), 0),), remaining)
+            for policy in Policy:
+                with self.subTest(remaining=remaining, policy=policy):
+                    reference, actual = Random(17), Random(17)
+                    action, posterior = choose(config.graphs, config.prior, view, policy, reference)
+                    expected = expected_entropy(config.graphs, posterior, policy, 0, remaining)
+                    self.assertEqual(
+                        decision(config, view, policy.value, actual), (action, posterior, expected)
+                    )
+                    self.assertEqual(actual.getstate(), reference.getstate())
 
     def test_agent_accepts_only_the_policy_random_stream(self) -> None:
         view = View((), 2)
