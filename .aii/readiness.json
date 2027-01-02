@@ -1,4 +1,8 @@
 {
+  "baseline": {
+    "commit": "030c60aaa1d3f1bfe5d9912bf8c862621be37f1a",
+    "measured_at": "2027-01-01"
+  },
   "default_branch": "main",
   "repo": "ActiveInferenceInstitute/gnn-domain-causal-discovery",
   "schema": "aii-readiness/v1",
